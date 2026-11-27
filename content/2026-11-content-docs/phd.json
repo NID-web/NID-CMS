@@ -1,0 +1,25 @@
+{
+  "source": "NID Phd _nyadav.docx",
+  "changes": [
+    {
+      "op": "replaceSectionText",
+      "slug": "phd",
+      "section": "About",
+      "paragraphs": [
+        "The PhD programme in Design at the National Institute of Design (NID) began in 2017, extending the Institute's commitment to research across design and allied fields. Grounded in NID's interdisciplinary approach, it brings together the sensibilities of art, the inquiry of science and the possibilities of technology. Building on the principles of <em>Learning to Know</em> and <em>Learning to Do</em>, doctoral research at NID offers educators and professionals in Design and allied creative fields an opportunity to investigate underexplored aspects of the discipline and contribute to the evolving body of knowledge in design, design education and practice.",
+        "Design, as a field of inquiry, extends across objects, communication, services, interfaces and the systems that connect them. Understanding these requires in-depth investigation and the creative synthesis of information and ideas drawn from diverse disciplines and experiences. Research at NID engages with this breadth, encouraging scholars to examine design expressions, methods and practices, and to explore their relevance to problem-solving in different contexts. The emphasis is on sustained inquiry, critical reflection and the development of original knowledge that can advance both the understanding and application of design.",
+        "The PhD seeks to:",
+        "- Foster original research and new knowledge about the nature and practice of design.",
+        "- Deepen understanding of design expressions, methods and the role of design in problem-solving.",
+        "- Advance NID's principles of <em>Learning to Know</em> and <em>Learning to Do</em>.",
+        "- Encourage collaboration in research, scholarship, design development and service.",
+        "- Enable engagement with design theorists and practitioners across disciplines.",
+        "- Contribute to design for dignity, service to society, meaningful change and sustainability.",
+        "Doctoral research at NID can be undertaken through two approaches: practice-led and theory-led research. In practice-led research, creative practice forms an integral part of the investigation and serves as a means of generating new knowledge. Outcomes may take varied forms, including objects, images, films, fashion, design collections, models, samples, prototypes, digital media, performances and exhibitions. These creative outcomes must be contextualised within the doctoral submission. Theory-led research examines the nature of design practice and seeks to advance knowledge about or within practice. It may be presented entirely through a written doctoral thesis, without requiring a creative outcome. Both approaches offer distinct yet complementary ways of examining design in depth and extending the boundaries of the discipline.",
+        "The doctoral journey encourages scholars to engage with design theorists and practitioners across a wide range of fields, creating opportunities for collaboration in research, scholarship, design development and service. Grounded in NID's philosophy of <em>learning by doing</em> and <em>learning from the field</em>, the work is expected to go beyond academic inquiry to contribute to design practice and its meaningful application. A doctoral thesis builds on this sustained investigation, extending the body of knowledge and the application of design thinking, processes and practice. Its contributions may also find expression in new design collections, objects, communication, services and strategies that respond to the needs of people, society, industry and the environment.",
+        "The PhD is offered in both full-time and part-time modes. Full-time scholars are required to be present on campus throughout their doctoral study, while part-time scholars attend scheduled coursework, seminars and other academic requirements in person as required by the Institute. Doctoral researchers can access facilities across NID's Ahmedabad, Gandhinagar and Bengaluru campuses, providing opportunities to engage with the wider academic and research environment of the Institute."
+      ],
+      "note": "Entry 1 is the intro. The 'Apply via NID Admissions' LINK stays. The old block on durations (3/5, 5/7 years), financial support and the Employer's NOC is not in the doc and is dropped by this replace (mapping question 1). Title 'Ph.D' unchanged although the doc heads it 'Doctor of Philosophy (PhD) in Design'."
+    }
+  ]
+}

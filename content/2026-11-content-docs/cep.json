@@ -1,0 +1,44 @@
+{
+  "source": "Industry and Online Programmes (I&OP)_nyadav.docx",
+  "changes": [
+    {
+      "op": "replaceSectionText",
+      "slug": "continuing-education-programme",
+      "section": "About",
+      "paragraphs": [
+        "The National Institute of Design (NID) offers a range of continuing education and professional development opportunities through workshops, short-term programmes, online courses and executive learning initiatives. Designed for diverse audiences, these programmes extend design education beyond the formal academic environment, enabling professionals, organisations and communities to engage with design, develop new skills and respond to changing needs.",
+        "Industry and Online Programmes (I&OP) seeks to promote the value and relevance of design education while fostering a culture of continuous and lifelong learning. Its approach is flexible and multifaceted, allowing programmes to respond to the needs of different learner groups, including professionals, industry, institutions and grassroots communities. Through skill development and knowledge sharing, I&OP aims to strengthen individual capabilities, support livelihoods and contribute to wider social and economic development.",
+        "The key objectives include:",
+        "- Developing programmes that offer alternatives to existing formal general and vocational education.",
+        "- Offering short-term, skill-based programmes that enable participants to acquire or enhance vocational capabilities and pursue income-generating opportunities.",
+        "- Equipping learners and communities with the knowledge, attitudes, values and skills needed to improve their quality of life.",
+        "- Providing opportunities for individuals to explore and develop interests across social, cultural, spiritual, health, physical and artistic fields.",
+        "I&OP pursues these objectives through conferences, workshops, symposia, formal lectures, courses and webinars. Each programme is designed in response to the requirements and interests of its intended participants, creating opportunities for learning, professional development and engagement with design. The department also provides policy-related inputs on these areas to the Institute's Senate, Standing Committee and Governing Council.",
+        "The Institute's short-format educational initiatives, including industry workshops, online courses, executive workshops and summer workshops, are organised under the I&OP umbrella. The department also facilitates the selection and award of projects through NID's consultancy scheme, in accordance with the established norms of the Institute."
+      ],
+      "note": "Naming reversal: the current CMS text says the short-format activities formerly run by I&OP 'are now reorganized under' CEP; this doc puts them 'under the I&OP umbrella' and calls the department I&OP throughout. Page title/heroText still say Continuing Education Programme: open question. The 'CEP Workshops (Schedule & Gallery)' LINK (not in the doc) stays."
+    },
+    {
+      "op": "setContacts",
+      "slug": "continuing-education-programme",
+      "contacts": [
+        {
+          "label": "Industry and Online Programmes (I&OP)",
+          "type": "EMAIL",
+          "value": "cep@nid.edu"
+        },
+        {
+          "label": "Industry and Online Programmes (I&OP)",
+          "type": "EMAIL",
+          "value": "ipp@nid.edu"
+        },
+        {
+          "label": "Industry and Online Programmes (I&OP)",
+          "type": "PHONE",
+          "value": "+91 79 26629767 / 746"
+        }
+      ],
+      "note": "Same values as the CMS, de-obfuscated from cep[at]nid[dot]edu / ipp[at]nid[dot]edu. Label changes from 'Continuing Education Programme' to the doc's heading 'Industry and Online Programmes (I&OP)' (see the I&OP/CEP naming reversal). Phone written as the doc gives it (CMS had '+91 079 ...'). The duplicate contacts on consulting-and-entrepreneurship (class B) not patched."
+    }
+  ]
+}

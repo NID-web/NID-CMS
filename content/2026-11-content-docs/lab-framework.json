@@ -1,0 +1,11 @@
+{
+  "source": "NID_lab Content Framework.docx",
+  "changes": [
+    {
+      "op": "setHeroText",
+      "slug": "innovation-center-natural-fiber",
+      "value": "By combining material-driven research, traditional craft, and emergent technology, the Centre investigates the aesthetic nuances and material richness of natural fibers—linking design and science to drive circular bioeconomy solutions and empower rural artisan communities.",
+      "note": "Doc answer 1A. Plain text (the doc's italic/bold emphasis dropped, heroText is a summary line); stray space before the final full stop removed. ~35 words replacing 10. Dr Vadodaria's bio is extracted from another document."
+    }
+  ]
+}

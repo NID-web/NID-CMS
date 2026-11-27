@@ -50,6 +50,7 @@ The shapes are in [src/wire/dto.ts](src/wire/dto.ts), copied from the old CMS's 
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run generate:types` | rewrites `src/payload-types.ts` after a collection changes |
 | `npm run generate:importmap` | after adding a custom admin component |
+| `npm run content:apply -- <dir>` | applies content patches as drafts ([content/README.md](content/README.md)) |
 
 ## Environment
 

@@ -1,0 +1,63 @@
+{
+  "source": "Life at NID_Nyadav_.docx",
+  "changes": [
+    {
+      "op": "replaceSectionText",
+      "slug": "life-at-nid",
+      "section": "Hostel",
+      "paragraphs": [
+        "The Institute provides separate hostel facilities for boys and girls, subject to availability. Hostel accommodation is currently available to undergraduate students at the Paldi campus and postgraduate students at the Gandhinagar campus. The hostels at Paldi and Gandhinagar accommodate approximately 450 and 200 students, respectively.",
+        "The Bengaluru campus is non-residential. Students at this campus are expected to make their own accommodation arrangements, preferably near the campus. The Institute provides guidance to assist them in this regard.",
+        "Hostel accommodation is allotted at the beginning of each academic year, on a single or shared occupancy basis, according to the criteria established by the Academic Office. Priority is given to students from outside the campus city. Students may also choose to arrange accommodation independently, including in paying guest facilities or rented accommodation, either individually or in groups.",
+        "Hostel accommodation is subject to availability, and the Institute is under no obligation to provide accommodation beyond its capacity. Students residing in the hostels are required to observe the prevailing rules and regulations. Each hostel has a warden responsible for its day-to-day functioning. Students are individually responsible for the safekeeping of their personal belongings, including academic materials. The Institute accepts no responsibility for personal items that are lost, stolen or damaged on campus."
+      ]
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "life-at-nid",
+      "section": "Dining",
+      "paragraphs": [
+        "The Student Mess is operated by the Institute through a contractual arrangement and its functioning is overseen by the Students' Mess Committee.",
+        "Subscription to the mess facility is compulsory for all hostel residents. Mess charges for each semester are collected in advance by the Institute, along with the semester fees, at the beginning of the semester."
+      ]
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "life-at-nid",
+      "section": "Guest House",
+      "paragraphs": [
+        "The Institute's Guest House facilities may be made available to parents of students, subject to availability and on a payment basis. Students may approach the Corporate and Media Relations Office to request a booking, which is processed through the Registrar."
+      ]
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "life-at-nid",
+      "section": "Health Care",
+      "paragraphs": [
+        "A doctor is available at the campus dispensary for consultation and medical advice during specified hours. The campus does not have hospitalisation facilities. In the event of a medical emergency, the student's local guardian will be informed. If hospital care is recommended by a doctor, arrangements may be made at a government hospital.",
+        "All expenses incurred in availing medical facilities are to be borne directly by the students. Medical insurance (Mediclaim) is compulsory for all students. A copy of the insurance document must be produced at the time of registration and submitted at the beginning of every academic year. Students are required to keep the Academic Administration and their respective hostel wardens informed of any health concerns and the steps taken in this regard. In the event of a medical emergency at night, the respective Hostel Warden should be contacted."
+      ]
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "life-at-nid",
+      "section": "Counselling",
+      "paragraphs": [
+        "Students may experience concerns related to anxiety, depression, relationships, eating disorders, alcohol or drug use at different stages of their lives. While such difficulties may initially appear minor, they can intensify over time and begin to affect everyday life.",
+        "To support student well-being, the Institute engages professional counsellors and facilitates individual consultations. Counselling sessions are available by appointment, providing students with an opportunity to seek guidance and support in a confidential setting."
+      ]
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "life-at-nid",
+      "section": "Extra Curricular Activities",
+      "paragraphs": [
+        "The Students' Activity Committee (SAC) is a sociocultural body that contributes to a healthy academic environment and student-friendly campus life. It facilitates sports, social and special-interest activities, while also offering students support and advice on matters of concern.",
+        "The Committee's activities are funded through contributions made by students over the academic year. The Institute also extends financial support from time to time for special activities and projects. The SAC is a non-political and non-administrative body. It functions in accordance with NID's rules and regulations and serves as a facilitating and advisory body for students, without any independent legal or administrative status.",
+        "The Committee functions through various groups and committees responsible for areas such as the canteen, sports and entertainment, as well as the planning and organisation of social and cultural events on campus.",
+        "All three campuses offer facilities for a range of indoor and outdoor games, along with gymnasiums, supporting students' participation in sports, recreation and other activities beyond the classroom."
+      ],
+      "note": "Doc heading is 'Extracurricular Activities'; copy goes into the rendered CMS section 'Extra Curricular Activities'. The unused duplicate CMS section 'Extracurricular Activities' (1 line) is left untouched: deleting it is an editor decision."
+    }
+  ]
+}

@@ -1,0 +1,873 @@
+{
+  "source": "faculty profiles_ current website_nyadav.docx",
+  "changes": [
+    {
+      "op": "setPerson",
+      "slug": "vibhu-mittal",
+      "bio": [
+        "Vibhu Mittal is an alumna of the National Institute of Design (NID), where she completed her Bachelor of Design in Ceramic and Glass Design, Industrial Design. She is currently working as Associate Faculty at NID Ahmedabad. Her teaching includes Analytical Drawing, Geometric Construction, Elements of Colour, Basic Materials, Environmental Perception, Space, Form and Structure, and Design Process. She also teaches Orthographic Drawing in Ceramic and Glass Design. She has served as visiting faculty at NID Vijayawada and FLAME University, Pune.",
+        "Vibhu began her professional journey as an Associate Designer with the Outreach Department at NID, working with the flamework cluster under the USTTAD project. She has since developed a keen interest in craft research and documentation, working with craft communities, and product development. Before joining NID as Associate Faculty, she worked as a Product Designer at Dileep Essentials Pvt. Ltd. in Jaipur. Her work there focused on material combinations, product development for brands such as Ellementry, Fabindia and Westside, and glaze research and development for H&M. Her work has been featured in ELLE DECOR, Architectural Digest, Vogue and Maison&Objet.",
+        "Outside her professional and teaching practice, Vibhu enjoys cooking and documenting traditional recipes, reading and writing poetry."
+      ],
+      "quote": "I’m drawn to the knowledge carried through making, whether in craft practice or a traditional recipe. Documenting these practices helps me understand the people, materials and histories behind them.",
+      "responsibilities": [
+        "Faculty, Design Foundation Studies"
+      ],
+      "membership": [
+        "FACULTY DESIGN FOUNDATION STUDIES"
+      ],
+      "expertise": [
+        "Ceramic and Glass Design",
+        "Design foundation teaching and studio education",
+        "Analytical and Orthographic Drawing",
+        "Geometric Construction",
+        "Colour and Basic Materials",
+        "Environmental Perception, Space, Form and Structure",
+        "Craft Research and Documentation",
+        "Product Development"
+      ],
+      "note": "The current Responsibilities section has the membership line 'FACULTY  DESIGN FOUNDATION STUDIES'; it is now in membership, so applying responsibilities removes it."
+    },
+    {
+      "op": "setPerson",
+      "slug": "swapnesh-samaiya",
+      "bio": [
+        "Swapnesh Samaiya is a designer and researcher working across games, play, interaction and communication design. His work explores experiential learning, mental health, material culture and socio-cultural narratives. He is interested in how the structures and forms of games generate different aesthetic and social experiences, and in the ways players exercise agency, imagination and expression through play.",
+        "Swapnesh holds a master’s degree in Toy and Game Design and a bachelor’s degree in Mechanical Engineering. Over five years of professional experience have taken him across academic institutions, design studios, NGOs and early-stage startups, working in various capacities as an independent practitioner. He is currently a faculty member in Digital Game Design at NID Bengaluru, where he teaches Games, Design and Play (GDP), Game System Design, Level Design and Game Spaces, Experimental and Alternative Games, and Players’ Psychology.",
+        "Alongside his work in games, Swapnesh is interested in crafts, cultural rituals and indigenous knowledge systems. He explores these interests through research and documentary film projects that engage with craft communities in Uttarakhand, Ladakh and Madhya Pradesh."
+      ],
+      "quote": "I’m interested in how the structures of a game shape the experiences, choices and possibilities that emerge through play.",
+      "responsibilities": [
+        "Discipline Faculty, Digital Game Design"
+      ],
+      "membership": [
+        "FACULTY OF IT INTEGRATED DESIGN {ITID)"
+      ],
+      "expertise": [
+        "Game Design and Game Systems",
+        "Play, Player Experience and Psychology",
+        "Interaction and Communication Design",
+        "Experiential Learning and Play",
+        "Craft, Material Culture and Socio-cultural Narratives"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "vijaya-rajendra-barge",
+      "bio": [
+        "Vijaya Rajendra Barge is an inter-media artist, printmaker and educator whose practice spans travel sketches, digital art, micro-AVs and other forms of visual expression. She completed her BFA in Textile at Sir J. J. School of Art in 2013, followed by an M.Des. in Design Research from NIFT, Mumbai. Her early training in art, followed by her engagement with design, has shaped her aesthetic sensibility and her interest in creating visuals that communicate across media.",
+        "Vijaya worked as Head of Design and Production at the fashion label Udd before choosing to focus on her art practice and the creation of visual work across different media. In 2018, she held solo exhibitions at Jehangir Art Gallery in Mumbai and Sudarshan Art Gallery in Pune. Alongside her artistic practice, she has built an academic career, serving as visiting faculty at Sir J. J. School of Art and as an Assistant Professor at Symbiosis Institute of Design for two years. She is currently Associate Faculty for Design Foundation Studies at NID Ahmedabad.",
+        "Vijaya’s approach to teaching is informed by her practice as an artist, encouraging students to observe their surroundings and discover meaning through visual relationships and composition."
+      ],
+      "quote": "I encourage students to find meaning in the compositions around them, just as I do through my own art practice.",
+      "responsibilities": [
+        "Faculty, Design Foundation Studies"
+      ],
+      "membership": [
+        "FACULTY DESIGN FOUNDATION STUDIES"
+      ],
+      "expertise": [
+        "Art and Design History",
+        "Colour Theory",
+        "Form Derivation and Development"
+      ],
+      "note": "The current Responsibilities section has the membership line 'FACULTY  DESIGN FOUNDATION STUDIES'; it is now in membership, so applying responsibilities removes it."
+    },
+    {
+      "op": "setPerson",
+      "slug": "neha-nandkumar-mandlik",
+      "bio": [
+        "Neha Nandkumar Mandlik is an architect, furniture and interior designer, researcher and educator. She studied Architecture at the undergraduate level before pursuing the Post Graduate Diploma Programme (PGDPD) in Furniture and Interior Design at the National Institute of Design (NID), which she completed in 2010. She later pursued a Master of Research in Design (MRes) at the Royal College of Art, London, UK. Her work brings together design practice, research and teaching across furniture, interiors and related design disciplines.",
+        "Neha is a faculty member in the Furniture and Interior Design discipline at NID Ahmedabad and also teaches Exhibition Design and Interaction Design at the NID Ahmedabad and Bengaluru campuses. With over 12 years of experience in the design field, she has worked as an industrial designer and has been involved in design education across India. Her industry experience includes designing and developing office furniture for Wipro Furniture Business and FMCG products for Wipro Consumer Care & Lighting in Bengaluru. She has also practised as an interior designer in Pune, working on commercial and residential projects.",
+        "Her teaching experience includes NID Bengaluru, NID Gandhinagar, NID Andhra Pradesh, NID Haryana, NIFT Jodhpur, Symbiosis Institute of Design, Anant University and Jawaharlal Nehru Engineering College. Her courses span Furniture Design, Design Research, Ergonomics, Space Design and Planning, Office and Retail Interior Space Design, Research Methodology, Systems Thinking and Design, Elements of Form, Visual Narratives and Craft Documentation.",
+        "A thinker and maker, Neha brings a research-led approach to her courses and workshops, encouraging students to learn through hands-on exploration and experimentation. Her interests include Design Research, Speculative Design, Furniture Design, Affordance, Human Factors and Ergonomics of Space, the Future of Home and Work, Sustainable and Green Spaces, and Soft Robotics."
+      ],
+      "quote": "I believe research is the soul of the design process, and that hands-on exploration and experimentation help ideas take shape.",
+      "responsibilities": [
+        "Discipline Faculty, Furniture & Interior Design"
+      ],
+      "membership": [
+        "FACULTY OF INDUSTRIAL DESIGN (ID)"
+      ],
+      "expertise": [
+        "Furniture and Interior Design",
+        "Design Research, Methodology and Speculative Design",
+        "Human Factors, Ergonomics and Affordance",
+        "Space Planning and Sustainable Environments",
+        "Systems Thinking, Soft Robotics and Future of Home and Work",
+        "Form, Visual Narratives and Craft Documentation"
+      ],
+      "note": "Name: document heading 'Neha Mandlik', CMS title 'Neha Nandkumar Mandlik' (bio uses the full name)."
+    },
+    {
+      "op": "setPerson",
+      "slug": "amarnath-praful",
+      "bio": [
+        "Amarnath Praful is a visual artist, writer and teacher whose practice is primarily centred on photography. His artistic and research practice draws on performance, text, video, archives and found material. His work is often guided by the landscape, folk and oral traditions, modernities, and the cultural and political histories of Kerala, India.",
+        "His pedagogical interests, which he explores through both writing and teaching, include contemporary photographic practices, representational politics, the history of photography in the Indian subcontinent, intermedia image practices and cinema studies. He is currently a faculty member of the Master’s programme in Photography Design at the National Institute of Design, Gandhinagar."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Faculty, Photography Design"
+      ],
+      "membership": [
+        "FACULTY OF COMMUNICATION DESIGN (CD)"
+      ],
+      "expertise": [
+        "Contemporary Photographic Practices",
+        "History of Photography in the Indian Subcontinent",
+        "Representational Politics",
+        "Intermedia Image Practices",
+        "Cinema Studies"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "varun-shashni",
+      "bio": [
+        "Varun Shashni is a design educator and practitioner whose experience spans apparel design, merchandising, craft-based fashion and design education. He holds a Master’s degree in Apparel Design and Merchandising from the National Institute of Design (NID) and a degree in Design from the National Institute of Fashion Technology (NIFT), New Delhi. His professional journey brings together industry experience and an interest in how craft traditions, changing fashion trends and new approaches to design can inform contemporary apparel practice.",
+        "Varun began his career with an export house, designing knitted casualwear for the Indian retail market, before joining Hennes & Mauritz India Limited (H&M), where he coordinated design development between Indian manufacturers and the team in Sweden. He later became the first full-time designer appointed by Fabindia when the brand established its in-house design team. As Senior Designer, he worked across apparel and garment accessories, initiating craft co-design, craft revival, value addition, diversification and vendor development. He also helped conceptualise and develop Fabindia’s first women’s occasion and wedding wear collection and contributed to uniform design projects. This experience gave him a broad understanding of ethnic and fusion wear, as well as the craft-based fashion business in India.",
+        "At Biba Apparels, Varun worked as Senior Design Manager, overseeing design development for coordinated sets in ethnic womenswear and leading vendor design and customer feedback meetings. He subsequently joined the Indian Institute of Art and Design, New Delhi, as Assistant Professor, where he led the third year of the Fashion Design programme and taught Craft Internship, Design for Retail, Design Development, Trends and Collection Development. In recent years, he has continued to practise as a design academician while leading independent projects for Aditya Birla Fashion and Retail Limited and Rangsutra Crafts Private Limited. His work with Rangsutra included developing an apparel collection incorporating traditional hand embroideries from Rajasthan.",
+        "Varun joined the Apparel Design faculty at NID in 2020. He also holds a Post Graduate Certificate in Teaching and Learning for Higher Education from Kingston University, UK. The one-year programme followed the UK Professional Standards Framework (UKPSF), with a focus on active and reflective learning in higher education.",
+        "Outside work, Varun is a sports enthusiast who enjoys playing cricket, soccer and table tennis. He also has a passion for music and films, and values spending time with his family"
+      ],
+      "quote": "I’m interested in how craft, changing fashion trends and creative thinking can come together to shape new possibilities in apparel design.",
+      "responsibilities": [
+        "Discipline Faculty, Apparel Design",
+        "Additional Core Faculty Members for TAAD"
+      ],
+      "membership": [],
+      "expertise": [
+        "Apparel Design and Merchandising",
+        "Craft-based Apparel Design and Craft Co-design",
+        "Craft Revival and Value Addition",
+        "Fashion Trends and Collection Development",
+        "Design for Retail",
+        "3D Visualisation for Fashion",
+        "Creative Thinking"
+      ],
+      "note": "The last bio paragraph has no final full stop in the document; left as is."
+    },
+    {
+      "op": "setPerson",
+      "slug": "nijoo-dubey",
+      "bio": [
+        "Nijoo Dubey is a design educator and researcher whose work spans design foundations, colour, form and the relationship between design and everyday experience. After completing her undergraduate degree in Architecture at Maulana Azad National Institute of Technology, Bhopal, she pursued a master’s degree in Furniture and Interior Design at the NID, Ahmedabad. She has taught postgraduate foundation studies for over a decade and has taught across disciplines including Furniture and Interior Design, Product Design and Design for Retail Experience. Her courses include Design Process, Form Studies, Colour and Form, Research Methodology, Experience and Service Design, Colour, Material and Finish, Human Factors, and Design Projects.",
+        "A significant part of Nijoo’s work has been her engagement with colour research. She was associated with the NID–Asian Paints Colour Research Lab as Coordinator at both the Bengaluru and Ahmedabad campuses, contributing to the establishment of the lab, its experiments and research. This work led to the design of some of the first colour-selection catalogues in the country. Papers emerging from this research have been presented at international conferences organised by the International Colour Association (AIC) and the International Colour Vision Society (ICVS). She is currently pursuing her PhD at NID Ahmedabad, researching the intersection of colour, culture and products.",
+        "Nijoo’s engagement with design education extends beyond the classroom. She presented a paper on postgraduate foundation studies at the Designing Design Education for India conference organised by the India Design Council. She also presented her portfolio of colour-teaching tools at the Council’s Future of Design Education workshop. Her work with design and industry includes workshops for Big Bazaar, Kohler, AIG and KPMG on Experience Design, Space Design, Space Trends, Visual Merchandising and Visual Design. She conducted Narratives in Artifacts, a workshop on product life cycles, at the World Future Trends Summit. She also chaired Insight 2015, the first Design Research symposium in India, as described in the original profile.",
+        "Alongside her teaching and research, Nijoo has undertaken several institutional responsibilities at NID, serving on the Library Committee and working in Placements and Industry Relations. She has led the Design for Retail Experience and Universal Design departments and contributed to the NID Vision 2025 report. She describes herself as someone with creative design capabilities, an eye for detail and an inherent acumen in fine arts."
+      ],
+      "quote": "I genuinely believe that good design can make the world a more beautiful, kinder, cleaner and more interesting place, and make every moment of life rich and meaningful.",
+      "responsibilities": [
+        "Discipline Lead, Design for Retail Experience",
+        "Discipline Faculty, Design for Retail Experience"
+      ],
+      "membership": [
+        "FACULTY OF INDUSTRIAL DESIGN (ID)"
+      ],
+      "expertise": [
+        "Design Foundations, Process and Form Studies",
+        "Colour Research, Culture and Material-Finish Design",
+        "Experience and Service Design",
+        "Space Design and Visual Merchandising",
+        "Design Research, Human Factors and Product Life Cycles"
+      ],
+      "note": "Quote: a stray 's' before the opening quotation mark was removed. Bio paragraph 4 ends 'as described in the original profile.', which reads like an editor's aside; copied verbatim, confirm with the content owner."
+    },
+    {
+      "op": "setPerson",
+      "slug": "shafique-afzal",
+      "bio": [
+        "Shafique Afzal is a faculty member in the Textile Design discipline at the National Institute of Design (NID). His journey in design began in Varanasi, where he pursued a Bachelor of Fine Arts (BFA) in Painting at Banaras Hindu University. Alongside his studies, he worked with leading handloom textile organisations in Varanasi, developing fabrics and surfaces for printed and woven textiles serving both domestic and export markets. These early experiences brought together his training in the visual arts and his engagement with textile design and production.",
+        "In 2006, before joining NID as a postgraduate student, Shafique worked on an Outreach project for the Tamil Nadu Textile Cluster, developing a range of contemporary designs for handloom weavers in the state. He completed his Post Graduate Diploma Programme in Textile Design at NID in 2009, after which he spent nearly seven years working in textile industries in India and abroad. His professional practice spans hand weaving, electronic Jacquard and digital printing.",
+        "Shafique joined NID as a faculty member in Textile Design in January 2017. He teaches Basic and Advanced Print Design, Surface Design and Advanced Weaving to students in the Bachelor of Design (B.Des.) and Master of Design (M.Des.) programmes."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Lead, Textile Design",
+        "Discipline Faculty, Textile Design"
+      ],
+      "membership": [
+        "FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"
+      ],
+      "expertise": [
+        "Textile Design and Surface Development",
+        "Hand Weaving",
+        "Electronic Jacquard",
+        "Print Design and Digital Printing",
+        "Fabric Development for Domestic and Export Markets"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "ketankumar-vadodaria",
+      "bio": [
+        "Dr. Ketankumar Vadodaria is an Associate Senior Faculty member in the Textile Design discipline at the National Institute of Design (NID), Ahmedabad. His interests span conventional textiles and the development and processing of functional, technical and medical textiles, nanotextiles and flexible smart materials. He completed his bachelor's and postgraduate degrees in Textile Engineering at M.S. University of Vadodara, Gujarat, before pursuing a PhD in Smart and Functional Textiles at Heriot-Watt University, UK, through the School of Textiles and Design and the Research Institute for Flexible Materials (RiFLEX). He is also pursuing an MBA through IGNOU.",
+        "Before joining NID, Dr. Vadodaria worked in production, quality assurance and technical services across several textile sectors, including spinning, denim and grey fabric manufacturing, and home textiles. He subsequently worked as a researcher and scientist at national textile research organisations, including ATIRA (Ahmedabad Textile Industry's Research Association), MANTRA (Manmade Textile Research Association) and SITRA (The South India Textile Research Association). In his previous role, he served as Principal Scientist B and Head of the Centre of Excellence (CoE) for Medical Textiles at SITRA, which is linked to the Ministry of Textiles.",
+        "At SITRA, he led a centre that supported the medical textile industry through research and development, testing, training, marketing support and the formulation of Bureau of Indian Standards (BIS) standards. Its work also included organising exhibitions, seminars, workshops, industry meets and buyer-seller meets; preparing bankable detailed project reports for medical textile manufacturing in India; providing techno-commercial consultation to industry, government agencies, academic institutions and individuals; and publishing a medical textile bulletin. Under his leadership, the division operated NABL-accredited physical, biological, microbiology and biotechnology, and chemistry laboratories covering analytical and polymer testing. It also ran an incubation centre to support emerging medical textile startups. Several seminars, workshops and national and international exhibitions, including Meditex 2018 at the Bombay Convention and Exhibition Centre in Mumbai, were organised under his leadership.",
+        "His research and development work has involved funded projects supported by industry and agencies including the Department of Biotechnology (DBT), Nanomission, the Department of Science and Technology (DST), the Defence Research and Development Organisation (DRDO), the Biotechnology Industry Research Assistance Council (BIRAC) and the Ministry of Textiles. He has served as Principal Investigator and Co-Principal Investigator on projects involving medical and technical textile products, nanofibres, smart materials, testing instruments and process development. His scholarly contributions include articles and book chapters in national and international journals and books, patents, articles in commercial magazines, and papers presented at national and international conferences.",
+        "His work has spanned textile manufacturing, applied research and technical support to industry, with particular depth in medical and technical textiles and the development of functional and smart materials."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Head, International Centre for Natural Fibers",
+        "Discipline Faculty, Textile Design"
+      ],
+      "membership": [
+        "FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"
+      ],
+      "expertise": [
+        "Functional and Technical Textiles",
+        "Medical Textiles",
+        "Nanotextiles and Nanofibres",
+        "Smart and Flexible Materials",
+        "Textile Engineering, Processing and Testing"
+      ],
+      "note": "Name: document heading 'Ketankumar Vadodaria', CMS title 'Dr Ketankumar Vadodaria'. This document, not the lab framework document, is the source for his bio."
+    },
+    {
+      "op": "setPerson",
+      "slug": "ajay-kumar-tiwari",
+      "bio": [
+        "Ajay Kumar Tiwari’s journey into animation brings together his academic background in the life sciences, his experience in animation production and his work in design education. He holds a postgraduate degree in Botany, specialising in Plant Pathology, from Government College of Science, Raipur. He subsequently worked for three years as an animation artist across educational content development, animated television series production, industrial animation and web animation. He also taught undergraduate students at the School of Life Sciences, MATS University, Raipur, for a year before enrolling in the Animation Film Design discipline at the National Institute of Design (NID) in 2004.",
+        "Ajay joined NID as a faculty member in 2008. Since then, he has taught across Animation Film Design, Film and Video Communication, New Media Design, Graphic Design, Design for Digital Experience, Toy and Game Design, and Foundation Studies. His teaching has included Screenwriting, Film Language, Experimental Animation, Sequential Narrative Design for Comic Books and Graphic Novels, Elements of Moving Images, Media and Technology, and Animation Production using Flash.",
+        "His research interests include experimental animation and the application of animation in education, medical communication and social communication. In 2007 and 2009, Ajay headed the team that was instrumental in bringing student films from animation schools around the world to Chitrakatha, the international student animation film festival held at NID, and preselecting the films for the festival.",
+        "His engagement with animation education also extends beyond NID. In 2011, he mentored IEEE students at the Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT), Gandhinagar, in conducting the Animation and Design track during the institute’s Summer School. In 2009, he conducted a workshop on Animated Storytelling at the Indian Institute of Information Technology, Allahabad."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Lead, Animation Film Design",
+        "Discipline Faculty, Animation Film Design"
+      ],
+      "membership": [
+        "FACULTY OF COMMUNICATION DESIGN (CD)"
+      ],
+      "expertise": [
+        "Animation Film Design and Experimental Animation",
+        "Screenwriting, Film Language and Sequential Narrative",
+        "Moving Images, Media and Technology",
+        "Animation Production",
+        "Animation for Education, Medical and Social Communication"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "kaushik-chakraborty",
+      "bio": [
+        "Kaushik Chakraborty enrolled in the Faculty Development Programme at the National Institute of Design (NID) and joined the institute as a faculty member in the Communication Design discipline in 2010. He holds postgraduate diplomas in Animation Creation and Direction from the Indo-Italian Institute for Development Communication, Kolkata, and Multimedia Development Technology from MTDRC at Jadavpur University, Kolkata. He has five years of industry experience and taught at NID for three years before joining the institute as faculty.",
+        "At NID, Kaushik is part of the faculty group contributing to Freehand Drawing and Environmental Perception in the Foundation Programme. In Animation Design, he teaches Drawing and Basics of Locomotion. He also conducted a workshop on Basics of Animation as part of the institute's summer workshops in 2011.",
+        "Before joining NID as faculty, Kaushik worked as a visualiser and animator at Riddhi Management Services and Netguru. His project experience includes Geographic Information System (GIS) work for Gram Panchayats, series animation, web animation and animation content for mobile phones.",
+        "Outside his professional work, Kaushik enjoys reading, photography and learning foreign languages."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Faculty, Animation Film Design",
+        "Faculty, Design Foundation Studies"
+      ],
+      "membership": [
+        "FACULTY OF COMMUNICATION DESIGN (CD)"
+      ],
+      "expertise": [
+        "Animation Creation and Direction",
+        "Drawing and Basics of Locomotion",
+        "Visualisation",
+        "Series and Web Animation",
+        "Mobile Animation Content"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "aarti-srivastava",
+      "bio": [
+        "Aarti Srivastava has been a faculty member in the Textile Design discipline at the National Institute of Design (NID) since 2010. She graduated in Painting and Literature from Vikram University, Ujjain, and subsequently earned a diploma in Textile Design from NID. Before joining the institute, she spent ten years in the textile industry, working with various export houses as Head Designer. Her work involved designing home furnishings for international markets, using a range of textile materials and techniques.",
+        "At NID, Aarti teaches weaving, with a focus on basic and advanced woven constructions. Alongside her teaching, she is involved in an outreach project with the Indira Gandhi National Centre for the Arts (IGNCA), documenting the textile traditions of north-east India. She currently leads a team of researchers undertaking extensive fieldwork and documentation of Assam's textile traditions."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Head, Outreach Programs",
+        "Discipline Faculty, Textile Design",
+        "Additional Core Faculty Members for TAAD"
+      ],
+      "membership": [],
+      "expertise": [
+        "Textile Design and Woven Constructions",
+        "Basic and Advanced Weaving",
+        "Home Furnishing Design",
+        "Textile Materials and Techniques",
+        "Textile Documentation and Field Research",
+        "Textile Traditions of North-East India"
+      ],
+      "note": "Name: document heading 'Aarti Shrivastava', CMS title 'Aarti Srivastava' (the bio text and email use Srivastava)."
+    },
+    {
+      "op": "setPerson",
+      "slug": "anju-pawar",
+      "bio": [
+        "Anju Pawar is a ceramic designer, artist and educator with over 20 years of experience in design practice and education. She graduated in Sculpture from the Faculty of Fine Arts, M.S. University of Baroda, in 1993, and subsequently joined the Industrial Ceramic Design discipline at the NID, Ahmedabad, through the Advanced Entry Programme (AEP), specialising in Ceramic Design. Her initial exposure to ceramics during her undergraduate years was under the guidance of Ms Jyotshna Bhatt, a noted ceramic artist.",
+        "Her practice spans commissioned handmade ceramics, material exploration and product development. Working from a studio in a rural area of Baroda, Anju contributed to local livelihood development through teaching and training women in handcrafted ceramics. She developed a range of handmade ceramic products, which were initially designed by her and produced by the women she trained. She has also collaborated with architects and interior designers on ceramic projects for interior spaces. Her work has been exhibited in numerous group and solo shows across the country, and she has participated in various workshops.",
+        "Material exploration is central to Anju's practice. Driven by an interest in discovering how materials can be transformed to achieve desired results, she has developed a range of clay bodies and glazes for earthenware and stoneware, including ash and Raku glazes. Her ceramic work draws inspiration from nature, particularly its forms, which she continues to explore through her creations. Simplicity is central to her design approach, informing forms that are direct, restrained and visually appealing."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Head, Faculty of Industrial Design",
+        "Discipline Faculty, Ceramic & Glass Design"
+      ],
+      "membership": [
+        "FACULTY OF INDUSTRIAL DESIGN (ID)",
+        "FACULTY OF COMMUNICATION DESIGN (CD)"
+      ],
+      "expertise": [
+        "Ceramic Design and Handmade Ceramics",
+        "Sculpture and Form Development",
+        "Clay Body and Glaze Development",
+        "Earthenware, Stoneware and Raku",
+        "Craft-based Product Development and Community Training"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "jitendra-singh-rajput",
+      "bio": [
+        "Jitendra Singh Rajput is a design educator and practitioner with over 18 years of professional experience. He holds a bachelor's degree in Mechanical Engineering and a postgraduate qualification in Strategic Design Management from the NID. Before joining NID in 2010, he worked in the research and development departments of organisations in the automotive and heavy engineering sectors. He has been a faculty member in Strategic Design Management since 2013.",
+        "His teaching spans Design Economics, Entrepreneurship, Design Management and Design Research. His interests include strategic planning, policy design and systems thinking. He also leads NID's Design Clinic Scheme as Project Head, an initiative of NID and the Ministry of Micro, Small and Medium Enterprises (MSME), Government of India. The scheme promotes design awareness and value creation among MSMEs through design interventions, providing funding and handholding support to help businesses become more competitive. Its outreach and implementation strategies demonstrate how strategic design can inform the delivery of public policy and support enterprise development.",
+        "At NID, Jitendra has been involved in social development projects exploring the potential of strategic design interventions. These have addressed small businesses, the medical devices sector, heritage cities and traffic challenges, often in collaboration with government agencies. He was also co-coordinator of the Design for Social Development Conference 2019, organised by NID and the World Design Organization (WDO). The conference revisited the 1979 Ahmedabad Declaration on Industrial Design for Development, a landmark document addressing the role of design in social development."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Dean, NID Gandhinagar Campus",
+        "Discipline Faculty, Strategic Design Management"
+      ],
+      "membership": [
+        "FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"
+      ],
+      "expertise": [
+        "Strategic Design Management",
+        "Design Economics and Entrepreneurship",
+        "Strategic Planning and Policy Design",
+        "Systems Thinking",
+        "Design Research",
+        "Design for Social Development",
+        "MSME Development and Design Intervention"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "dhiman-sengupta",
+      "bio": [
+        "Dhiman Sengupta graduated from the National Institute of Design (NID) in 1999 in Animation Film Design. He spent a decade working in Mumbai and Delhi across e-learning, broadcast, motion graphics and visual effects. He is currently a Senior Faculty member in the Animation Film Design discipline, where he has taught for fifteen years and served as Discipline Lead for nine years, from 2014 to 2023.",
+        "His teaching at NID has encompassed Storyboarding, Sequential and Graphic Narratives, Time and Image, Motion Graphics, Sound Design and Music Appreciation. He has also taught Geometric Construction in the Design Foundation and Apparel Design programmes. Beyond teaching, he is a poet, musician, comic-book artist and visual artist, with a keen interest in geometry and film.",
+        "Dhiman is a prolific pen-and-ink artist and held his first solo exhibition at Alliance Française d’Ahmedabad in June 2022. His academic and professional engagements include serving as an invited juror at the Toronto Animation Arts Festival International (TAAFI) in 2021 and at FirstCut, Pune, in the Animation category in 2022. In 2019, he was invited on a faculty exchange to The Glasgow School of Art, where he conducted a fifteen-day animation workshop for BA Illustration students.",
+        "A key area of his research is geometric patterns and their manifestations through history, a subject he explores through lectures and workshops."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Faculty, Animation Film Design"
+      ],
+      "membership": [
+        "FACULTY OF COMMUNICATION DESIGN (CD)"
+      ],
+      "expertise": [
+        "Animation Film Design",
+        "Storyboarding and Sequential Narratives",
+        "Motion Graphics and Visual Effects",
+        "Sound Design and Music Appreciation",
+        "Geometric Patterns and Historical Studies",
+        "Pen-and-Ink Art and Visual Illustration"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "jonak-das",
+      "bio": [
+        "Jonak Das joined the National Institute of Design (NID), Ahmedabad, in 2016 as a faculty member in the Exhibition Design discipline. He served as Discipline Lead from June 2017 to February 2022. Since March 2022, he has been a faculty member in the Design for Retail Experience (DRE) discipline at NID Bengaluru. His academic work involves guiding projects in systems design, spatial perception, form, exhibition design, materials and geometry. His research interests include the design of learning tools, spaces and environments. Alongside his academic responsibilities, he undertakes professional design projects on behalf of the institute, spanning pavilion and museum design, spatial design, product design, crafts and pedagogic structures. He also heads Industry Relations and Alumni Affairs, working on strategies and frameworks for engagement with industry and the NID alumni community.",
+        "Jonak graduated from NID in 1999 with a specialisation in Product Design under the Industrial Design discipline. He has over 23 years of professional experience across spatial environments, products, experience design, spatial branding and communication design. His work spans more than 50 projects involving pavilions, museums, exhibitions, retail, office and hospitality interiors, signage systems, environmental branding and event experiences, as well as the development of products and systems for these sectors. He has worked with several Delhi based design firms, including Design Habit, Kaaru, Itu Chaudhuri Design and Lopez Design, where he served as Project Director before joining NID.",
+        "Craft has been another important area of Jonak's professional engagement. He has undertaken craft product and systems development projects with NID, other academic institutions, NGOs and private firms. His work has also included research and field documentation as a Research Associate and Field Researcher for NID's publication, The Handbook of Handicrafts. Before joining NID, he taught as visiting faculty at several institutions across India, working with undergraduate and postgraduate students in different disciplines. Outside his professional and academic work, Jonak enjoys travelling, exploring cultural narratives and reading."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Faculty, Exhibition Design"
+      ],
+      "membership": [
+        "FACULTY OF COMMUNICATION DESIGN (CD)",
+        "FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"
+      ],
+      "expertise": [
+        "Exhibition, Pavilion and Museum Design",
+        "Spatial, Retail and Interior Design",
+        "Experience Design, Spatial Branding and Communication",
+        "Systems and Product Design",
+        "Craft-based Design, Research and Learning Environments"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "amit-kumar-sinha",
+      "bio": [
+        "Dr. Amit Kumar Sinha is a design educator and researcher whose practice has evolved from conceptual explorations towards context-led, holistic approaches to design. His work engages with socio-cultural contexts, systems thinking, design for the common good and ethical approaches to design. An alumnus of NID's 1996 postgraduate batch, he holds a Bachelor's degree in Sociology (Honours) and a Master's degree in Anthropology. He joined NID in 2009, following extensive professional experience in the design industry, and has since developed his practice as an educator and researcher. He is currently pursuing a PhD at NID.",
+        "His research interests bring together design-specific research methods and cross-disciplinary enquiry. These include developing systematic approaches to intuitive concept design, colour-human interaction, anthropology of design, cultural ergonomics, body data mapping, systems design and functional clothing. His teaching spans foundational subjects such as colour, form, design drawing and materials, alongside the guidance of key design projects. His project work places particular emphasis on understanding people and their contexts, and on applying design to wider social and cultural concerns.",
+        "Between 2009 and 2018, Amit played an instrumental role in establishing the operational and infrastructural foundations of the Apparel Design discipline at NID Gandhinagar. His professional contributions at NID have included developing design curricula, designing functional clothing and uniforms, and conducting professional training workshops. He has also been actively involved with emerging research and innovation centres. Through classroom projects, he has collaborated with several industries and mentored students participating in reputed design challenges. His work brings research, cross-disciplinary perspectives and contextual understanding into design practice and education."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Activity Chairperson, Integrated Design Services",
+        "Activity Vice-Chairperson, PEP",
+        "Head, Ph.D. Programme",
+        "Discipline Faculty, Apparel Design"
+      ],
+      "membership": [
+        "FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"
+      ],
+      "expertise": [
+        "Design Research",
+        "Systems Thinking",
+        "Colour-Human Interaction",
+        "Design Anthropology and Cultural Ergonomics",
+        "Body Data Mapping",
+        "Functional Clothing",
+        "Design Education and Curriculum Development"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "jignesh-khakhar",
+      "bio": [
+        "Dr. Jignesh Khakhar is an Associate Professor at the NID, Ahmedabad. He led the internationally award-winning Master's programme in New Media Design from 2009 to 2024, contributing to the development of discourse and practice around the design of technology. Earlier, between 2008 and 2009, he set up the Master's programme in Information and Interface Design at NID's Bengaluru campus. Alumni of the New Media Design programme have gone on to establish some of the country's first-of-their-kind startups and studios at the intersection of design and technology.",
+        "As Dean of NID's Gandhinagar campus from 2019 to 2024, Jignesh was an ex-officio member of the Institute's Governing Council, Standing Committee and Senate. He contributed to institutional leadership through the development of strategies and policies for organisational change and their implementation. In earlier roles as Chairperson of Research and Publications, Chair of the Knowledge Management Centre, Head of Information Technology and Chair of Space Planning, he led transformative initiatives across NID's campuses.",
+        "Jignesh holds a Bachelor's degree in Architecture from the Leicester School of Architecture (LSA), De Montfort University (2001), and a doctoral degree from the Welsh School of Architecture (WSA), Cardiff University (2008). Before joining NID, he worked at WSA as a Teaching Assistant and subsequently as a Professional Tutor.",
+        "His interests span the design of technology, pedagogy, design philosophy and ethics, with particular attention to the generation of ideas and concepts that lead to innovation and invention. He is the author of Pedagogical Pocketbook: A Field Guide on Design, whose second edition he self-published in 2024. He is currently working on three further pocketbooks: Design is Shaping, Design is Setting: A Design Ethics Primer, and Obviosity: Functional Beauty in Design."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Lead, Exhibition Design",
+        "Discipline Faculty, New Media Design"
+      ],
+      "membership": [
+        "FACULTY OF IT INTEGRATED DESIGN {ITID)"
+      ],
+      "expertise": [
+        "Design of Technology",
+        "Design Pedagogy",
+        "Design Philosophy and Ethics",
+        "Idea and Concept Development",
+        "Innovation and Invention"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "tanishka-kachru",
+      "bio": [
+        "Tanishka Kachru is a design educator, researcher and curator whose work engages with design history, exhibition-making, museums and heritage interpretation. She holds an MA in History of Design and the Decorative Arts (2001) from Parsons School of Design, New York, and a Bachelor of Architecture (1997) from the University of Bombay. Her teaching includes History and Theory of Exhibition Design, Design for Museums and Heritage Spaces, and Design for Social Change.",
+        "Her research interests bring postcolonial and feminist perspectives to design histories, alongside enquiries into digital heritage interpretation and discourses of heritage in smart cities. Her publications include The Staging of Indian National Identity through Exhibitions: 1850 to 1947, in The Routledge Companion to Design Studies (2016); Contemporary Reflections on NID History: Teaching through the Design Archive, published in Bauhaus Imaginista Journal (2019); and The Routledge Handbook of Craft and Sustainability in India (2024), which she co-edited with Reecca Reubens. She also co-edited Nakashima at NID (2017) with Adira Thekkuveettil. Her forthcoming contribution, Sujata Keshavan: Women Designers in India, appears in Elizabeth Resnick's edited volume Women Graphic Designers: Rebalancing the Canon, published by Bloomsbury.",
+        "Her professional projects span museum development, heritage interpretation and community-based design. These include the permanent exhibition for IIMA Archives, Ahmedabad (2021); a museum on the life of Swami Vivekananda for the Ramakrishna Mission at Khetri, Rajasthan (2019); and work for the Kasturbhai Lalbhai Museum, Ahmedabad (2017). Earlier projects include designing and delivering Transformation in Museums, a training programme for the National Council of Science Museums (2013); designing a community museum in Banaskantha, Gujarat, for SEWA (2012); and research for an integrated heritage-based development plan for Taj Ganj, Agra, commissioned by the Directorate of Tourism, Uttar Pradesh (2012).",
+        "Her curatorial work includes Nakashima at NID (2016), an exhibition on the life and work of Japanese-American craftsman George Nakashima; Centre and Beyond (February 2019), co-curated with Neelima Hasija, presenting fifty years of Ceramic and Glass Design at NID; and The Scholarly Work of Haku Shah: Votive Terracotta of India (February to March 2019), which she curated. Across her research, teaching and curatorial practice, Tanishka explores how exhibitions, museums and design histories can make cultural knowledge accessible and bring different perspectives to the interpretation of heritage."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Faculty, Exhibition Design"
+      ],
+      "membership": [
+        "FACULTY OF COMMUNICATION DESIGN (CD)"
+      ],
+      "expertise": [
+        "Exhibition and Museum Design",
+        "Design History: Postcolonial and Feminist Perspectives",
+        "Heritage Interpretation and Digital Heritage",
+        "Craft, Sustainability and Cultural Heritage",
+        "Curatorial Practice and Design for Social Change"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "bhavin-kothari",
+      "bio": [
+        "Bhavin Kothari is a Senior Faculty member in the Strategic Design Management discipline at the National Institute of Design (NID), with over 21 years of professional experience. A qualified Engineer-Planner from CEPT University, he also holds a master's degree in Intellectual Property Rights from NALSAR University. He has undertaken specialised training in Design Management through the Association for Overseas Technical Scholarship (AOTS), Japan.",
+        "His work brings together strategic design, innovation management, intellectual property and the circular economy. He has been instrumental in revamping, developing and strengthening the Strategic Design Management curriculum at NID, and has actively worked to build intellectual property awareness among designers, both within the institute and across the wider design community. An innovation specialist, he mentors organisations on applying Design Thinking and Innovation Management to organisational strategy and transformation. His professional and academic interests also include organisation design and business model innovation for the creative industries.",
+        "At NID, Bhavin serves as a faculty mentor in Design Management. His wider engagement includes serving on the Executive Board of the Gujarat Innovation Society and mentoring Gujarat Technological University in integrating Design Thinking into the engineering curriculum across all disciplines. He also contributed to establishing the National Institute of Design at Kurukshetra as faculty advisor for its education programme.",
+        "His involvement in innovation policy and ecosystem development extends to the Atal Innovation Mission (AIM) of NITI Aayog, Government of India. He has contributed to the Innovation Initiative Support Task Force, particularly in developing the Innovation Toolkit initiated by the Prime Minister's Office. At NID, he has also mentored a student who received the Schmidt-MacArthur Fellowship of the Ellen MacArthur Foundation for work in the circular economy. His academic engagement includes publishing, presenting, attending and organising forums and conferences in his areas of expertise."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Faculty, Strategic Design Management"
+      ],
+      "membership": [
+        "FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"
+      ],
+      "expertise": [
+        "Strategic Design",
+        "Intellectual Property",
+        "Innovation Management",
+        "Organisation and Business Design",
+        "Circular Economy"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "swasti-singh-ghai",
+      "bio": [
+        "Swasti Singh Ghai has been a faculty member at the NID since June 2006 and currently leads the Textile Design discipline. Her teaching spans Textile Design and the Design Foundation Programme. Her work and research interests centre on design for social development, ethnography, sustainability in textiles and crafts, and the intersections of design, craft and culture. She contributes to and guides design projects emerging from these areas of enquiry.",
+        "A significant part of her work has involved documenting and engaging with traditional craft practices and communities. She has recently completed the compilation of a two-volume set of documents on the textile traditions of Arunachal Pradesh, following a seven-year project sponsored by the Indira Gandhi National Centre for the Arts (IGNCA). She served as State Head for the project, which was supported by NID's Outreach Programme Department.",
+        "Swasti completed the four-year School Leavers Professional Education Programme at NID in 1999, specialising in Textile Design. Before joining NID as faculty, she worked as a design facilitator with organisations including Udyogini, Delhi, and grassroots organisations such as URMUL Marusthali Bunkar Vikas Samiti (UMBVS), URMUL Trust, Srajamyaham and community-based initiatives across the desert districts of Rajasthan. She also worked with the Self Employed Women's Association (SEWA), Gujarat.",
+        "Her engagement with development and craft research extended to collaborations with research teams from the International Labour Organization (ILO), Swiss Development Cooperation (SDC) and Tearfund, contributing to efforts towards better integration of culture and development. She has also served as visiting faculty at the Indian Institute of Craft and Design (IICD), Jaipur, and Kalaraksha Vidyalaya, now Somaiya Kala Vidya, in Kutch, a design school for artisans."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Head & Programme Lead, Design Foundation Studies",
+        "Discipline Faculty, Textile Design",
+        "Additional Core Faculty Members for TAAD"
+      ],
+      "membership": [],
+      "expertise": [
+        "Textile Design and Craft",
+        "Design for Social Development",
+        "Ethnographic Research and Documentation",
+        "Textile and Craft Sustainability",
+        "Design, Craft and Culture"
+      ],
+      "note": "Name: document heading 'Dr. Swasti Singh Ghai', CMS title 'Swasti Singh Ghai'."
+    },
+    {
+      "op": "setPerson",
+      "slug": "v-sakthivel",
+      "bio": [
+        "V. Sakthivel has been teaching at the NID since 2006. His teaching includes Fibre and Yarn, Dyeing, Basic Weaving and Introduction to Textiles. Before joining NID's Faculty Development Programme, he completed a Diploma in Handloom Technology (1994–1997), followed by a bachelor's degree in Business Administration.",
+        "His research interests include design for the handloom sector, indigenous Indian cotton and natural indigo dyeing traditions. His professional projects include Design Development for Khadi for the Khadi and Village Industries Commission (KVIC), Mumbai (2001); Design Development for Coir and Natural Fibres for the Coir Board, Kochi (2002–2003); Design Development for Handloom Weavers in Andhra Pradesh for the Department of Handlooms and Textiles, Government of Andhra Pradesh (2003–2005); and Documentation of Textile Traditions of the North East, focusing on Meghalaya (2011).",
+        "Sakthivel has also contributed to discussions on traditional dyeing practices through research and academic presentations. In November 1997, he co-authored and presented a paper on Indigo Dyeing and NID with Swasti Singh Ghai and Shilpa Das at a seminar on Indigo held at the India International Centre (IIC), New Delhi."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Head, Smart Handloom Innovation Centre",
+        "Head, Faculty Development Programmes",
+        "Discipline Faculty, Textile Design",
+        "Additional Core Faculty Members for TAAD"
+      ],
+      "membership": [],
+      "expertise": [
+        "Fibre and Yarn",
+        "Dyeing and Natural Indigo",
+        "Handloom Technology and Weaving",
+        "Indigenous Cotton and Natural Fibres",
+        "Handloom Design Development",
+        "Textile Documentation and Traditions"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "tridha-gajjar",
+      "bio": [
+        "Tridha Gajjar is a design educator and researcher with a longstanding commitment to academics and design education. She completed her Master of Fine Arts (MFA) in Applied Arts, specialising in Visualization, in 1995, followed by a PhD in Applied Arts from Banaras Hindu University (BHU), Varanasi, in 2001. Her doctoral research examined the Origin and Development of Printing in Context of Advertising. She received both Junior and Senior Research Fellowships (JRF and SRF) from the University Grants Commission (UGC).",
+        "Tridha joined the NID in 2004 as a Faculty Trainee and became Associate Faculty in the Graphic Design discipline in 2006. She is currently Senior Faculty and Discipline Lead of Graphic Design. She teaches at both B.Des. and M.Des. levels across disciplines. Her teaching includes Fundamentals of Colour, Composition and Theory of Visual Perception. Within Graphic Design, she teaches Visual Thinking, Symbols, Metaphors and Meaning-making, Visual Perception, Packaging Design and Print Production, and guides students through their undergraduate and postgraduate design projects.",
+        "Over the years, Tridha has developed a keen interest in Packaging Design. Her approach to design regards creativity as a process of experimentation, exploration and organisation, accompanied by the responsibility to share ideas with the world thoughtfully.",
+        "Her academic and professional contributions extend to design education, curriculum development and evaluation. She has served on juries at the Faculty of Visual Arts, BHU, and as a foreign examiner at the Department of Integrated Design, University of Moratuwa, Sri Lanka. She has also been an expert member for faculty selection at IIT Hyderabad, NID Jorhat and NID Kurukshetra, and served on the task force committee responsible for finalising the B.Tech. and M.Tech. syllabi at the Indian Institute of Packaging, Mumbai.",
+        "Tridha has been invited as a guest speaker at the National Conference on Consumer Packaging (2014) and the World Packaging Congress (2015). In recognition of her contributions, she received the Distinguished Alumnus Award at the International BHU Alumni Meet in 2015."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Activity Chairperson, Research & Publications",
+        "Head, Faculty of Communication Design",
+        "Discipline Faculty, Graphic Design"
+      ],
+      "membership": [
+        "FACULTY OF COMMUNICATION DESIGN (CD)"
+      ],
+      "expertise": [
+        "Graphic Design",
+        "Packaging Design",
+        "Visual Thinking and Communication",
+        "Colour and Visual Perception",
+        "Print Production",
+        "Design Education and Curriculum Development"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "bhaumik-nagar",
+      "bio": [
+        "Dr. Bhaumik Nagar is a Senior Faculty member in the New Media Design programme at the NID, where he also serves as Vice Activity Chairperson of the Continuing Education Programme. He joined NID in 2007 and brings 27 years of professional experience across engineering, technology and design. He holds a bachelor's degree in Electronics and Communications Engineering, a master's degree in Computer Engineering, and a PhD in Engineering and Technology. His doctoral research focused on enhancing the performance of SPARQL queries over the Semantic Web.",
+        "His professional practice includes solution architecture and user interface and experience design for large-scale digital applications. For Mahindra & Mahindra Financial Services Ltd. (MMFSL), Mumbai, he designed and developed the solution architecture and user experience for Fast Forward, a web, mobile and tablet application serving more than 1,700 branches and 10,000 field executives. For Tata Consultancy Services (TCS), Mumbai, he worked on the user interface and experience design of TCS iON Digital Assessment Solution, a platform that enables large-scale digital assessments and reduces the examination cycle from nine months to one month. Used by more than 3,000 schools, universities and educational boards globally, the platform was designed to recreate the experience of evaluating physical answer booklets on tablets, while accommodating different screen sizes and resolutions across tablets, laptops and desktops.",
+        "His other projects include designing an interactive Gujarati-language help manual for primary agricultural credit societies in Gujarat to support the adoption of the Common Accounting System introduced by the National Bank for Agriculture and Rural Development (NABARD). Intended for use across more than 10,000 credit societies, the multimedia CD used live examples, audio and video guidance, and games to make the system comprehensive and accessible to its users.",
+        "Bhaumik has also contributed to several institutional technology initiatives at NID. These include the design of the NID website, a web application for student registration for Open Electives, and an online platform enabling prospective employers to engage with students and facilitating student registration for training and diploma projects and job opportunities during Industry Interface. He was also involved in implementing Google Apps as NID's email facility."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Lead, New Media Design",
+        "Discipline Faculty, New Media Design"
+      ],
+      "membership": [
+        "FACULTY OF IT INTEGRATED DESIGN {ITID)"
+      ],
+      "expertise": [
+        "User Interface and Experience Design",
+        "Digital Product and Application Design",
+        "Solution Architecture",
+        "Semantic Web and SPARQL"
+      ],
+      "note": "The profile has no Email line; email is unchanged (bhaumik_n@nid.edu)."
+    },
+    {
+      "op": "setPerson",
+      "slug": "gayatri-menon",
+      "bio": [
+        "Dr. Gayatri Menon is a design educator, researcher and practitioner with nearly 25 years of experience in design education, research and practice. She currently heads the Design Foundation Programme at the National Institute of Design (NID). After graduating in Engineering and gaining initial industry experience, she pursued a two-and-a-half-year postgraduate programme in Product Design at NID. Her teaching spans Design Methods, Design Thinking, Systems Thinking and Approaches, Creativity, Play and Learning, Research Methods, Traditional Narratives, Design for Social Concerns and Design for Special Needs. She also guides students through design projects.",
+        "Her work at NID has involved leading professional projects and serving as a designer and consultant across industry, the public sector, institution building, craft heritage and socially relevant initiatives. These include a UNIDO project for the development of small-scale industries, a Geographical Indication (GI) initiative for the craft sector, the establishment of the Jharkhand Institute of Craft and Design (JICD), and the development of Think Design Space for TCS. She has also conducted training workshops in design thinking, creativity and innovation for organisations including TCS, Wipro, Maruti, ITC, Godrej, HUL, Asian Paints, Accenture and CEB.",
+        "A central strand of Gayatri's academic and research practice is the exploration of design thinking and creative methods, particularly their potential to identify opportunities for design innovation. Her doctoral research at IIT Bombay, titled A Conceptual Framework for Opportunity Identification in Design Innovation, received an Award of Excellence. She has presented research papers and conducted workshops at national and international forums, and has been invited as a tutor at International Creativity Workshops in Italy, the UK and Germany. Her visiting faculty engagements include various IIMs, IITs, the Entrepreneurship Development Institute (EDI), NTPC School of Management, and design schools in South Africa and Canada.",
+        "Her contributions extend to academic and institutional leadership. She has served on the board of the International Toy Research Association (ITRA), and was part of the expert committee at the National Council of Educational Research and Training (NCERT) for the National Curriculum Framework (NCF) and National Education Policy 2020 (NEP 2020). She currently serves on the senates of IIT Jammu and IIT Gandhinagar."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Activity Vice-Chairperson, PEP",
+        "Head, Faculty Development Programmes",
+        "Discipline Lead, Product Design",
+        "Discipline Faculty, Product Design"
+      ],
+      "membership": [
+        "FACULTY OF INDUSTRIAL DESIGN (ID)"
+      ],
+      "expertise": [
+        "Design Thinking and Methods",
+        "Systems Thinking",
+        "Creativity and Innovation",
+        "Design Research and Opportunity Identification",
+        "Social, Inclusive and Heritage-led Design"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "p-rama-krishna-rao",
+      "bio": [
+        "P. Rama Krishna Rao has been a faculty member at the NID since 2002. An alumnus of NID's Advanced Entry Professional Education Programme in Industrial Design, his teaching spans Design Overview, History of Design, Materials and Methods, Geometry and Structure, and Design Projects. His interests include Systems Thinking, Indigenous Design, Lifestyle Research, Product Semantics, Craft and Folk Art.",
+        "His professional experience prior to joining NID includes serving as Faculty in Accessory Design at the National Institute of Fashion Technology (NIFT), Bengaluru; Faculty Intern in Crafts and Design at the Indian Institute of Crafts and Design (IICD), Jaipur; and Officer In-charge of Production at Andaman's Timber Industries Ltd., Port Blair.",
+        "At NID, Rama Krishna has contributed to several institutional projects connecting design with craft, livelihoods and community development. These include Design Development for Crafts and Livelihoods associated with Kondapally Toys, sponsored by the District Rural Development Agency (DRDA), Krishna District, Andhra Pradesh; the Technical Glossary of Handbook on Handicrafts, sponsored by the Council of Handicrafts Development Corporations and the Development Commissioner (Handicrafts); and a feasibility study visit to the Nicobar Islands for a post-tsunami rehabilitation project, sponsored by the Jamsetji Tata Centre for Disaster Management, Tata Institute of Social Sciences (TISS), Mumbai.",
+        "As a member of the winning team, he received first prize in the Interior Elements category at the Everything Corrugated Offers Competition, organised by Core Emballage Ltd., Ahmedabad."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Faculty, Furniture & Interior Design"
+      ],
+      "membership": [
+        "FACULTY OF INDUSTRIAL DESIGN (ID)"
+      ],
+      "expertise": [
+        "Systems Thinking",
+        "Indigenous Design and Folk Art",
+        "Lifestyle Research",
+        "Product Semantics",
+        "Craft and Livelihood Development"
+      ],
+      "note": "Name: document heading 'P Ramakrishna Rao', CMS title 'P. Rama Krishna Rao' (the bio uses 'P. Rama Krishna Rao')."
+    },
+    {
+      "op": "setPerson",
+      "slug": "mamata-n-rao",
+      "bio": [
+        "Mamata N. Rao is the Dean of the NID, Bengaluru, where she also serves as Principal Faculty in the IT Integrated Design stream and Discipline Lead for the Master's programme in Interaction Design. She holds a Master's degree in Design Science (Design Computing) from the University of Sydney, Australia, and a Master's degree in Urban Design from the School of Planning and Architecture, New Delhi. She completed her Bachelor of Architecture (B.Arch) at BVB College of Engineering and Technology, Hubli.",
+        "At NID, Mamata is a member of the Governing Council and Senate and serves as Co-chair for Research and Development. She has previously contributed to several academic and administrative committees at the institute. Her teaching and research interests span creative thinking, spatial perception in retail environments, user experience and interface design, and space planning.",
+        "Her research includes a project funded by the Department of Science and Technology, Government of India, for which she served as Principal Investigator. The project explored digital reconstructions of bazaar streets and two monuments within the royal enclosure at Hampi. Her consultancy work at NID has included user interface design for an automotive company, curriculum development for a new design school, and projects in space planning and interior design.",
+        "Mamata has published in journals and books on subjects including design briefs, IT Integrated Design, creative thinking and digital heritage.",
+        "Selected Publications",
+        "1. Mamata N. Rao, a book chapter titled \"Analysis of murals, stucco work, relief work and textual narratives for understanding the clothing styles of the Vijayanagara period\" in the book \"Heritage Preservation: A Computational Approach\" edited by Babatosh C., Chaudhuri S., and Chaudhury S. , published by Springer in 2018.",
+        "2. Mamata N. Rao, A book chapter titled “Architectural and Social Life Reconstructions of Bazaar Streets of Hampi: Vijayanagara Period” in the book “Digital Hampi: Preserving Indian Cultural heritage” edited by Mallik A, Chaudhury S., Chandru V., and Srinivasan S., published by Springer Nature Singapore Pte Ltd in 2018.",
+        "3. Mamata N. Rao, Prasad S. Onkar, Deepak John Mathew, “Evolution of Design Briefs: Expressions from Professional Design Practice”, A. Chakrabarti and D. Chakrabarti (eds), Research into Design for Communities, Volume 2, Smart Innovation, Systems and Technologies 66, Proceedings of 6th International Conference on Research into Design (ICoRD) 2017, Springer Nature Singapore Pte, 2017.",
+        "4. Mamata N. Rao; A book chapter titled “Creative and Visualization Tools in context of Design” in Handbook of Research on Trends in Product Design and Development: Technological and Organizational perspectives, Arlindo Silva & Ricardo Simoes (Eds), IGI Global publishers July 2010.",
+        "5. Alex Fung, Alice Lo, Mamata N. Rao, “Creative Tools” (Chinese Edition), Horizon Media Co. Ltd, 2010.",
+        "6. Alex Fung, Alice Lo, Mamata N. Rao, “Creative Tools”, a book published by School of Design, Hong Kong Polytechnic University, Hong Kong, November 2005. Reprinted in 2006 and 2007."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Activity Chairperson, Knowledge Management Centre (KMC)",
+        "Head, Faculty of IT Integrated Design",
+        "Discipline Faculty, Interaction Design",
+        "Mentor Publications"
+      ],
+      "membership": [
+        "FACULTY OF IT INTEGRATED DESIGN {ITID)"
+      ],
+      "expertise": [
+        "Interaction and User Experience Design",
+        "Creative Thinking",
+        "Spatial and Retail Design",
+        "Urban Design and Space Planning",
+        "Digital Heritage and Reconstruction"
+      ],
+      "note": "Name: document heading 'Mamata N. Rao', CMS title 'Dr Mamata N. Rao'. Bio paragraphs 5-11 are a 'Selected Publications' heading and a numbered list of six publications, kept as plain-text paragraphs (bios take no HTML); the CMS bio today has literal <strong> HTML, which this drops. The record's 'Profile (Hindi)' section will no longer match."
+    },
+    {
+      "op": "setPerson",
+      "slug": "shilpa-das",
+      "bio": [
+        "Dr. Shilpa Das is Principal Faculty in Interdisciplinary Design Studies at the NID, with 30 years of experience across education, publishing and the voluntary sector. She developed and has led NID's PhD Programme since 2017 and has headed Science and Liberal Arts Studies at the institute since 2004. She holds an MA from Jawaharlal Nehru University (JNU), New Delhi, an MPhil from Gujarat University and a PhD from the Tata Institute of Social Sciences (TISS), Mumbai.",
+        "Her teaching spans Aesthetics, History of Design, History of Art, History of Objects, Indian Storytelling Traditions, Design for Disability, Cultural Studies, Form, Emotion and Culture, Disability Studies, and Craft Documentation. She has also been a visiting faculty member at Marist College, New York; HTW Berlin, Germany; SWIT, Melbourne, Australia; HSLU, Lucerne, Switzerland; Politecnico di Milano, Italy; the School of Architecture, CEPT, Ahmedabad; and IIT Bombay. Her academic work is informed by research collaborations and grants involving Konstfack University and Stockholm School of Entrepreneurship in Sweden, Swinburne University of Technology in Australia, and Lucerne School of Art and Design, Switzerland.",
+        "Shilpa's work in publishing and design research includes serving as Founding Co-editor of The Trellis, a research publication, and the magazine D/signed at NID. She edited, authored and developed the visual concept for 50 Years of the National Institute of Design: 1961–2011 (2013), and co-edited Indian Crafts in a Globalizing World (2017). Her other contributions include research papers in journals, book chapters and school textbooks. She has worked as an editorial consultant to Collins COBUILD Dictionaries, UK, and the Gujarat State Textbook Board, Gandhinagar. She is also co-editor of a special issue on Human-Centred Design in Global Health for the journal Global Health: Science and Practice, and a reviewer for The Design Journal, published by Taylor & Francis.",
+        "Her research and professional projects have engaged with public institutions and social concerns, including initiatives for the Indian Navy, the Department of Health and Family Welfare, the Ministry of Women and Child Development, the Department of Telecommunications, and the Department of Posts and Telegraph, Government of India. In 2018, she served on the Board of Advisors to the Bill & Melinda Gates Foundation on the application of human-centred design in global health. During 2019–20, she was part of its Core Project on women's sexual and reproductive health in India, Kenya, Nigeria and Tanzania. Since 2018, she has also served on the Advisory Board of the Swiss Graduate Network of Use-Inspired Research in Design. Her wider academic contributions include serving on international juries, PhD defence committees and scientific committees.",
+        "Shilpa has also played an active role in convening platforms for design research and dialogue. She co-convened the international conference Indian Crafts: The Future in a Globalising World at NID in 2004 and convened Insight 2018, an international conference on design research. Through her academic, editorial and institutional work, she has contributed to the development of design research and education, while bringing questions of culture, craft, disability and human-centred design into wider disciplinary conversations."
+      ],
+      "quote": null,
+      "responsibilities": [],
+      "membership": [
+        "Faculty of Interdisciplinary Design Studies (IDDS)",
+        "FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"
+      ],
+      "expertise": [
+        "Design History and Aesthetics",
+        "Craft and Cultural Studies",
+        "Design for Disability and Inclusion",
+        "Human-Centred Design and Global Health",
+        "Design Research and Education"
+      ],
+      "note": "Name: document heading 'Dr. Shilpa Das', CMS title 'Shilpa Das'. Both responsibility lines are 'Faculty of ...' membership lines, so responsibilities is empty and the existing Responsibilities section ('Faculty of Interdisciplinary Design Studies (IDDS)', also her designation) is left unchanged by the script."
+    },
+    {
+      "op": "setPerson",
+      "slug": "balaji-rengarajan",
+      "bio": [
+        "Balaji Rengarajan has been a full-time faculty member at the NID since 2011. He holds a Master's degree in Automotive Design from Coventry University, UK, and bachelor's degrees in Automobile Engineering and Physics. Before joining NID, he worked with Bajaj Auto Ltd., Tata Motors Design Studio and Revolution Motors, a California-based electric vehicle start-up. He also served as a Professor of Industrial Design at ITESM, Campus Monterrey, Mexico.",
+        "At NID, Balaji is particularly interested in mentoring students through the different stages of design development, from conceptualisation and ideation to visual representation and prototyping. His approach emphasises human-centred design, encouraging students to consider people and their needs as an integral part of the design process."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Lead, Universal Design (M Des)",
+        "Discipline Faculty, Universal Design"
+      ],
+      "membership": [
+        "FACULTY OF INDUSTRIAL DESIGN (ID)"
+      ],
+      "expertise": [
+        "Automotive and Industrial Design",
+        "Design Conceptualisation and Prototyping",
+        "Human-Centred Design"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "susanth-cs",
+      "bio": [
+        "Dr. Susanth C. S. is a faculty member in the Industrial Design discipline at the NID. An alumnus of NID, he completed his postgraduate studies in Industrial Design in 1998, specialising in Furniture Design. He began his professional association with the institute that same year, working with its Outreach Programmes and Consultancy Services, before joining the Furniture and Interior Design discipline as a faculty member in 2002.",
+        "His professional practice has involved projects in school furniture, coir composite furniture and bamboo products, along with work with craft clusters across different parts of India. Bamboo and its applications remain a particular area of interest, and he also heads the NID Centre for Bamboo Initiatives. His teaching spans several disciplines, with a focus on Design for Retail Experience and Furniture Design. His courses include Design Representation, Retail Furniture and Fixture, System Design, Packaging, Materials and Process, and Model Making.",
+        "Dr. Susanth has represented NID at several national and international programmes. These include the India Show in Ethiopia in May 2011 and the AOTS-ENAI programme in Japan. He has served as an advisor at the International Design Workshop at National Cheng Kung University, Taiwan, and participated in toy design workshops held in London in November 2010 and October 2011."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Dean, NID Bengaluru Campus",
+        "Head, Centre for Bamboo Initiatives",
+        "Discipline Faculty, Design for Retail Experience"
+      ],
+      "membership": [
+        "FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"
+      ],
+      "expertise": [
+        "Furniture Design",
+        "Bamboo and Natural Material Applications",
+        "Craft and Cluster Development",
+        "Retail Furniture and Fixtures",
+        "Materials, Processes and Model Making"
+      ],
+      "note": "Name: document heading 'Dr. Susanth C. S.', CMS title 'Dr Susanth CS.'."
+    },
+    {
+      "op": "setPerson",
+      "slug": "chakradhar-saswade",
+      "bio": [
+        "Dr. Chakradhar Saswade teaches the theory and practice of Visual Semiotics, Aesthetics and Design Fundamentals at NID. He joined the Communication Design discipline at NID Ahmedabad in 1999 through a two-year Faculty Development Programme in Design Foundation. From 2001 to 2012, he co-led and later led the Foundation Programme. He also undertook doctoral research in Photographic Arts at M.S. University of Baroda as a UGC Junior Research Fellow.",
+        "During his years at the Ahmedabad campus, Dr. Chakradhar taught a range of courses in Basic Design, Symbol Design and Visual Narrative. He was also involved in teaching Environmental Perception, a course that took foundation-year students into villages to engage with their surroundings through observation and experience. Later, he moved to the Bengaluru campus, where he began teaching in the master's programme in Information and Interface Design. He currently leads the M.Des programme in Information Design.",
+        "Chakradhar has contributed to curriculum development at NID and other central institutions, including IGNOU and PSSIVE. He authored chapters on Drawing, Visualisation and Composition for an NCERT textbook on Graphic Design and mentored academic programmes at NID Vijayawada during its formative years. His academic writings have also appeared in NID periodicals.",
+        "His engagement with design education extends to conferences, workshops and academic forums. In 2015, he co-chaired the national conference Rethinking Basic Design Pedagogy, hosted by NID. Earlier, in 2005, he chaired a session on Design Fundamentals at the international conference Design Education: Tradition and Modernity, held at NID. He represented the institute at the Icograda conference in Nagoya, Japan, in 2004, and served as a jury member at the University of Moratuwa, Colombo, in 2010. In 2013, he presented his experience of teaching the Environmental Perception course at the Deconstructing Design Workshop, jointly organised by MHRD, IIT Hyderabad and IDC, IIT Bombay.",
+        "Through the Integrated Design Services (IDS) wing at NID, Dr. Chakradhar undertakes projects involving the design of visual identities. His work in this area includes projects for the Indian Institute of Management Mumbai, Yashobhoomi (IICC), New Delhi, Indian Institute of Technology Tirupati, Indian Institute of Management Bodh Gaya, Kendriya Vidyalaya Sangathan, New Delhi, DICGC and NBCFDC, among others.",
+        "Alongside his academic and design practice, Chakradhar is a visual artist and poet. His artwork has been exhibited in national exhibitions, while his poetry has appeared in several prominent literary journals in Marathi."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Activity Chairperson, Design Foundation Studies",
+        "Co-Head, DESIGN RESEARCH AND INNOVATION CENTRE FOR NATION BUILDING",
+        "Discipline Lead, Information Design (M Des)",
+        "Discipline Faculty, Information Design",
+        "Mentor Publications"
+      ],
+      "membership": [
+        "FACULTY DESIGN FOUNDATION STUDIES",
+        "FACULTY OF IT INTEGRATED DESIGN {ITID)"
+      ],
+      "expertise": [
+        "Visual Semiotics and Aesthetics",
+        "Design Fundamentals and Basic Design Pedagogy",
+        "Information Design and Visualisation",
+        "Icon, Ideogram and Symbol Composition",
+        "Visual Rhetoric and Narrative Design",
+        "Visual Identity Design"
+      ],
+      "note": "Name: document heading 'Dr. Chakrdhar Saswade' (sic), CMS title 'Chakradhar Saswade'. The current Responsibilities section has the membership line 'FACULTY  DESIGN FOUNDATION STUDIES'; it is now in membership, so applying responsibilities removes it."
+    },
+    {
+      "op": "setPerson",
+      "slug": "tarun-deep-girdher",
+      "bio": [
+        "Tarun Deep Girdher is a Principal Designer in the Graphic Design discipline at the NID. He completed an integrated Master’s in Design (Graphic Design) from NID in 1997 and has over 20 years of experience spanning design education, professional design practice and academic governance. At NID, he teaches courses in Type Design, Typography, Printing Technology, Illustration, Visual Narratives and Environmental Perception to both undergraduate and postgraduate students.",
+        "In 2016, he became the founding Head of NID’s Admissions Cell, where he led a team in revamping the admissions system. The initiative established fair, transparent and candidate-friendly policies, processes and interactions, supported by advanced automated technology. He has also served on several committees that contributed to significant reforms in academics, design research, publications and institutional governance. His contributions include helping establish the Master’s programme in Graphic Design at NID and the B.Des programme at Banasthali University, India. He has also served on the juries of design colleges and competitions in India and abroad.",
+        "As conference chair, Tarun organised two events at NID: Brands, Identity and Graphics 03 in 2003, endorsed by Icograda, and International Typography Day in 2011. He was invited as the keynote speaker at the International Typography Day conference held at IIT Mumbai in 2015."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Discipline Faculty, Graphic Design"
+      ],
+      "membership": [
+        "FACULTY OF COMMUNICATION DESIGN (CD)"
+      ],
+      "expertise": [
+        "Graphic Design",
+        "Type Design and Typography",
+        "Illustration and Visual Narratives",
+        "Printing Technology",
+        "Design Education and Curriculum Development"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "vijai-singh-katiyar",
+      "bio": [
+        "An alumnus of the NID, Prof. Vijai Singh Katiyar is a Principal Designer at the institute, with over 36 years of experience in design education, research and practice. He has served on NID’s Governing Council and is a member of its Senate. Over the years, he has chaired several key functions at the institute, including Professional Education Programmes, Research and Publications, Integrated Design Services, Outreach Programmes and International Programmes.",
+        "In 2016, he designed and implemented India’s first practice-based PhD programme in Design at NID. He is also a member of the advisory board of the National Design Business Incubator and the founder of the International Center for Indian Crafts (ICIC) at NID. His contribution to design institution building extends beyond the institute. He has assisted state governments in establishing new design institutions, including the U.P. Institute of Design in Lucknow and the Kerala State Institute of Design in Kollam.",
+        "Prof. Katiyar has spearheaded the development of design programmes and several institution-building initiatives. He has led academic reforms, curriculum development and programme reviews, and was also involved in establishing the System of Educational Excellence in Design (SEED). His work includes several international projects and exchange collaborations. At NID, he teaches Textile Design, including Woven Fabric Design, Jacquard and Fabric Structure, as well as Crafts Design and Documentation, Design Thinking, Design Process, System Design and Design Development Projects.",
+        "His professional practice spans the textile, crafts and education sectors, with contributions to innovation, strategy, training and institution building. He has worked with organisations and businesses to develop creative solutions for strategy, products and branding through design. Alongside his experience in the corporate sector, he has undertaken design initiatives with numerous handloom, powerloom and craft clusters across India.",
+        "He has initiated and convened five national seminars and two international conferences, and has also initiated and mentored NID’s International Open Electives, an annual series of contemporary design workshops hosted by the institute. He serves on a range of committees and boards, and on international juries. He has been awarded a Visiting Research Fellowship by the University of New South Wales, Sydney.",
+        "His academic contributions include papers and presentations, as well as two major books: Design Education: Tradition and Modernity and Indian Saris: Traditions-Perspectives-Design."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Activity Chairperson, PEP",
+        "Discipline Faculty, Textile Design",
+        "Mentor Faculty Development Programmes",
+        "Mentor Publications"
+      ],
+      "membership": [
+        "FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"
+      ],
+      "expertise": [
+        "Design Education and Institution Building",
+        "Textile and Crafts Design",
+        "Design Research and Development",
+        "Design Strategy and Systems Thinking"
+      ]
+    },
+    {
+      "op": "setPerson",
+      "slug": "ashok-mondal",
+      "bio": [
+        "Dr. Ashok Mondal is an alumnus of Visva-Bharati and the NID, Ahmedabad. Prior to his appointment as Director, he served as a faculty member at NID Ahmedabad, contributing to the academic disciplines of Lifestyle Accessory Design and Universal Design. His academic interests span sustainability and design, materials and manufacturing processes, form studies, design process and Universal Design thinking.",
+        "He has also served as a designer and faculty member at the State Institute for Development of Arts and Crafts (SIDAC), Odisha, where he led initiatives in product development, curriculum design and artisan training, contributing to the advancement of regional craftsmanship. He was a team member of the MSME Design Clinic Scheme, which involved extensive fieldwork and engagement with small enterprises. He was also part of the Core Group that provided academic mentoring to NID Andhra Pradesh during its formative years.",
+        "Currently, Dr. Mondal leads the Project for the Development of the Indian Footwear and Leather Industry under the Design Studio Setup Scheme of the Department for Promotion of Industry and Internal Trade (DPIIT), Ministry of Commerce and Industry, Government of India. His research interests include the evolution of form in traditional arts and crafts. He sees design research as a means of bringing indigenous design knowledge to a global platform while respecting the traditional practices and design philosophies from which it emerges. He is also committed to fostering collaborations with national and international institutions to promote Indian design on the global stage.",
+        "A strong advocate of NID Ahmedabad's role in nation-building, Dr. Mondal believes in a nation-first philosophy, with design placed at the heart of this endeavour. Inspired by the educational philosophies of Swami Vivekananda, he is committed to mentoring the next generation of designers and advancing design as a strategic instrument for societal progress and sustainable development. Having grown up in a small village in rural Bengal, with humble beginnings, he views education as a means of social and economic transformation for individuals and society. This belief informs his pursuit of a practical design philosophy grounded in the social and economic realities of the nation."
+      ],
+      "quote": null,
+      "responsibilities": [
+        "Director",
+        "Discipline Faculty, Lifestyle Accessory Design"
+      ],
+      "membership": [],
+      "expertise": [
+        "Sustainable Design",
+        "Materials, Manufacturing Processes and Product Development",
+        "Universal Design and Design Thinking",
+        "Form Studies and Design Process",
+        "Traditional Arts, Crafts and Indigenous Design"
+      ]
+    }
+  ]
+}

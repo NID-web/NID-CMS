@@ -1,0 +1,38 @@
+{
+  "source": "International & Collaborative Programmes_NID_Nyadav.docx",
+  "changes": [
+    {
+      "op": "replaceSectionText",
+      "slug": "international",
+      "section": "About",
+      "paragraphs": [
+        "NID's international and collaborative programmes create opportunities for students, faculty and researchers to engage with design communities across the world. Through academic partnerships, exchange initiatives, joint research and shared projects, the Institute brings diverse cultural and disciplinary perspectives into design education and practice. These relationships foster an environment of mutual learning, where ideas, methods and experiences travel across institutions and contribute to a wider understanding of design and its possibilities."
+      ],
+      "note": "Doc intro paragraph; About block 1 is the page intro."
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "international",
+      "section": "Collaboration Models",
+      "paragraphs": [
+        "International engagement at NID takes several forms, shaped by the interests and shared objectives of partner institutions.",
+        "- <strong>Student Exchange:</strong> Semester-long opportunities for students to study and experience design education in another cultural and academic context.",
+        "- <strong>Faculty Exchange:</strong> Teaching, mentoring, workshops and academic dialogue that enable faculty to share knowledge and approaches to design education.",
+        "- <strong>Joint Workshops and Studios:</strong> Short, intensive engagements in which students and faculty work together around shared design questions.",
+        "- <strong>Collaborative Research:</strong> Joint investigations across disciplines and cultures, with outcomes that may include publications, seminars, workshops and conferences.",
+        "- <strong>Open Electives and International Courses:</strong> Multidisciplinary and transdisciplinary workshops at NID that bring together its students, visiting faculty and international participants.",
+        "- <strong>Joint Projects, Exhibitions and Events:</strong> Collaborative design projects, exhibitions, competitions, conferences and public initiatives developed around areas of mutual interest."
+      ],
+      "note": "Doc 'How We Collaborate': lead line + 6 bullets as '- ' entries with the doc's bold lead-ins (the CMS's '1.'-'6.' numbering is not in the doc). NID Press is dropped; 'Joint Projects, Exhibitions and Events' is new."
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "international",
+      "section": "Partner Institutions",
+      "paragraphs": [
+        "NID's international academic network extends across Asia, Europe, the Americas, Africa, Australia and New Zealand. Partnerships with design institutions and universities provide a foundation for student and faculty mobility, collaborative research, workshops and academic exchange. These relationships vary in scope and duration, reflecting the different forms of engagement developed with partner institutions. A geographically organised partner directory allows students, faculty and visitors to explore this network and discover opportunities for collaboration."
+      ],
+      "note": "Doc 'A Global Academic Network'. Drops the CMS regional counts (over 140; 61 Europe ...) and refers to a partner directory that does not exist yet; heroText still says 'more than 140' (unchanged). Reviewer: confirm before publishing."
+    }
+  ]
+}

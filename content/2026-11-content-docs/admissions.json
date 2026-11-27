@@ -1,0 +1,31 @@
+{
+  "source": "Admissions Process_Nyadav.docx",
+  "changes": [
+    {
+      "op": "replaceSectionText",
+      "slug": "admission-process",
+      "section": "How to Apply",
+      "paragraphs": [
+        "Admission to the National Institute of Design (NID) is based on a selection process designed to assess a candidate’s aptitude, knowledge, skills and abilities in relation to the programme of study. The process varies according to the level and nature of the programme. Admissions to the B.Des. and M.Des. programmes are based on the Design Aptitude Test (DAT), with programme-specific stages and requirements. The PhD in Design and Post-Doctoral Fellowship Programme follow separate selection procedures."
+      ],
+      "note": "Doc para 1; this section renders as the page standfirst."
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "admission-process",
+      "section": "Admissions",
+      "paragraphs": [
+        "Applications are invited online through the official NID Admissions Portal. The portal provides programme-specific Admissions Handbooks, application forms, important dates, eligibility criteria, fee details and other information relevant to each admission cycle. Applicants are advised to refer to the handbook for the programme they intend to apply for and check the admissions website regularly for updates and amendments."
+      ],
+      "note": "Doc para 2. The inline URL '(https://admissions.nid.edu/NIDA2027/Default.aspx)' is moved to the LINK block (setLinkUrl below) and a full stop added where the doc had none after it; otherwise as written."
+    },
+    {
+      "op": "setLinkUrl",
+      "slug": "admission-process",
+      "section": "Admissions",
+      "label": "NID Admissions Portal",
+      "url": "https://admissions.nid.edu/NIDA2027/Default.aspx",
+      "note": "Cycle-specific 2027 URL from the doc; it goes stale each year, while bdes/mdes/phd link the generic https://admissions.nid.edu/ (mapping question 1). Page title 'Admission Process' unchanged (doc: 'Admissions Process')."
+    }
+  ]
+}

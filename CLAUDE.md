@@ -21,6 +21,10 @@ Node 24 on this Mac is keg-only Homebrew: prefix commands with `PATH=/opt/homebr
 - **TEXT blocks are stored as Lexical and sent as inline HTML: `<strong>`, `<em>`, no `<p>`, paragraphs split by a blank line** (`src/content/richtext.ts`, both directions). That is all x-website's `richText` keeps; it strips every other tag. So the editor offers bold and italic only (`payload.config.ts`). Adding a feature (links, lists, headings) lets editors write formatting that vanishes from the site without a word.
 - **`orderIndex` is the position** (1-based) for sections, blocks and menu items. The legacy values had gaps and ties, and `npm run parity` ignores them by design.
 
+## Content from documents
+
+Copy that arrives as documents becomes patch files in `content/<batch>/` and is applied by `npm run content:apply`. That script saves drafts only, built from the published version, and checks every change first: section titles, tags, guards, arrows. See `content/README.md`. Run it after the final legacy import, never before: the importer overwrites records. Never publish from a script; a publisher reviews each draft in the admin.
+
 ## Workspace hygiene
 
 - `src/payload-types.ts` and `src/app/(payload)/` are generated. Regenerate them (`npm run generate:types`, `generate:importmap`); never hand-edit them.

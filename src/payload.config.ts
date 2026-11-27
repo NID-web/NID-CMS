@@ -18,6 +18,7 @@ import { Media } from './collections/Media'
 import { Collaborators, ContactDetails, SiteSettings, Taxonomies, Terms, Themes } from './collections/small'
 import { Users } from './collections/Users'
 import { Navigation } from './globals/Navigation'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -43,7 +44,11 @@ export default buildConfig({
   }),
   secret: secret || 'dev-only-secret-not-for-deploys',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
-  db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL || '' } }),
+  // Development pushes schema changes straight to the database. Production
+  // never does: it runs these migrations when the server starts, so a deploy
+  // brings its own schema. After changing a collection, run
+  // `npm run payload migrate:create <name>` and commit the result.
+  db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL || '' }, prodMigrations: migrations }),
   sharp,
   plugins: [
     // Vercel's disk is read-only, so deployed uploads go to Vercel Blob. Files

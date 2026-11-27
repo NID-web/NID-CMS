@@ -4,7 +4,7 @@ The content management system for the National Institute of Design website. Edit
 
 **Stack:** Payload 3 · Next.js 16 · React 19 · Postgres · TypeScript. Uploads go to Vercel Blob when deployed and to `./media` locally.
 
-Why it is built this way: [docs/PROPOSAL.md](docs/PROPOSAL.md). What could be taken from Ragya's admin: [docs/RAGYA-REUSE.md](docs/RAGYA-REUSE.md).
+Why it is built this way: [docs/PROPOSAL.md](docs/PROPOSAL.md). How it goes live: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). What could be taken from Ragya's admin: [docs/RAGYA-REUSE.md](docs/RAGYA-REUSE.md).
 
 ## Setup
 

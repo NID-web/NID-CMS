@@ -487,6 +487,7 @@ export interface Media {
    * The id in the old CMS. Kept: x-website refuses some images by it.
    */
   legacyId?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1042,6 +1043,7 @@ export interface MediaSelect<T extends boolean = true> {
   credit?: T;
   title?: T;
   legacyId?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

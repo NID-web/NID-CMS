@@ -19,6 +19,8 @@ npm run dev                 # http://localhost:3000/admin: the first account you
 
 In development Payload creates and alters the tables itself. Production schema changes go through migrations (`npm run payload migrate:create`), never through that automatic push.
 
+Create migrations with `BLOB_READ_WRITE_TOKEN` set (any well-formed value, e.g. `vercel_blob_rw_schemaonly_placeholder`). The Blob storage plugin is only switched on when the token is set, and it adds a `_objectkey` column to `media`. A migration generated without it leaves production missing that column, and every media query fails (`column "_objectkey" does not exist`), as the first deploy did on 28 Nov 2026.
+
 ## Copying the content from the current CMS
 
 ```bash

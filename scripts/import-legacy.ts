@@ -21,7 +21,12 @@ type Doc = Record<string, any>
 type Card = { id: number; slug: string; contentType: { key: string } }
 type MediaRef = { id: string; url: string; altText: string | null; title: string | null; caption: string | null; mimeType: string }
 
-const context = { legacyImport: true }
+// A fresh object per call, never one shared: Payload hands it to hooks as
+// req.context, and the Blob storage plugin sets req.context.skipCloudStorage
+// after its first upload. Shared, that flag silently skipped every later
+// upload: the first production import (28 Nov 2026) put 1 of 296 files in
+// Blob and saved the rest as records pointing at nothing.
+const context = () => ({ legacyImport: true })
 const payload = await getPayload({ config })
 const log = (...a: unknown[]) => console.info('[import]', ...a)
 const warnings: string[] = []
@@ -104,21 +109,24 @@ walk([...docs.values(), collaborators], (x) => {
 const mediaId = new Map<string, number>() // legacy media id → payload id
 const missingFiles: string[] = [] // legacy media ids whose file the legacy server 404s
 for (const m of mediaRefs.values()) {
-  const existing = await payload.find({ collection: 'media', where: { legacyId: { equals: m.id } }, limit: 1, depth: 0 })
-  if (existing.docs[0]) {
-    mediaId.set(m.id, existing.docs[0].id)
+  const existing = (await payload.find({ collection: 'media', where: { legacyId: { equals: m.id } }, limit: 1, depth: 0 })).docs[0]
+  // A record whose file is in storage is done. One whose absolute (Blob) URL
+  // doesn't answer gets its file uploaded again, into the same record, so the
+  // content pointing at it keeps working. Local URLs are relative: not checked.
+  const stored = existing && (!existing.url?.startsWith('http') || (await fetch(existing.url, { method: 'HEAD' })).ok)
+  if (existing && stored) {
+    mediaId.set(m.id, existing.id)
     continue
   }
   try {
     const { data, mimetype } = await legacyFile(m.url)
     const name = decodeURIComponent(new URL(m.url).pathname.split('/').pop() || m.id)
-    const created = await payload.create({
-      collection: 'media',
-      data: { alt: m.altText ?? '', caption: m.caption, title: m.title, legacyId: m.id },
-      file: { data, mimetype: m.mimeType || mimetype, name, size: data.length },
-      context,
-    })
-    mediaId.set(m.id, created.id)
+    const file = { data, mimetype: m.mimeType || mimetype, name, size: data.length }
+    const fields = { alt: m.altText ?? '', caption: m.caption, title: m.title, legacyId: m.id }
+    const saved = existing
+      ? await payload.update({ collection: 'media', id: existing.id, data: fields, file, overwriteExistingFiles: true, context: context() })
+      : await payload.create({ collection: 'media', data: fields, file, context: context() })
+    mediaId.set(m.id, saved.id)
   } catch (err) {
     if (/HTTP 404/.test((err as Error).message)) missingFiles.push(m.id)
     warn(`media ${m.id} (${m.url}): ${(err as Error).message}`)
@@ -128,7 +136,10 @@ for (const m of mediaRefs.values()) {
 // files its own server no longer has, and there is nothing to copy.
 await fs.writeFile(path.join(CACHE_DIR, 'missing-files.list'), missingFiles.join('\n'))
 log(`${mediaId.size} of ${mediaRefs.size} files in place`)
-const media = (m: any) => (isMedia(m) ? (mediaId.get(m.id) ?? null) : null)
+// IMPORT_MEDIA_ONLY=1: stop here. Repairs files without re-saving every
+// document, which takes most of an hour against a remote database.
+if (process.env.IMPORT_MEDIA_ONLY === '1') process.exit(0)
+const media =(m: any) => (isMedia(m) ? (mediaId.get(m.id) ?? null) : null)
 
 // ── 3. Content, pass 1: every document, without relations to other documents ─
 const contentId = new Map<string, number>() // slug → payload id
@@ -157,8 +168,8 @@ for (const d of docs.values()) {
   const existing = await payload.find({ collection: 'content', where: { slug: { equals: d.slug } }, limit: 1, depth: 0 })
   const data = scalars(d) as any
   const saved = existing.docs[0]
-    ? await payload.update({ collection: 'content', id: existing.docs[0].id, data, context, depth: 0 })
-    : await payload.create({ collection: 'content', data, context, depth: 0 })
+    ? await payload.update({ collection: 'content', id: existing.docs[0].id, data, context: context(), depth: 0 })
+    : await payload.create({ collection: 'content', data, context: context(), depth: 0 })
   contentId.set(d.slug, saved.id)
   byLegacyId.set(d.id, saved.id)
 }
@@ -287,7 +298,7 @@ for (const d of docs.values()) {
     collection: 'content',
     id: contentId.get(d.slug)!,
     data: { sections, ...detailData(d), _status: 'published' } as any,
-    context,
+    context: context(),
     depth: 0,
   })
 }
@@ -307,15 +318,15 @@ if (navigation) {
   await payload.updateGlobal({
     slug: 'navigation',
     data: { header: navRows(navigation.header), footer: flat(navigation.footer) } as any,
-    context,
+    context: context(),
   })
 }
 
 async function upsert(collection: any, match: Doc, data: Doc) {
   const existing = await payload.find({ collection, where: match, limit: 1, depth: 0 })
   return existing.docs[0]
-    ? payload.update({ collection, id: existing.docs[0].id, data, context })
-    : payload.create({ collection, data, context })
+    ? payload.update({ collection, id: existing.docs[0].id, data, context: context() })
+    : payload.create({ collection, data, context: context() })
 }
 
 for (const c of (await legacyGet<Doc[]>('/public/contact-details')) ?? []) {
@@ -357,7 +368,7 @@ for (const tax of (await legacyGet<Doc[]>('/public/taxonomies')) ?? []) {
   }
 }
 for (const [id, terms] of termItems) {
-  await payload.update({ collection: 'content', id, data: { taxonomyTerms: [...terms], _status: 'published' } as any, context, depth: 0 })
+  await payload.update({ collection: 'content', id, data: { taxonomyTerms: [...terms], _status: 'published' } as any, context: context(), depth: 0 })
 }
 
 log(`done: ${docs.size} documents, ${mediaId.size} files, ${termItems.size} tagged records, ${warnings.length} warnings`)

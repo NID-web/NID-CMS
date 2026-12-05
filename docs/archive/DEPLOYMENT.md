@@ -1,3 +1,6 @@
+> Superseded on 5 Dec 2026, because the NestJS backend owns all data.
+> The Payload code is at commit `85584c4`.
+
 # Deploying NID-CMS (plan, 28 Nov 2026)
 
 How the CMS goes live and the website switches to it. Nothing here has been done yet. The steps marked **[account]** need someone with access to the Vercel account that hosts x-website (today, only the team member who owns it). Each step says how to check it before moving on, and the switch-over can be undone with one environment variable.

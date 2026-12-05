@@ -1,5 +1,7 @@
 # Content patches
 
+> **Note, 5 Dec 2026.** The apply script (`npm run content:apply`) was Payload-only and was removed with Payload. It is at commit `85584c4`. These patches will be applied through the backend's content APIs once they exist (Phase 2). Until then, the commands, the draft behaviour and the `src/content/detail.ts` reference below describe the old script. The format, the paragraph rules and the guards still hold (see also `docs/archive/payload-knowledge.md`).
+
 Copy changes that arrive as documents (from the content team, not typed into the admin) are turned into patch files here, then applied by a script:
 
 ```bash

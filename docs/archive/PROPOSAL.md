@@ -1,3 +1,6 @@
+> Superseded on 5 Dec 2026, because the NestJS backend owns all data.
+> The Payload code is at commit `85584c4`.
+
 # NID-CMS: proposal (draft, 27 Nov 2026)
 
 What the new CMS should be, grounded in what x-website reads today. Status: **draft, not yet agreed.** Section 6 lists the open decisions.

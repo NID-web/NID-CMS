@@ -39,10 +39,17 @@ Payouts, coupons, campaigns and emails, listeners, listening history, audio sour
 
 Ragya's API (`~/code/ragya-api`) is Rails 6 with Devise, JWT, S3 (ActiveStorage) and Postgres. The admin signs in through a GraphQL mutation (`mutations/auth/admin_login.rb`). None of that code can run in a TypeScript CMS; it is a reference for behaviour only. Also, the main `ragya-api` checkout is at 17 Oct 2026, and the roles work is on a newer branch (`~/code/ragya-api-roles`, 23 Oct), so read that one for roles.
 
-## 5. What this means for the stack (decision 5 in PROPOSAL.md)
+## 5. What this means for the stack (decision 5 in the old proposal)
 
-Ragya covers the hardest **screens**: the block editor, the page builder, ordered lists, pickers, roles, history. It does not cover the plumbing behind them in TypeScript: sign-in, permission checks on the server, version storage, media storage and image sizes, validation and the `/public` API.
+**The decision changed on 5 Dec 2026: the admin is now a custom MUI app.** Payload is dropped. Sharmila's NestJS backend owns all the data, sign-in and every permission check. This repo is a Next.js 16 and MUI 9 admin that talks to that backend's `/auth` and `/cms` APIs through its own server. The earlier decision (everything in Payload, its own admin included, 27 Nov 2026) is archived in `docs/archive/PROPOSAL.md` §6.5.
 
-**Decided, 27 Nov 2026: everything in Payload, its own admin included.** Ragya's look is not a requirement, and Payload generates the list and edit screens for all 22 content types from config. A hybrid would mean writing and maintaining each of those screens.
+So every screen is ours to write, and Ragya's pieces become the starting point rather than a fallback:
 
-Ragya's pieces stay a resource. If one Payload screen proves hard for editors, replace that screen with a custom component inside Payload's admin. The likeliest candidates are the block editor (section 2) and the ordered list with search-to-add.
+- **The frame and building blocks** (section 1) are the shell of every screen, from Phase 1's users, roles and departments on.
+- **The block editor, page builder, ordered list and pickers** (section 2) are the basis of Phase 2's content editor.
+- **The data hooks** (section 1) get a fetcher for this app's own `/api` routes, never the backend directly. The browser never holds a token.
+- **The roles screens** (section 2) map onto the backend's model instead of NID-specific roles: permissions `content.<type>.<action>` plus system areas, and roles scoped by department and language (`docs/backend/cms-access-and-workflow.md` §4).
+
+The plumbing Ragya lacks (sign-in, permission checks, version storage, media storage and image sizes, validation) is the backend's job now.
+
+One correction to section 2: TipTap's `generateHTML` wraps paragraphs in `<p>`, which is not the TEXT format x-website reads. See `docs/archive/payload-knowledge.md` §1.

@@ -227,9 +227,14 @@ async function readBody(res: Response): Promise<unknown> {
 
 // NestJS gives { message: string } or, for validation, { message: string[] }.
 function messageOf(body: unknown, fallback: string): string {
+  return bodyMessage(body) ?? fallback
+}
+
+/** The backend's own message in an error body, if it gave one. */
+export function bodyMessage(body: unknown): string | undefined {
   const message = body && typeof body === 'object' ? (body as { message?: unknown }).message : body
   if (Array.isArray(message)) return message.join(' ')
-  return typeof message === 'string' && message ? message : fallback
+  return typeof message === 'string' && message ? message : undefined
 }
 
 // Everything browser-only is read at call time: this module is also imported

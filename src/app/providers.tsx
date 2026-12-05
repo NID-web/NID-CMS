@@ -2,13 +2,43 @@
 
 import CssBaseline from '@mui/material/CssBaseline'
 import { ThemeProvider } from '@mui/material/styles'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
+import { Snackbars } from '@/components/ui'
 import { api, ApiError, fetchMe, ME_QUERY_KEY, SessionExpiredError } from '@/lib/api/client'
+import { describeError } from '@/lib/errors'
+import { notify } from '@/lib/notify'
 import theme from '@/theme'
+
+function showError(error: unknown) {
+  const message = describeError(error)
+  if (message) notify(message, 'error')
+}
+
+declare module '@tanstack/react-query' {
+  interface Register {
+    mutationMeta: {
+      /** The screen shows this mutation's errors itself; no snackbar. */
+      inlineErrors?: boolean
+    }
+  }
+}
 
 function makeQueryClient() {
   return new QueryClient({
+    // The one global place failures become messages (describeError). A failed
+    // first load is shown inline by its screen, so only a failed background
+    // refetch of data already on screen gets a snackbar here.
+    queryCache: new QueryCache({
+      onError: (error, query) => {
+        if (query.state.data !== undefined) showError(error)
+      },
+    }),
+    mutationCache: new MutationCache({
+      onError: (error, _variables, _context, mutation) => {
+        if (!mutation.meta?.inlineErrors) showError(error)
+      },
+    }),
     defaultOptions: {
       queries: {
         // A refusal or an ended session won't change on retry; only a server
@@ -45,6 +75,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <ThemeProvider theme={theme}>
         <CssBaseline />
         {children}
+        <Snackbars />
       </ThemeProvider>
     </QueryClientProvider>
   )

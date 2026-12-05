@@ -11,7 +11,7 @@ const roboto = Roboto({
 })
 
 export const metadata: Metadata = {
-  title: 'NID CMS',
+  title: { default: 'NID CMS', template: '%s · NID CMS' },
   // An admin app: nothing here belongs in a search engine.
   robots: { index: false, follow: false },
 }

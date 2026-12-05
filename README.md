@@ -4,7 +4,7 @@ The admin app where National Institute of Design staff edit the website's conten
 
 **Stack:** Next.js 16 (App Router) · React 19 · MUI 9 · TanStack Query · openapi-fetch · TypeScript.
 
-**Status (5 Dec 2026):** scaffold only. Phase 1 adds login, sessions and the users, roles and departments screens. Phase 2 adds content editing, once the backend's content APIs exist.
+**Status (6 Dec 2026):** Phase 1 in progress. Login, sessions, the set-password page and the app shell work; the users, roles and departments screens are placeholders. Phase 2 adds content editing, once the backend's content APIs exist.
 
 ## Setup
 
@@ -28,7 +28,7 @@ The app runs on port 3001 because the backend uses 3000 locally.
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run format` / `format:check` | Prettier |
 | `npm test` | unit tests (Vitest) |
-| `npm run test:e2e` | end-to-end tests (Playwright; run `npx playwright install chromium` once first) |
+| `npm run test:e2e` | end-to-end tests (Playwright; run `npx playwright install chromium` once first). They mock this app's `/api` routes in the browser, so no backend is needed; a dev server already on 3001 is reused |
 | `npm run api:types` | regenerates `src/lib/api/schema.d.ts` from `${NID_API_URL}/api/docs-json` |
 
 Run `npm run api:types` whenever the backend's API changes, then fix the type errors it shows. Commit the generated file.
@@ -44,6 +44,12 @@ Run `npm run api:types` whenever the backend's API changes, then fix the type er
 | Path | What |
 |---|---|
 | `src/app/` | pages; route handlers that call the backend go under `src/app/api/` |
+| `src/app/(app)/` | the logged-in screens, inside the app shell |
+| `src/components/ui/` | the building blocks every screen reuses (page header, panels, notices, confirm dialog, lists, pager) |
+| `src/components/session.tsx` | who is logged in (`useMe`), and the `Can` / `requirePermission` display guards |
+| `src/lib/api/client.ts` | the browser's only way to `/api`: refresh on 401, one refresh at a time across tabs |
+| `src/server/` | server-only: the backend client, session cookies, the Origin check |
+| `e2e/` | Playwright tests against a mocked `/api` |
 | `src/lib/api/schema.d.ts` | the backend's types, generated |
 | `src/theme.ts` | the MUI theme |
 | `docs/backend/` | copies of the backend's docs: the flows, roles and screens this app implements |

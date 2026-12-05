@@ -7,13 +7,8 @@ import { ACCESS_COOKIE, ACCESS_EXPIRY_COOKIE, REFRESH_COOKIE } from '@/lib/sessi
 
 const PUBLIC_PATHS = ['/login', '/set-password']
 
-// TEMPORARY: the session test page logs in by itself. Removed in prompt 3.
-const DEV_PUBLIC_PATHS = process.env.NODE_ENV === 'production' ? [] : ['/dev/session']
-
 function isPublic(pathname: string) {
-  return [...PUBLIC_PATHS, ...DEV_PUBLIC_PATHS].some(
-    (path) => pathname === path || pathname.startsWith(`${path}/`),
-  )
+  return PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`))
 }
 
 export function proxy(request: NextRequest) {

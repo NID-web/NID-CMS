@@ -3,13 +3,42 @@
 import CssBaseline from '@mui/material/CssBaseline'
 import { ThemeProvider } from '@mui/material/styles'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { api, ApiError, fetchMe, ME_QUERY_KEY, SessionExpiredError } from '@/lib/api/client'
 import theme from '@/theme'
+
+function makeQueryClient() {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        // A refusal or an ended session won't change on retry; only a server
+        // or network hiccup might.
+        retry: (failureCount, error) => {
+          if (error instanceof SessionExpiredError) return false
+          if (error instanceof ApiError && error.status < 500) return false
+          return failureCount < 2
+        },
+      },
+    },
+  })
+}
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   // One client per browser session; created in state so a re-render never
   // replaces it and drops the cache.
-  const [queryClient] = useState(() => new QueryClient())
+  const [queryClient] = useState(makeQueryClient)
+
+  // In an effect, not at render: the api client is module state, and on the
+  // server it would be shared between requests.
+  useEffect(() => {
+    api.setSessionHooks({
+      onSessionEnded: () => queryClient.clear(),
+      // cms-access-and-workflow.md §3 G: a cached /auth/me is enough to tell
+      // a refusal from a pending password change.
+      loadMe: () =>
+        queryClient.fetchQuery({ queryKey: ME_QUERY_KEY, queryFn: fetchMe, staleTime: Infinity }),
+    })
+  }, [queryClient])
 
   return (
     <QueryClientProvider client={queryClient}>

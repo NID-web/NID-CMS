@@ -1,0 +1,33 @@
+{
+  "source": "Integrated Design Services introduction _Nyadav.docx",
+  "changes": [
+    {
+      "op": "replaceSectionText",
+      "slug": "integrated-design-services",
+      "section": "About",
+      "paragraphs": [
+        "The <em>India Report</em>, submitted by Charles and Ray Eames in April 1958, led to the establishment of the National Institute of Design (NID), Ahmedabad, by the Government of India in 1961. The Institute was envisioned with two key objectives: to impart design education and to provide design services to the nation.",
+        "Since its inception, client servicing has been an integral part of NID’s activities. Through Integrated Design Services (IDS), the Institute undertakes consultancy projects for government, semi-government and private organisations, delivering professional design solutions across a range of domains, including Industrial Design, Communication Design, Textile, Apparel and Lifestyle Accessory Design, and IT-integrated Design.",
+        "IDS also undertakes outreach activities that place the Institute’s experience and training facilities at the service of the craft sector. These activities include training, research and needs assessment studies, craft documentation, capacity building, and skill upgradation in design, guided by a contextual approach.",
+        "Projects are primarily undertaken by NID faculty to bring the realities of the marketplace into the Institute’s design studios, creating a multidisciplinary environment that benefits both the clients and the learning experience. Projects that align with NID’s areas of expertise are carefully selected to ensure that the Institute can offer clients state-of-the-art design solutions.",
+        "A consultancy project typically begins with an enquiry from a client outlining the probable design requirements. This may be followed by a meeting to understand the scope of the project and develop a design brief. Once the brief is finalised, a techno-commercial proposal is prepared and submitted for the client’s approval. Following approval, a design team led by a faculty member, designated as the Project Head, undertakes the project. The process involves intensive research, conceptualisation, design detailing, prototyping and testing, followed by the final delivery of the project.",
+        "To bring fresh perspectives to these projects and draw on the creative potential of young designers, NID students are also actively involved in most IDS projects. Their participation may take place through the Institute’s <em>Earn While You Learn</em> scheme, Graduation Projects or internships."
+      ],
+      "note": "6 paragraphs replace 6 TEXT blocks one for one; the 'FAQ - IDS' LINK stays."
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "consulting-and-entrepreneurship",
+      "section": "Integrated Design Services",
+      "paragraphs": [
+        "The <em>India Report</em>, submitted by Charles and Ray Eames in April 1958, led to the establishment of the National Institute of Design (NID), Ahmedabad, by the Government of India in 1961. The Institute was envisioned with two key objectives: to impart design education and to provide design services to the nation.",
+        "Since its inception, client servicing has been an integral part of NID’s activities. Through Integrated Design Services (IDS), the Institute undertakes consultancy projects for government, semi-government and private organisations, delivering professional design solutions across a range of domains, including Industrial Design, Communication Design, Textile, Apparel and Lifestyle Accessory Design, and IT-integrated Design.",
+        "IDS also undertakes outreach activities that place the Institute’s experience and training facilities at the service of the craft sector. These activities include training, research and needs assessment studies, craft documentation, capacity building, and skill upgradation in design, guided by a contextual approach.",
+        "Projects are primarily undertaken by NID faculty to bring the realities of the marketplace into the Institute’s design studios, creating a multidisciplinary environment that benefits both the clients and the learning experience. Projects that align with NID’s areas of expertise are carefully selected to ensure that the Institute can offer clients state-of-the-art design solutions.",
+        "A consultancy project typically begins with an enquiry from a client outlining the probable design requirements. This may be followed by a meeting to understand the scope of the project and develop a design brief. Once the brief is finalised, a techno-commercial proposal is prepared and submitted for the client’s approval. Following approval, a design team led by a faculty member, designated as the Project Head, undertakes the project. The process involves intensive research, conceptualisation, design detailing, prototyping and testing, followed by the final delivery of the project.",
+        "To bring fresh perspectives to these projects and draw on the creative potential of young designers, NID students are also actively involved in most IDS projects. Their participation may take place through the Institute’s <em>Earn While You Learn</em> scheme, Graduation Projects or internships."
+      ],
+      "note": "Same copy as integrated-design-services About. Entry 1 stays the /consulting standfirst; 'FAQ - IDS' LINK stays. integrated-design-services-centre (class B) not patched."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "source": "Curriculum Objectives.docx",
+  "changes": [
+    {
+      "op": "replaceSectionText",
+      "slug": "curriculum-objectives",
+      "section": "Objectives",
+      "paragraphs": [
+        "NID's curriculum is designed to nurture independent thinking, creative exploration and a deeper understanding of design as both a discipline and a practice. Through theoretical inquiry, studio-based learning, experimentation, research and collaboration, students develop the knowledge, skills and perspectives to engage with diverse and evolving contexts.",
+        "The curriculum encourages students to question, explore, interpret and create, while recognising the social, cultural, technological and environmental dimensions of design. It seeks to prepare reflective practitioners who can translate ideas into meaningful outcomes and contribute thoughtfully to the world around them.",
+        "<strong>1. Inquiry & Understanding</strong>",
+        "<em>Developing the ability to observe, question and understand.</em>",
+        "<strong>Critical and Creative Thinking</strong>",
+        "Cultivate curiosity, critical inquiry and creative thinking, enabling students to question existing assumptions, explore possibilities and approach complex design challenges with openness.",
+        "<strong>Understanding Human Experiences and Contexts</strong>",
+        "Develop an understanding of human needs, behaviours, cultures and environments, and encourage empathetic responses to diverse experiences and contexts.",
+        "<strong>Independent Thinking and Lifelong Learning</strong>",
+        "Foster intellectual independence, adaptability and a commitment to continuous learning, enabling students to engage with emerging knowledge, evolving practices and changing contexts.",
+        "<strong>2. Knowledge & Practice</strong>",
+        "<em>Building the foundations of design knowledge and practice.</em>",
+        "<strong>Design Knowledge and Practice</strong>",
+        "Build a strong foundation in design principles, methods, materials, processes, technologies and modes of making across diverse areas of design.",
+        "<strong>Experimentation and Innovation</strong>",
+        "Encourage exploration through experimentation, prototyping, material investigations and iterative design processes, fostering the confidence to test ideas and develop new possibilities.",
+        "<strong>Communication and Collaboration</strong>",
+        "Develop the ability to articulate ideas, communicate design intent, work collaboratively and engage meaningfully with diverse stakeholders.",
+        "<strong>3. Integration & Application</strong>",
+        "<em>Connecting knowledge across disciplines and translating ideas into outcomes.</em>",
+        "<strong>Interdisciplinary Perspectives</strong>",
+        "Encourage the integration of knowledge and perspectives from diverse fields, including the sciences, humanities, arts, technology and cultural practices.",
+        "<strong>Design Development and Execution</strong>",
+        "Enable students to translate observations, research and ideas into tangible and intangible design outcomes through informed decision-making, development and execution.",
+        "<strong>4. Responsibility & Impact</strong>",
+        "<em>Understanding the wider implications of design.</em>",
+        "<strong>Social and Environmental Responsibility</strong>",
+        "Cultivate an understanding of the social, cultural, ecological and ethical dimensions of design, and the ways in which design decisions influence people, communities and the environment.",
+        "<strong>Reflective and Informed Practice</strong>",
+        "Develop the ability to evaluate design choices critically, question assumptions and make considered decisions informed by evidence, reflection and an understanding of their wider implications."
+      ],
+      "note": "Group headings (with the doc's numbering '1.'-'4.') and objective titles are their own <strong> entries; the group straplines are italic in the doc, kept as <em>. heroText unchanged (doc gives none)."
+    }
+  ]
+}

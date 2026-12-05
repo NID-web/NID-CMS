@@ -1,0 +1,188 @@
+{
+  "source": "NID_Section About_Nyadav_.docx",
+  "changes": [
+    {
+      "op": "replaceSectionText",
+      "slug": "about-nid",
+      "section": "About",
+      "paragraphs": [
+        "NID was born at a defining moment in India’s history, when a newly independent nation was shaping its aspirations for modernity, development and a distinct identity. At the heart of this transformation was a broader question: what role could design play in shaping the quality of life, industry and society in a changing India? Design was being considered not merely as a matter of form or aesthetics, but as a means of responding to the real conditions of people’s lives and contributing to the making of a modern nation. The moment brought together several currents of thought: India’s rich traditions of craft and making, rapid industrialisation, the Modern Movement, the philosophy of Machine Aesthetics, and new approaches to art, architecture and design. At the same time, there was a growing search for an Indian identity across many aspects of life. In 1955, Pupul Jayakar, a leading voice on India’s craft and textile traditions, met American designer Charles Eames at the Museum of Modern Art in New York, where <strong><em>Textiles and Ornamental Arts of India</em></strong>, an exhibition of India’s rich craft traditions, had opened a new conversation between Indian knowledge and the wider world.",
+        "In 1957, at the invitation of the Government of India through the Ford Foundation, Charles and Ray Eames came to India to explore its design needs, travelling across the country and meeting people from craft, industry, science, architecture, education and philosophy. Their observations informed the India Report of 1958, which laid the foundation for the institution that followed. The ambition was not only to develop designers for a young nation, but to build a foundation for design education and practice that would serve India and contribute to the larger body of knowledge in the field of design. With the assistance of the Ford Foundation and the Sarabhai family, the Government of India established the National Institute of Industrial Design in Ahmedabad in 1961.",
+        "Gautam Sarabhai played a defining role in shaping NID’s early learning methodology, drawing on the Bauhaus principle of learning by doing and placing inquiry, experimentation, making and experience at the heart of design education. Gautam and Gira Sarabhai played important roles in shaping NID’s early educational culture, helping establish an environment where practice, reflection and exchange shaped how knowledge were central to learning.",
+        "Over the decades, NID has grown from that early experiment into a multidisciplinary institution for design education and research, with campuses in Ahmedabad, Gandhinagar and Bengaluru and a widening range of disciplines and domains. Its work spans Industrial, Communication, Textile and IT Integrated (Experiential) Design, alongside an expanding range of approaches to research and practice.",
+        "Today, NID is an autonomous institution under the aegis of the Ministry of Commerce and Industry, Government of India, and has been declared an Institution of National Importance under the National Institute of Design Act, 2014. It is also recognised by the Department of Scientific and Industrial Research, Government of India, as a Scientific and Industrial Research Organisation.",
+        "NID approaches design as a way of understanding and addressing the problems and possibilities of contemporary life. It asks questions rooted in social and cultural contexts, explores them through research, experimentation and practice and draws different forms of knowledge into the process of finding meaningful responses. The knowledge that emerges through this work continues to inform design practice, education and research, contributing to new ways of thinking about and shaping the world around us."
+      ],
+      "note": "Whole 'About NID' part, 6 paragraphs replace 7 blocks; entry 1 (190 words) becomes the /about standfirst, which the mapping flags as long. Para 3 'shaped how knowledge were central to learning' copied as written (reads as an unfinished edit)."
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "campuses",
+      "section": "About",
+      "paragraphs": [
+        "The National Institute of Design (NID) is internationally recognised as one of the foremost multidisciplinary institutions in design education and research. <em>Business Week</em>, USA, has listed NID among the top 25 design programmes in Europe and Asia. The Institute functions as an autonomous body under the Department of Industrial Policy and Promotion, Ministry of Commerce and Industry, Government of India. It has been declared an <strong>Institution of National Importance</strong> through the National Institute of Design Act, 2014, passed by Parliament.",
+        "NID is also recognised by the Department of Scientific and Industrial Research (DSIR), Ministry of Science and Technology, Government of India, as a Scientific and Industrial Design Research Organisation.",
+        "Following the legacy of the Bauhaus and Ulm schools in Germany, NID has been a pioneer in industrial design education. The Institute is committed to the pursuit of design excellence and to realising the vision of <em>Designed in India, Made for the World</em>. Its graduates have made significant contributions across key sectors of commerce, industry and social development, taking on the role of catalysts for change and thought leaders.",
+        "As part of its expansion, NID has established three campuses across India: Ahmedabad and Gandhinagar in Gujarat, and Bengaluru in Karnataka. Each campus offers programmes at different levels of design education.\n\nThe <strong>NID Ahmedabad campus</strong>, located in Ahmedabad, Gujarat, offers eight Bachelor of Design (B.Des.) programmes and seven Master of Design (M.Des.) programmes, each of 2.5 years' duration. A five-year PhD programme has also recently been introduced at this campus.\n\nThe <strong>NID Gandhinagar campus</strong>, located in Gandhinagar, Gujarat, offers seven Master of Design (M.Des.) programmes of 2.5 years' duration.\n\nThe <strong>NID Bengaluru campus</strong>, located in Bengaluru, Karnataka, offers five Master of Design (M.Des.) programmes, each of 2.5 years' duration.",
+        "All NID campuses welcome visitors throughout the year, Monday to Friday, from 9:00 am to 6:00 pm, except on public holidays. Visitors are required to obtain a visitor's pass at the main gate to enter the campus. Groups wishing to visit by prior appointment can also arrange a guided campus tour through the Institute."
+      ],
+      "note": "Guard: exactly 5 entries. Grouping of the document's 8 paragraphs: entries 1-3 = paras 1-3 (recognition, DSIR, Bauhaus/Ulm legacy); entry 4 = paras 4-7 (expansion + the three per-campus paragraphs) joined by blank lines; entry 5 = para 8 (visiting). Doc says 'Department of Industrial Policy and Promotion' (now DPIIT) and 'Scientific and Industrial Design Research Organisation' (About NID says '...Industrial Research Organisation'): copied as written, open questions."
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "ahmedabad-campus",
+      "section": "About",
+      "paragraphs": [
+        "Established in 1961, the National Institute of Design (NID) Ahmedabad is internationally recognised as one of the foremost multidisciplinary institutions in design education and research. The Institute functions as an autonomous body under the Department of Industrial Policy and Promotion, Ministry of Commerce and Industry, Government of India. It has been declared an <strong>Institution of National Importance</strong> by an Act of Parliament under the National Institute of Design Act, 2014.",
+        "NID Ahmedabad offers eight Bachelor of Design programmes and seven Master of Design programmes. A Doctoral Programme in Design has also been introduced at the campus. Beyond its academic programmes, the campus houses various service departments that provide students with hands-on, live, project-based learning opportunities through initiatives such as Integrated Design Services, Outreach Programmes, and Industry and Online Programmes. These are complemented by initiatives such as the Railway Design Centre and the Design Clinic for MSMEs.",
+        "Following the legacy of the Bauhaus and Ulm schools in Germany, NID has been a pioneer in industrial design education. The Institute is known for its pursuit of design excellence and its commitment to realising the vision of <em>Designed in India, Made for the World</em>. Its graduates have made significant contributions across key sectors of commerce, industry and social development, serving as catalysts for change and contributing through thought leadership."
+      ],
+      "note": "Doc says 'Established in 1961'; CMS detail.establishedYear is 1951 (rendered as 'Established') and heroText says 'Set up in 1951'. Not changed here: open question for the content owner. Doc also says 'Department of Industrial Policy and Promotion' where the current CMS text says DPIIT."
+    },
+    {
+      "op": "setContacts",
+      "slug": "ahmedabad-campus",
+      "contacts": [
+        {
+          "label": "Communication & Media Relations",
+          "type": "EMAIL",
+          "value": "info@nid.edu"
+        },
+        {
+          "label": "Communication & Media Relations",
+          "type": "PHONE",
+          "value": "+91 79 26629500"
+        }
+      ],
+      "note": "Doc's Contact block: one labelled pair, de-obfuscated from info[at]nid[dot]edu. Replaces the 4 CMS contacts (Campus Office / Campus Contact), dropping ahmedabad@nid.edu. Phone kept as the doc writes it (CMS spacing was '+91 79 2662 9500')."
+    },
+    {
+      "op": "setDetail",
+      "slug": "ahmedabad-campus",
+      "fields": {
+        "address": "Paldi, Ahmedabad 380 007"
+      },
+      "note": "Doc address line is 'National Institute of Design / Paldi, Ahmedabad 380 007'; institution name left out to match the field's existing form ('Paldi, Ahmedabad, Gujarat'). establishedYear (1951 vs doc 1961) deliberately not set."
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "gandhinagar-campus",
+      "section": "About",
+      "paragraphs": [
+        "Located in the capital city of Gandhinagar, Gujarat, the National Institute of Design (NID) Gandhinagar campus offers full-time residential Master of Design (M.Des.) programmes across seven disciplines: Lifestyle Accessory Design, Apparel Design, New Media Design, Toy and Game Design, Photography Design, Strategic Design Management, and Transportation and Automobile Design.",
+        "The campus houses a range of facilities and resources that support hands-on learning, experimentation and creative exploration. These include the Knowledge Management Centre, a central wood and metal workshop, laser cutting and CNC facilities, 3D printing, a digital lab, and discipline-specific laboratories and studios. The campus also features a modern auditorium and amphitheatre for conferences and cultural events, along with a Design Gallery that regularly hosts exhibitions.",
+        "NID Gandhinagar is also home to the Innovation Centre for Natural Fibre (ICNF), which actively explores and develops design applications for natural fibres."
+      ],
+      "note": "CMS detail.establishedYear is 2015; the doc gives no year. Not set."
+    },
+    {
+      "op": "setContacts",
+      "slug": "gandhinagar-campus",
+      "contacts": [
+        {
+          "label": "Dean",
+          "type": "EMAIL",
+          "value": "pgcampus@nid.edu",
+          "personName": "Jitendra Singh Rajput"
+        },
+        {
+          "label": "Dean",
+          "type": "PHONE",
+          "value": "+91 79 2326 5500",
+          "personName": "Jitendra Singh Rajput"
+        }
+      ],
+      "note": "Doc lists only the Dean's email and phone. This drops CMS contacts gandhinagar@nid.edu and +91 79 2662 9501, which are not in the doc (mapping question 9)."
+    },
+    {
+      "op": "setDetail",
+      "slug": "gandhinagar-campus",
+      "fields": {
+        "address": "GH-0, Extension Road, Near Infocity, Gandhinagar"
+      },
+      "note": "Doc: 'National Institute of Design / GH-0, Extension Road, Near Infocity, Gandhinagar'. Rendered as the Address key-info row, so this is a visible change from 'Gandhinagar, Gujarat'."
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "bengaluru-campus",
+      "section": "About",
+      "paragraphs": [
+        "The National Institute of Design (NID) Bengaluru is one of the Institute's three campuses. Located in Yeshvanthpur, in the north-western part of Bengaluru, Karnataka, the campus was established as a joint initiative funded by the Department of Industrial Policy and Promotion (DIPP), Ministry of Commerce and Industry, and the Ministry of Information Technology, Government of India. Inaugurated in March 2006, it occupies a compact two-acre site.",
+        "The campus began its academic programmes in 2007–08 with two postgraduate offerings: Design for Digital Experience and Design for Retail Experience. Today, NID Bengaluru offers Master of Design (M.Des.) programmes across five disciplines: Design for Retail Experience, Digital Game Design, Information Design, Interaction Design and Universal Design.",
+        "Situated in Bengaluru, India's leading IT hub, the campus draws on the city's technology, education and research ecosystem. Its academic and research activities engage with opportunities and challenges arising from this environment, with a focus on advancing digital inclusion through products and processes across its various disciplines.",
+        "Faculty members have undertaken several research initiatives through dedicated labs and projects. These include the e-Kalpa Lab, a digital online learning environment for design, funded by the Ministry of Human Resource Development, and the Digital Hampi Lab, which focused on the digital reconstruction of Hampi's monuments and bazaars, funded by the Department of Science and Technology. The campus has also collaborated with industry partners on research initiatives and continues to build stronger industry-academia research partnerships."
+      ],
+      "note": "Doc says 'Inaugurated in March 2006' and 'a compact two-acre site'; CMS detail.establishedYear = 2015 (rendered as 'Inaugurated') and campusSize = '8 acres'. Neither field changed here: open questions. Doc says 'Department of Industrial Policy and Promotion (DIPP)', copied as written."
+    },
+    {
+      "op": "setContacts",
+      "slug": "bengaluru-campus",
+      "contacts": [
+        {
+          "label": "Dean",
+          "type": "EMAIL",
+          "value": "bengaluru_campus@nid.edu",
+          "personName": "Susanth CS"
+        },
+        {
+          "label": "Dean",
+          "type": "EMAIL",
+          "value": "deanblr@nid.edu",
+          "personName": "Susanth CS"
+        },
+        {
+          "label": "Dean",
+          "type": "PHONE",
+          "value": "+91 80 2972 5006",
+          "personName": "Susanth CS"
+        },
+        {
+          "label": "Dean",
+          "type": "PHONE",
+          "value": "+91 80 2972 3276",
+          "personName": "Susanth CS"
+        }
+      ],
+      "note": "Doc names the Dean 'Susanth C. S.'; the existing CMS personName 'Susanth CS' is kept (names are open questions; personName is not rendered). deanblr@nid.edu is new. '+91 80 2972 5006 / 2972 3276' split into two entries as in the CMS. Drops bengaluru@nid.edu and +91 79 2662 9502, not in the doc."
+    },
+    {
+      "op": "setDetail",
+      "slug": "bengaluru-campus",
+      "fields": {
+        "address": "#12 HMT Link Road, Off Tumkur Road, Bengaluru 560 022"
+      },
+      "note": "Doc: 'National Institute of Design / #12 HMT Link Road, Off Tumkur Road, Bengaluru 560 022' (missing space after a comma fixed). Replaces 'Yeshvanthpur, Bengaluru, Karnataka'. campusSize/establishedYear not set (conflicts above)."
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "history",
+      "section": "Origins",
+      "paragraphs": [
+        "NID emerged from a period of profound change in India. In the 1950s, as the country rebuilt itself as a newly independent nation, rapid industrialisation was reshaping the country, while questions of education, technology and cultural identity were being considered alongside new ideas in art, architecture and design. This was a time of reappraisal and reconstruction, when a young nation took on the task of nation building and balancing age-old traditions with modern technology and new ideas. The need for an institution that could bring these strands together was becoming increasingly clear.",
+        "In 1955, Pupul Jayakar met Charles Eames at the Museum of Modern Art in New York, where the Museum had organised an exhibition titled <em>The Textiles and Ornamental Arts of India</em>. The meeting marked the beginning of a lifelong dialogue that would soon move from ideas to action. At the same time, the Government of India was considering the establishment of an institute of design, with advice from Pupul Jayakar and others who shared this vision. Jayakar was a noted writer on Indian craft traditions and the founder of the Indian Handlooms and Handicrafts Export Council. In 1957, at the request of the Government of India through the Ford Foundation, Charles and Ray Eames travelled across India, meeting craftspeople, writers, architects, scientists, industrialists, educators and philosophers. They travelled to all parts of the country and took hundreds of photographs during their journey. They observed not only what India made, but the knowledge, ingenuity and ways of living that shaped those forms of making."
+      ],
+      "note": "Doc's History has no subheads. Origins = paras 1-2 (1950s context; Jayakar-Eames 1955, Eames tour 1957), per the mapping's suggested split. Paras 3-7 belong to sections that don't exist in the CMS yet (The India Report, The Sarabhais) or aren't rendered (Today): see unplaced."
+    },
+    {
+      "op": "replaceSectionText",
+      "slug": "nid-act",
+      "section": "About",
+      "paragraphs": [
+        "The National Institute of Design is India’s first and premier design institute and has been declared an Institution of National Importance by an Act of Parliament, under the National Institute of Design Act, 2014.",
+        "The NID Bill was introduced in Parliament by Smt. Nirmala Sitharaman, then Hon’ble Minister of State (Independent Charge) for the Ministry of Commerce & Industry and Hon’ble Minister of State for Finance and Corporate Affairs. The Bill proposed declaring the National Institute of Design, Ahmedabad, an institution of national importance for the promotion of quality and excellence in education, research and training in all disciplines relating to Design.",
+        "The Bill was passed unanimously by the Lok Sabha on 9 July 2014, following its unanimous passage in the Rajya Sabha on 7 July 2014. It was the first Bill to be passed by the newly elected NDA Government and was processed through both Houses within a span of three days.",
+        "The National Institute of Design Act came into force on 16 September 2014. The institutional framework under the Act was subsequently established through a series of Rules, Ordinances and Statutes.",
+        "The Rules relating to the appointment of the Director of NID were published in the Government Gazette on 12 November 2015. The first Ordinance of the Institute came into force on 8 March 2016, followed by the Rules relating to accounting formats, published by Notification on 14 September 2016.",
+        "The detailed Ordinances under the NID Act were published in the Government Gazette on 4 January 2017, followed by the Statutes of the Institute, published in the Government Gazette on 17 January 2017.",
+        "The Act formally recognised NID's role in advancing quality and excellence in design education, research and training, providing the institutional framework through which NID continues its work as an Institution of National Importance."
+      ],
+      "note": "7 paragraphs replace 3 blocks. Dates match the CMS. 'Documents' LINK blocks unchanged (doc's 8 names match the labels one for one)."
+    }
+  ],
+  "unplaced": [
+    {
+      "what": "History of NID paras 3-7 ('Their journey culminated in the India Report...' through 'Today, NID is an Institution of National Importance...')",
+      "why": "The site reads 'The India Report' and 'The Sarabhais' by title but neither section exists in the CMS (creating a section is not a patch op); 'Today' exists but is not rendered (class B). Suggested: para 3 -> The India Report, paras 4-5 -> The Sarabhais, paras 6-7 -> Today."
+    }
+  ]
+}

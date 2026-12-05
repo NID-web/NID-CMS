@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { accessTokenExpiry, jwtExpiry, parseDuration } from './tokens'
+import { accessTokenExpiry, jwtExpiry, parseDuration, refreshTokenExpiry } from './tokens'
 
 const NOW = 1_800_000_000_000
 const jwt = (payload: object) =>
@@ -35,5 +35,17 @@ describe('accessTokenExpiry', () => {
 
   it('falls back when exp is already past (clock skew)', () => {
     expect(accessTokenExpiry(jwt({ exp: NOW / 1000 - 5 }), '15m', NOW)).toBe(NOW + 900_000)
+  })
+})
+
+describe('refreshTokenExpiry', () => {
+  it("uses the JWT's exp", () => {
+    const exp = NOW / 1000 + 3 * 86_400
+    expect(refreshTokenExpiry(jwt({ exp }), NOW)).toBe(exp * 1000)
+  })
+
+  it('falls back to 7 days for a token without a readable exp', () => {
+    expect(refreshTokenExpiry('opaque', NOW)).toBe(NOW + 7 * 86_400_000)
+    expect(refreshTokenExpiry(jwt({ exp: NOW / 1000 - 5 }), NOW)).toBe(NOW + 7 * 86_400_000)
   })
 })

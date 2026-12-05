@@ -16,9 +16,6 @@ export const REFRESH_COOKIE_PATH = '/api/auth'
  */
 export const ACCESS_EXPIRY_COOKIE = 'nid_at_exp'
 
-// cms-access-and-workflow.md §3: the refresh token lasts 7 days.
-export const REFRESH_LIFETIME_SECONDS = 7 * 24 * 60 * 60
-
 /** Reads nid_at_exp from a `document.cookie`-style string. */
 export function parseAccessExpiry(cookieHeader: string): number | null {
   for (const part of cookieHeader.split(';')) {

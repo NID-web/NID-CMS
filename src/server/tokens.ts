@@ -1,6 +1,6 @@
-// How long the backend's access token lives, so the cookies expire with it.
-// We decode the JWT without verifying it: the backend verifies every call, and
-// this value only decides when the browser refreshes.
+// How long the backend's tokens live, so the cookies expire with them. We
+// decode the JWTs without verifying them: the backend verifies every call, and
+// these values only decide when the browser refreshes and when a cookie lapses.
 
 const UNIT_MS: Record<string, number> = {
   ms: 1,
@@ -40,4 +40,19 @@ export function accessTokenExpiry(token: string, expiresIn: string, now = Date.n
   const exp = jwtExpiry(token)
   if (exp !== null && exp > now) return exp
   return now + (parseDuration(expiresIn) ?? DEFAULT_LIFETIME_MS)
+}
+
+// cms-access-and-workflow.md §3: the refresh token lasts 7 days. Used only if
+// the token carries no readable `exp`.
+const DEFAULT_REFRESH_LIFETIME_MS = 7 * 86_400_000
+
+/**
+ * When the refresh token expires (epoch ms): its `exp`, else 7 days from now.
+ * The cookie follows the token, so it never outlives what the backend accepts
+ * and never vanishes while the token still works.
+ */
+export function refreshTokenExpiry(token: string, now = Date.now()): number {
+  const exp = jwtExpiry(token)
+  if (exp !== null && exp > now) return exp
+  return now + DEFAULT_REFRESH_LIFETIME_MS
 }

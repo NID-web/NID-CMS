@@ -7,9 +7,8 @@ import {
   ACCESS_EXPIRY_COOKIE,
   REFRESH_COOKIE,
   REFRESH_COOKIE_PATH,
-  REFRESH_LIFETIME_SECONDS,
 } from '@/lib/session-cookies'
-import { accessTokenExpiry } from './tokens'
+import { accessTokenExpiry, refreshTokenExpiry } from './tokens'
 
 type TokenResponse = components['schemas']['TokenResponseDto']
 
@@ -22,7 +21,8 @@ const secure = process.env.NODE_ENV === 'production'
  */
 export function setSessionCookies(res: NextResponse, tokens: TokenResponse, now = Date.now()) {
   const expiresAt = accessTokenExpiry(tokens.accessToken, tokens.accessTokenExpiresIn, now)
-  const accessMaxAge = Math.max(1, Math.floor((expiresAt - now) / 1000))
+  const accessMaxAge = maxAgeUntil(expiresAt, now)
+  const refreshMaxAge = maxAgeUntil(refreshTokenExpiry(tokens.refreshToken, now), now)
 
   res.cookies.set(ACCESS_COOKIE, tokens.accessToken, {
     httpOnly: true,
@@ -38,7 +38,7 @@ export function setSessionCookies(res: NextResponse, tokens: TokenResponse, now 
     secure,
     sameSite: 'strict',
     path: REFRESH_COOKIE_PATH,
-    maxAge: REFRESH_LIFETIME_SECONDS,
+    maxAge: refreshMaxAge,
   })
   // Lives as long as the refresh token, not the access token: after the access
   // token lapses, the browser and proxy.ts still need to know a session may
@@ -49,8 +49,12 @@ export function setSessionCookies(res: NextResponse, tokens: TokenResponse, now 
     secure,
     sameSite: 'lax',
     path: '/',
-    maxAge: REFRESH_LIFETIME_SECONDS,
+    maxAge: refreshMaxAge,
   })
+}
+
+function maxAgeUntil(expiresAt: number, now: number) {
+  return Math.max(1, Math.floor((expiresAt - now) / 1000))
 }
 
 export function clearSessionCookies(res: NextResponse) {

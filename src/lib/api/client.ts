@@ -267,3 +267,17 @@ export const cms = createClient<CmsPaths>({
   baseUrl: '/api/backend',
   fetch: (request) => api.fetch(request),
 })
+
+/**
+ * A `cms` call's data, or an ApiError carrying the backend's own message, so
+ * screens show why it refused rather than a guess (CLAUDE.md).
+ */
+export async function unwrap<T>(
+  call: Promise<{ data?: T; error?: unknown; response: Response }>,
+): Promise<T> {
+  const { data, error, response } = await call
+  if (!response.ok) {
+    throw new ApiError(response.status, messageOf(error, response.statusText), error)
+  }
+  return data as T
+}

@@ -2,7 +2,13 @@
 
 import CssBaseline from '@mui/material/CssBaseline'
 import { ThemeProvider } from '@mui/material/styles'
-import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import {
+  focusManager,
+  MutationCache,
+  QueryCache,
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Snackbars } from '@/components/ui'
 import { api, ApiError, fetchMe, ME_QUERY_KEY, SessionExpiredError } from '@/lib/api/client'
@@ -69,6 +75,21 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         queryClient.fetchQuery({ queryKey: ME_QUERY_KEY, queryFn: fetchMe, staleTime: Infinity }),
     })
   }, [queryClient])
+
+  // TanStack Query refetches on visibilitychange only, which never fires when
+  // someone moves between two browser windows that are both on screen (say,
+  // two admins' sessions side by side). Window focus covers that.
+  useEffect(() => {
+    focusManager.setEventListener((onFocus) => {
+      const listener = () => onFocus()
+      window.addEventListener('visibilitychange', listener)
+      window.addEventListener('focus', listener)
+      return () => {
+        window.removeEventListener('visibilitychange', listener)
+        window.removeEventListener('focus', listener)
+      }
+    })
+  }, [])
 
   return (
     <QueryClientProvider client={queryClient}>

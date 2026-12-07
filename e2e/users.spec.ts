@@ -174,6 +174,9 @@ test('nobody is offered to deactivate their own account', async ({ page }) => {
   await page.goto('/users/1')
   await expect(page.getByText('You can’t deactivate your own account.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Deactivate' })).toHaveCount(0)
+  // Your own password is changed on Change password, not with a link.
+  await expect(page.getByRole('button', { name: 'Get reset link' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Get invite link' })).toHaveCount(0)
 })
 
 test('a reset link from the user page', async ({ page }) => {

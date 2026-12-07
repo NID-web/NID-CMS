@@ -28,6 +28,12 @@ describe('can', () => {
     expect(can(me({ isSuperAdmin: true }), 'roles.manage')).toBe(true)
   })
 
+  it('accepts any one of several', () => {
+    const manager = me({ permissions: ['users.manage'] })
+    expect(can(manager, ['roles.manage', 'users.manage'])).toBe(true)
+    expect(can(manager, ['roles.manage', 'departments.manage'])).toBe(false)
+  })
+
   it('refuses without a user', () => {
     expect(can(undefined, 'users.manage')).toBe(false)
   })
@@ -38,9 +44,16 @@ describe('navItemsFor', () => {
 
   it('shows Users and Roles only with their permissions; Departments to everyone', () => {
     expect(labels(me({ permissions: ['content.news.view'] }))).toEqual(['Dashboard', 'Departments'])
+    // users.manage may read roles, as the backend allows GET /cms/roles for it.
     expect(labels(me({ permissions: ['users.manage'] }))).toEqual([
       'Dashboard',
       'Users',
+      'Roles',
+      'Departments',
+    ])
+    expect(labels(me({ permissions: ['roles.manage'] }))).toEqual([
+      'Dashboard',
+      'Roles',
       'Departments',
     ])
     expect(labels(me({ isSuperAdmin: true }))).toEqual([

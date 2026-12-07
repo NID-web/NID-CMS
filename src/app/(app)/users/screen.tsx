@@ -26,7 +26,8 @@ import type { UserLink } from '@/lib/invite-link'
 import { filterUsers, STATUS_LABEL, type User, type UserFilter, type UserStatus } from '@/lib/users'
 import { AddUserDialog } from './add-user-dialog'
 import { LinkDialog } from './link-dialog'
-import { useRoles, useUsers } from './queries'
+import { useRoles } from '../roles/queries'
+import { useUsers } from './queries'
 import { StatusChip } from './status-chip'
 
 const PAGE_SIZE = 25

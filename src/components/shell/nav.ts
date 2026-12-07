@@ -4,14 +4,15 @@ import GroupOutlined from '@mui/icons-material/GroupOutlined'
 import ShieldOutlined from '@mui/icons-material/ShieldOutlined'
 import type SvgIcon from '@mui/material/SvgIcon'
 import type { Me } from '@/lib/api/client'
-import { can } from '@/lib/access'
+import { can, type AnyPermission } from '@/lib/access'
+import { ROLES_READ_PERMISSIONS } from '@/lib/roles'
 
 export interface NavItem {
   label: string
   href: string
   icon: typeof SvgIcon
-  /** Needed to see the item; none means every logged-in user. */
-  permission?: string
+  /** Needed to see the item (any one of them); none means every logged-in user. */
+  permission?: AnyPermission
 }
 
 // cms-access-and-workflow.md §3 B: show "Users" only with users.manage, and
@@ -20,7 +21,8 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Dashboard', href: '/', icon: DashboardOutlined },
   { label: 'Users', href: '/users', icon: GroupOutlined, permission: 'users.manage' },
-  { label: 'Roles', href: '/roles', icon: ShieldOutlined, permission: 'roles.manage' },
+  // users.manage may read roles too, so they see the list read-only.
+  { label: 'Roles', href: '/roles', icon: ShieldOutlined, permission: ROLES_READ_PERMISSIONS },
   // Everyone may list departments; editing needs departments.manage.
   { label: 'Departments', href: '/departments', icon: ApartmentOutlined },
 ]

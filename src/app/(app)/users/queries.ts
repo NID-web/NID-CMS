@@ -3,14 +3,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMe } from '@/components/session'
 import { cms, ME_QUERY_KEY, unwrap } from '@/lib/api/client'
+import { ROLES_KEY, USERS_KEY } from '@/lib/api/query-keys'
 import type { components } from '@/lib/api/schema'
 
 type Schemas = components['schemas']
-
-// Every users query starts with this key, so one invalidation refreshes the
-// list and any open user.
-export const USERS_KEY = ['cms', 'users'] as const
-const ROLES_KEY = ['cms', 'roles'] as const
 
 export function useUsers() {
   return useQuery({
@@ -23,14 +19,6 @@ export function useUser(id: number) {
   return useQuery({
     queryKey: [...USERS_KEY, id],
     queryFn: () => unwrap(cms.GET('/cms/users/{id}', { params: { path: { id } } })),
-  })
-}
-
-/** GET /cms/roles is open to users.manage too (cms-access-and-workflow.md §4 APIs). */
-export function useRoles() {
-  return useQuery({
-    queryKey: ROLES_KEY,
-    queryFn: () => unwrap(cms.GET('/cms/roles')),
   })
 }
 

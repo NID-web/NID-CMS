@@ -26,14 +26,8 @@ import {
   type UserFieldErrors,
 } from '@/lib/users'
 import { LinkDialog } from '../link-dialog'
-import {
-  useCreateLink,
-  useRoles,
-  useSetActive,
-  useSetRoles,
-  useUpdateUser,
-  useUser,
-} from '../queries'
+import { useRoles } from '../../roles/queries'
+import { useCreateLink, useSetActive, useSetRoles, useUpdateUser, useUser } from '../queries'
 import { AT_LEAST_ONE_ROLE, RoleCheckboxes } from '../role-checkboxes'
 import { StatusChip } from '../status-chip'
 
@@ -98,7 +92,8 @@ function UserDetail({ id }: { id: number }) {
         me={me}
         canManage={canManage}
       />
-      {canManage && <LinksPanel user={target} />}
+      {/* Your own password is changed on Change password, not with a link. */}
+      {canManage && !isMe && <LinksPanel user={target} />}
       <StatusPanel user={target} me={me} roles={roles.data} canManage={canManage} />
     </Box>
   )

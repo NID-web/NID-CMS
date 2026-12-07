@@ -5,7 +5,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { usePathname, useRouter } from 'next/navigation'
 import { createContext, useContext, useEffect } from 'react'
 import { fetchMe, ME_QUERY_KEY, SessionExpiredError, type Me } from '@/lib/api/client'
-import { can } from '@/lib/access'
+import { can, type AnyPermission } from '@/lib/access'
 import { describeError } from '@/lib/errors'
 import { AuthCard, Loading, NoPermission, Notice } from '@/components/ui'
 
@@ -66,7 +66,7 @@ export function Can({
   children,
   fallback = null,
 }: {
-  permission: string
+  permission: AnyPermission
   children: React.ReactNode
   fallback?: React.ReactNode
 }) {
@@ -78,7 +78,7 @@ export function Can({
  * in its place. Display only; the backend refuses the screen's calls anyway.
  */
 export function requirePermission<P extends object>(
-  permission: string,
+  permission: AnyPermission,
   Screen: React.ComponentType<P>,
 ) {
   function Guarded(props: P) {

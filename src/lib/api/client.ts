@@ -127,6 +127,11 @@ export function createApiClient(deps: ApiClientDeps) {
     return refreshing
   }
 
+  /** Resolves once no refresh is running in this tab, however it ended. */
+  function settled(): Promise<void> {
+    return refreshing ? refreshing.then(noop, noop) : Promise.resolve()
+  }
+
   function endSession(): never {
     if (!leaving) {
       leaving = true
@@ -159,7 +164,12 @@ export function createApiClient(deps: ApiClientDeps) {
         // Can't tell why; treat it as a plain refusal.
       }
       if (me?.mustChangePassword) {
-        if (pathnameOf(deps.currentPath()) !== '/change-password') deps.navigate('/change-password')
+        if (pathnameOf(deps.currentPath()) !== '/change-password') {
+          // A full page load would cut off a refresh another request in this
+          // tab may have started; its new cookies would be lost and the next
+          // refresh would reuse the old token (§3 E). Let it finish first.
+          void settled().then(() => deps.navigate('/change-password'))
+        }
         throw new PasswordChangeRequiredError(message, body)
       }
     }
@@ -202,6 +212,15 @@ export function createApiClient(deps: ApiClientDeps) {
   return {
     fetch: apiFetch,
     json,
+    /**
+     * Runs `task` once no refresh is running in any tab, holding the refresh
+     * lock meanwhile, so none starts. For a logout: run alongside a refresh,
+     * it would revoke the token the refresh just replaced, and the refresh's
+     * new cookies could land after the logout cleared them.
+     */
+    whenNotRefreshing<T>(task: () => Promise<T>): Promise<T> {
+      return deps.withRefreshLock(task)
+    },
     /** Called once by the app's providers to connect the query cache. */
     setSessionHooks(next: SessionHooks) {
       hooks = next
@@ -210,6 +229,8 @@ export function createApiClient(deps: ApiClientDeps) {
 }
 
 export type ApiClient = ReturnType<typeof createApiClient>
+
+function noop() {}
 
 function pathnameOf(url: string): string {
   return new URL(url, 'http://cms.invalid').pathname

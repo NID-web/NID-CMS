@@ -5,6 +5,7 @@ import {
   ForbiddenError,
   PasswordChangeRequiredError,
   SessionExpiredError,
+  type ApiClient,
   type ApiClientDeps,
   type Me,
 } from './client'
@@ -29,6 +30,8 @@ function fakeBrowser(options: { expiry?: number | null; accessValid?: boolean } 
     accessValid: options.accessValid ?? false,
     refreshStatus: 200,
     refreshCalls: 0,
+    /** Extra time the refresh takes, to hold it in flight. */
+    refreshDelay: 0,
     /** Responses for specific paths, overriding the default 200. */
     routes: new Map<string, () => Response | Promise<Response>>(),
     calls: [] as { path: string; body?: BodyInit | null }[],
@@ -49,6 +52,8 @@ function fakeBrowser(options: { expiry?: number | null; accessValid?: boolean } 
 
     if (path === '/api/auth/refresh') {
       state.refreshCalls++
+      if (state.refreshDelay)
+        await new Promise((resolve) => setTimeout(resolve, state.refreshDelay))
       if (state.refreshStatus !== 200)
         return json(state.refreshStatus, { message: 'Invalid or expired refresh token' })
       state.accessValid = true
@@ -62,7 +67,7 @@ function fakeBrowser(options: { expiry?: number | null; accessValid?: boolean } 
     return json(200, { ok: true, path })
   })
 
-  function tab(path = '/users?page=2') {
+  function tab(path = '/users?page=2', hooks: Parameters<ApiClient['setSessionHooks']>[0] = {}) {
     const navigate = vi.fn()
     const onSessionEnded = vi.fn()
     const client = createApiClient({
@@ -73,7 +78,7 @@ function fakeBrowser(options: { expiry?: number | null; accessValid?: boolean } 
       currentPath: () => path,
       now: () => NOW,
     })
-    client.setSessionHooks({ onSessionEnded })
+    client.setSessionHooks({ onSessionEnded, ...hooks })
     return { client, navigate, onSessionEnded }
   }
 
@@ -284,5 +289,55 @@ describe('api client: json()', () => {
     expect(error).toBeInstanceOf(ApiError)
     expect((error as ApiError).status).toBe(400)
     expect((error as ApiError).message).toBe('name must be shorter')
+  })
+})
+
+describe('api client: leaving while a refresh is in flight', () => {
+  // A full page load cuts off a refresh; the backend would already have
+  // rotated the token, and the next refresh would reuse the old one (§3 E).
+
+  it('a logout waits for a refresh in another tab to finish', async () => {
+    const browser = fakeBrowser()
+    browser.state.refreshDelay = 20
+    const a = browser.tab()
+    const b = browser.tab()
+    let refreshedWhenLoggingOut: boolean | undefined
+
+    const request = a.client.fetch('/api/backend/cms/roles')
+    // Let tab A's request come back 401 and its refresh start.
+    await new Promise((resolve) => setTimeout(resolve, 5))
+    await b.client.whenNotRefreshing(async () => {
+      refreshedWhenLoggingOut = browser.state.accessValid
+      return b.client.fetch('/api/auth/logout', { method: 'POST' })
+    })
+    await request
+
+    expect(browser.state.refreshCalls).toBe(1)
+    expect(refreshedWhenLoggingOut).toBe(true)
+  })
+
+  it('going to change-password waits for a refresh in the same tab', async () => {
+    const browser = fakeBrowser()
+    browser.state.refreshDelay = 20
+    // Answered after the other request's refresh has started.
+    browser.state.routes.set('/api/backend/cms/users', async () => {
+      await new Promise((resolve) => setTimeout(resolve, 5))
+      return json(403, { message: 'Forbidden' })
+    })
+    const loadMe = async () => ({ mustChangePassword: true }) as Me
+    const { client, navigate } = browser.tab('/roles', { loadMe })
+    let refreshedWhenLeaving: boolean | undefined
+    navigate.mockImplementation(() => {
+      refreshedWhenLeaving = browser.state.accessValid
+    })
+
+    const results = await Promise.allSettled([
+      client.fetch('/api/backend/cms/roles'),
+      client.fetch('/api/backend/cms/users'),
+    ])
+    await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith('/change-password'))
+
+    expect(results[1]).toMatchObject({ status: 'rejected' })
+    expect(refreshedWhenLeaving).toBe(true)
   })
 })

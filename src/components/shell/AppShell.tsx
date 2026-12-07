@@ -128,7 +128,8 @@ function UserMenu() {
     setAnchor(null)
     setLeaving(true)
     try {
-      await api.fetch('/api/auth/logout', { method: 'POST' })
+      // §3 E: a refresh in flight (here or in another tab) finishes first.
+      await api.whenNotRefreshing(() => api.fetch('/api/auth/logout', { method: 'POST' }))
     } catch (error) {
       if (error instanceof NetworkError) {
         notify(error.message, 'error')
@@ -137,7 +138,8 @@ function UserMenu() {
       }
     }
     queryClient.clear()
-    // A full page load, so nothing of this user's session stays in memory.
+    // A full page load, so nothing of this user's session stays in memory. No
+    // refresh can be cut off by it: the cookies are gone, so none can start.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign('/login')
   }

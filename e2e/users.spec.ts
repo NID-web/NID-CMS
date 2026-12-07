@@ -41,6 +41,7 @@ const user = (
 const asha = user(1, 'Asha Rao', [1])
 const ravi = user(2, 'Ravi Kumar', [7])
 const meera = user(3, 'Meera Shah', [1])
+const kiran = user(4, 'Kiran Patel', [8])
 
 /** Someone with users.manage who isn't a Super Admin. */
 const USER_MANAGER = {
@@ -55,7 +56,7 @@ const USER_MANAGER = {
 async function usersBackend(page: Page, me = SUPER_ADMIN) {
   await startSession(page.context())
   const api = await mockApi(page, { me })
-  const users = new Map([asha, ravi, meera].map((u) => [u.id, u]))
+  const users = new Map([asha, ravi, meera, kiran].map((u) => [u.id, u]))
   api.on('GET', '/api/backend/cms/roles', () => ({ status: 200, body: ROLES }))
   api.on('GET', '/api/backend/cms/users', () => ({ status: 200, body: [...users.values()] }))
   for (const u of users.values()) {
@@ -229,6 +230,18 @@ test.describe('as a user manager who isn’t a Super Admin', () => {
     await expect(page.getByRole('button', { name: 'Get reset link' })).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Get invite link' })).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Deactivate' })).toHaveCount(0)
+  })
+
+  test('their own roles are read-only: no granting themselves more', async ({ page }) => {
+    await usersBackend(page, USER_MANAGER)
+    await page.goto('/users/4')
+    await expect(
+      page.getByText('You can’t change your own roles. Ask a Super Admin.'),
+    ).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Save roles' })).toHaveCount(0)
+    await expect(page.getByLabel('News Editor')).toHaveCount(0)
+    // Their own name and email are still theirs to fix.
+    await expect(page.getByRole('button', { name: 'Save details' })).toBeVisible()
   })
 
   test('a 403 from the backend shows its reason', async ({ page }) => {

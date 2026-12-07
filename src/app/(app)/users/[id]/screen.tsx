@@ -17,6 +17,7 @@ import type { UserLink } from '@/lib/invite-link'
 import { notify } from '@/lib/notify'
 import {
   assignableRoles,
+  canChangeRoles,
   canDeactivate,
   canManageAccount,
   checkUserFields,
@@ -90,7 +91,7 @@ function UserDetail({ id }: { id: number }) {
         user={target}
         roles={roles.data}
         me={me}
-        canManage={canManage}
+        canChange={canChangeRoles(me, target, roles.data)}
       />
       {/* Your own password is changed on Change password, not with a link. */}
       {canManage && !isMe && <LinksPanel user={target} />}
@@ -166,12 +167,12 @@ function RolesPanel({
   user,
   roles,
   me,
-  canManage,
+  canChange,
 }: {
   user: User
   roles: readonly Role[]
   me: Me
-  canManage: boolean
+  canChange: boolean
 }) {
   const setRoles = useSetRoles(user.id)
   const saved = user.roles.map((role) => role.id)
@@ -186,7 +187,7 @@ function RolesPanel({
     setRoles.mutate(roleIds, { onSuccess: () => notify('Roles saved.', 'success') })
   }
 
-  if (!canManage) {
+  if (!canChange) {
     return (
       <Panel title="Roles">
         <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
@@ -194,6 +195,11 @@ function RolesPanel({
             <Chip key={role.id} label={role.name} />
           ))}
         </Stack>
+        {user.id === me.id && (
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+            You can’t change your own roles. Ask a Super Admin.
+          </Typography>
+        )}
       </Panel>
     )
   }

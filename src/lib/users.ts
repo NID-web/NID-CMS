@@ -47,6 +47,15 @@ export function canDeactivate(
   return user.id !== me.id && user.status === 'ACTIVE' && canManageAccount(me, user, roles)
 }
 
+/**
+ * §4: "no granting themselves more". The backend only guards the Super Admin
+ * role here today (BUILD-PROMPTS.md, "For Sharmila" #8), so a non-Super Admin
+ * with users.manage is kept off their own roles here, for display only.
+ */
+export function canChangeRoles(me: Me, user: Pick<User, 'id' | 'roles'>, roles: readonly Role[]) {
+  return canManageAccount(me, user, roles) && (me.isSuperAdmin || user.id !== me.id)
+}
+
 /** §4: only a Super Admin can give or remove the Super Admin role, so only they see it. */
 export function assignableRoles(me: Me, roles: readonly Role[]): Role[] {
   return me.isSuperAdmin ? [...roles] : roles.filter((role) => !isSuperAdminRole(role))

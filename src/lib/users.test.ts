@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Me } from '@/lib/api/client'
 import {
   assignableRoles,
+  canChangeRoles,
   canDeactivate,
   canManageAccount,
   filterUsers,
@@ -83,6 +84,13 @@ describe('Super Admin rules (cms-access-and-workflow.md §4)', () => {
     expect(canDeactivate(me(9, true), superAdmin, ROLES)).toBe(true)
     expect(canDeactivate(me(9, false), superAdmin, ROLES)).toBe(false)
     expect(canDeactivate(me(9, true), { ...editor, status: 'INACTIVE' }, ROLES)).toBe(false)
+  })
+
+  it('keeps a non-Super Admin off their own roles: no granting themselves more', () => {
+    expect(canChangeRoles(me(2, false), editor, ROLES)).toBe(false)
+    expect(canChangeRoles(me(9, false), editor, ROLES)).toBe(true)
+    expect(canChangeRoles(me(9, false), superAdmin, ROLES)).toBe(false)
+    expect(canChangeRoles(me(1, true), superAdmin, ROLES)).toBe(true)
   })
 })
 

@@ -11,12 +11,12 @@ The thing to stay compatible with is the **current CMS's wire format**, not `con
 
 The current backend is "NID Backend API" v0.1. It is NestJS (class-validator errors, Swagger at `/api/docs-json`) behind nginx at `nidapi.smartdiner.co`, rate-limited to 100 requests a minute. The site calls these endpoints:
 
-| Endpoint | Used by | Shape (types.ts) |
-|---|---|---|
-| `GET /public/content/{slug}` (+ `?locale=en` on home) | every page, every record | `PublicContentResponse`: `slug, title, heroText, thumbnail, hero[], publishedAt, seo, contacts[], sections[], detail, navigation{header,footer}` |
-| `GET /public/content-items?contentType=&page=&limit≤50&isFeatured=&sort=&taxonomyTermSlug=` | news feed, archive, disciplines, home, collaborations | `{ items: CardRef[], pagination }` |
-| `GET /public/site-config` | chrome | `{ settings[], theme{…} }` |
-| `GET /public/contact-details` | footer | `ContactDetail[]` |
+| Endpoint                                                                                    | Used by                                               | Shape (types.ts)                                                                                                                                 |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /public/content/{slug}` (+ `?locale=en` on home)                                       | every page, every record                              | `PublicContentResponse`: `slug, title, heroText, thumbnail, hero[], publishedAt, seo, contacts[], sections[], detail, navigation{header,footer}` |
+| `GET /public/content-items?contentType=&page=&limit≤50&isFeatured=&sort=&taxonomyTermSlug=` | news feed, archive, disciplines, home, collaborations | `{ items: CardRef[], pagination }`                                                                                                               |
+| `GET /public/site-config`                                                                   | chrome                                                | `{ settings[], theme{…} }`                                                                                                                       |
+| `GET /public/contact-details`                                                               | footer                                                | `ContactDetail[]`                                                                                                                                |
 
 The API also serves these, which the site does not call today: `/public/content-types`, `/taxonomies`, `/collaborators`, `/navigation/{menuKey}`, `/themes` and `/health`.
 
@@ -36,18 +36,18 @@ Why Payload rather than the alternatives:
 
 The alternatives:
 
-| Option | Why not first choice |
-|---|---|
-| Strapi 5 | It needs an always-on Node host rather than serverless, and its TypeScript and custom-endpoint story is weaker. It is a viable second choice. |
-| Rebuild or fork the existing NestJS backend | The source is available from the team member who wrote it, so this is a real option. We would still have to write an admin UI. Worth a look at the repo before deciding. |
-| Git-based (Keystatic/Tina) | It is cheap and suits a static site. But relations across 22 types and about 350 records are weak, media lives in git, and editors who are not developers get a worse UI. |
+| Option                                      | Why not first choice                                                                                                                                                      |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Strapi 5                                    | It needs an always-on Node host rather than serverless, and its TypeScript and custom-endpoint story is weaker. It is a viable second choice.                             |
+| Rebuild or fork the existing NestJS backend | The source is available from the team member who wrote it, so this is a real option. We would still have to write an admin UI. Worth a look at the repo before deciding.  |
+| Git-based (Keystatic/Tina)                  | It is cheap and suits a static site. But relations across 22 types and about 350 records are weak, media lives in git, and editors who are not developers get a worse UI. |
 
 ## 3. Data model (Payload collections)
 
 The model mirrors the wire format so the `/public` endpoints are a straight serialisation:
 
 - **`content`**: one collection for every document and record (as today). Fields: `slug` (globally unique, as today), `contentType` (relation), `template`, `title`, `heroText`, `thumbnail`, `hero[]`, `publishedAt`, `seo` group, `contacts[]` (EMAIL/PHONE), `isFeatured`, `sections[]` and `detail`.
-  - **`sections[]`** is a Payload *blocks* field with two block kinds:
+  - **`sections[]`** is a Payload _blocks_ field with two block kinds:
     - `specific`: title, plus an ordered `blocks[]` of text (rich text serialised to HTML), image, video or reference.
     - `structured`: title, `contentType`, `mode` CURATED (an ordered relation list) or DYNAMIC (a query).
   - **`detail`** is a conditional group per content type: campus, person, discipline, student_work, student_award, and the others as they are needed.
@@ -56,14 +56,14 @@ The model mirrors the wire format so the `/public` endpoints are a straight seri
 
 How this maps to `content-model.ts`:
 
-| content-model.ts | Wire format |
-|---|---|
-| Page | a `content` doc |
-| `Section.type` text / links / files | SPECIFIC blocks |
-| `Section.type` cards / rail / mosaic | STRUCTURED items |
-| Link | a TEXT/LINK block or a reference |
-| MediaAsset | `media` |
-| Person | `content` with `contentType=person` + person `detail` |
+| content-model.ts                     | Wire format                                           |
+| ------------------------------------ | ----------------------------------------------------- |
+| Page                                 | a `content` doc                                       |
+| `Section.type` text / links / files  | SPECIFIC blocks                                       |
+| `Section.type` cards / rail / mosaic | STRUCTURED items                                      |
+| Link                                 | a TEXT/LINK block or a reference                      |
+| MediaAsset                           | `media`                                               |
+| Person                               | `content` with `contentType=person` + person `detail` |
 
 The adapter keeps doing that mapping on the front end, so `content-model.ts` stays untouched.
 
@@ -86,6 +86,7 @@ The adapter keeps doing that mapping on the front end, so `content-model.ts` sta
    - every `/media/…` file
 
    It writes everything into Payload and keeps the legacy numeric ids so references resolve. It is idempotent, so it can be re-run until cut-over.
+
 2. Run the parity test until the diff is empty, apart from deliberate fields such as media URLs on the new host.
 3. Content freeze on the old CMS, a final import, then flip `CMS_API_URL` in the x-website Vercel project.
 4. Keep the old API readable for a while, as a rollback.

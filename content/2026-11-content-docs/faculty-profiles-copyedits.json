@@ -10,12 +10,8 @@
         "Outside her professional and teaching practice, Vibhu enjoys cooking and documenting traditional recipes, reading and writing poetry."
       ],
       "quote": "I’m drawn to the knowledge carried through making, whether in craft practice or a traditional recipe. Documenting these practices helps me understand the people, materials and histories behind them.",
-      "responsibilities": [
-        "Faculty, Design Foundation Studies"
-      ],
-      "membership": [
-        "FACULTY DESIGN FOUNDATION STUDIES"
-      ],
+      "responsibilities": ["Faculty, Design Foundation Studies"],
+      "membership": ["FACULTY DESIGN FOUNDATION STUDIES"],
       "expertise": [
         "Ceramic and Glass Design",
         "Design foundation teaching and studio education",
@@ -37,12 +33,8 @@
         "Alongside his work in games, Swapnesh is interested in crafts, cultural rituals and indigenous knowledge systems. He explores these interests through research and documentary film projects that engage with craft communities in Uttarakhand, Ladakh and Madhya Pradesh."
       ],
       "quote": "I’m interested in how the structures of a game shape the experiences, choices and possibilities that emerge through play.",
-      "responsibilities": [
-        "Discipline Faculty, Digital Game Design"
-      ],
-      "membership": [
-        "FACULTY OF IT INTEGRATED DESIGN {ITID)"
-      ],
+      "responsibilities": ["Discipline Faculty, Digital Game Design"],
+      "membership": ["FACULTY OF IT INTEGRATED DESIGN {ITID)"],
       "expertise": [
         "Game Design and Game Systems",
         "Play, Player Experience and Psychology",
@@ -60,17 +52,9 @@
         "Vijaya’s approach to teaching is informed by her practice as an artist, encouraging students to observe their surroundings and discover meaning through visual relationships and composition."
       ],
       "quote": "I encourage students to find meaning in the compositions around them, just as I do through my own art practice.",
-      "responsibilities": [
-        "Faculty, Design Foundation Studies"
-      ],
-      "membership": [
-        "FACULTY DESIGN FOUNDATION STUDIES"
-      ],
-      "expertise": [
-        "Art and Design History",
-        "Colour Theory",
-        "Form Derivation and Development"
-      ],
+      "responsibilities": ["Faculty, Design Foundation Studies"],
+      "membership": ["FACULTY DESIGN FOUNDATION STUDIES"],
+      "expertise": ["Art and Design History", "Colour Theory", "Form Derivation and Development"],
       "note": "The current Responsibilities section has the membership line 'FACULTY  DESIGN FOUNDATION STUDIES'; it is now in membership, so applying responsibilities removes it."
     },
     {
@@ -83,12 +67,8 @@
         "A thinker and maker, Neha brings a research-led approach to her courses and workshops, encouraging students to learn through hands-on exploration and experimentation. Her interests include Design Research, Speculative Design, Furniture Design, Affordance, Human Factors and Ergonomics of Space, the Future of Home and Work, Sustainable and Green Spaces, and Soft Robotics."
       ],
       "quote": "I believe research is the soul of the design process, and that hands-on exploration and experimentation help ideas take shape.",
-      "responsibilities": [
-        "Discipline Faculty, Furniture & Interior Design"
-      ],
-      "membership": [
-        "FACULTY OF INDUSTRIAL DESIGN (ID)"
-      ],
+      "responsibilities": ["Discipline Faculty, Furniture & Interior Design"],
+      "membership": ["FACULTY OF INDUSTRIAL DESIGN (ID)"],
       "expertise": [
         "Furniture and Interior Design",
         "Design Research, Methodology and Speculative Design",
@@ -107,12 +87,8 @@
         "His pedagogical interests, which he explores through both writing and teaching, include contemporary photographic practices, representational politics, the history of photography in the Indian subcontinent, intermedia image practices and cinema studies. He is currently a faculty member of the Master’s programme in Photography Design at the National Institute of Design, Gandhinagar."
       ],
       "quote": null,
-      "responsibilities": [
-        "Discipline Faculty, Photography Design"
-      ],
-      "membership": [
-        "FACULTY OF COMMUNICATION DESIGN (CD)"
-      ],
+      "responsibilities": ["Discipline Faculty, Photography Design"],
+      "membership": ["FACULTY OF COMMUNICATION DESIGN (CD)"],
       "expertise": [
         "Contemporary Photographic Practices",
         "History of Photography in the Indian Subcontinent",
@@ -162,9 +138,7 @@
         "Discipline Lead, Design for Retail Experience",
         "Discipline Faculty, Design for Retail Experience"
       ],
-      "membership": [
-        "FACULTY OF INDUSTRIAL DESIGN (ID)"
-      ],
+      "membership": ["FACULTY OF INDUSTRIAL DESIGN (ID)"],
       "expertise": [
         "Design Foundations, Process and Form Studies",
         "Colour Research, Culture and Material-Finish Design",
@@ -183,13 +157,8 @@
         "Shafique joined NID as a faculty member in Textile Design in January 2017. He teaches Basic and Advanced Print Design, Surface Design and Advanced Weaving to students in the Bachelor of Design (B.Des.) and Master of Design (M.Des.) programmes."
       ],
       "quote": null,
-      "responsibilities": [
-        "Discipline Lead, Textile Design",
-        "Discipline Faculty, Textile Design"
-      ],
-      "membership": [
-        "FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"
-      ],
+      "responsibilities": ["Discipline Lead, Textile Design", "Discipline Faculty, Textile Design"],
+      "membership": ["FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"],
       "expertise": [
         "Textile Design and Surface Development",
         "Hand Weaving",
@@ -213,9 +182,7 @@
         "Head, International Centre for Natural Fibers",
         "Discipline Faculty, Textile Design"
       ],
-      "membership": [
-        "FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"
-      ],
+      "membership": ["FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"],
       "expertise": [
         "Functional and Technical Textiles",
         "Medical Textiles",
@@ -239,9 +206,7 @@
         "Discipline Lead, Animation Film Design",
         "Discipline Faculty, Animation Film Design"
       ],
-      "membership": [
-        "FACULTY OF COMMUNICATION DESIGN (CD)"
-      ],
+      "membership": ["FACULTY OF COMMUNICATION DESIGN (CD)"],
       "expertise": [
         "Animation Film Design and Experimental Animation",
         "Screenwriting, Film Language and Sequential Narrative",
@@ -264,9 +229,7 @@
         "Discipline Faculty, Animation Film Design",
         "Faculty, Design Foundation Studies"
       ],
-      "membership": [
-        "FACULTY OF COMMUNICATION DESIGN (CD)"
-      ],
+      "membership": ["FACULTY OF COMMUNICATION DESIGN (CD)"],
       "expertise": [
         "Animation Creation and Direction",
         "Drawing and Basics of Locomotion",
@@ -312,10 +275,7 @@
         "Head, Faculty of Industrial Design",
         "Discipline Faculty, Ceramic & Glass Design"
       ],
-      "membership": [
-        "FACULTY OF INDUSTRIAL DESIGN (ID)",
-        "FACULTY OF COMMUNICATION DESIGN (CD)"
-      ],
+      "membership": ["FACULTY OF INDUSTRIAL DESIGN (ID)", "FACULTY OF COMMUNICATION DESIGN (CD)"],
       "expertise": [
         "Ceramic Design and Handmade Ceramics",
         "Sculpture and Form Development",
@@ -337,9 +297,7 @@
         "Dean, NID Gandhinagar Campus",
         "Discipline Faculty, Strategic Design Management"
       ],
-      "membership": [
-        "FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"
-      ],
+      "membership": ["FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"],
       "expertise": [
         "Strategic Design Management",
         "Design Economics and Entrepreneurship",
@@ -360,12 +318,8 @@
         "A key area of his research is geometric patterns and their manifestations through history, a subject he explores through lectures and workshops."
       ],
       "quote": null,
-      "responsibilities": [
-        "Discipline Faculty, Animation Film Design"
-      ],
-      "membership": [
-        "FACULTY OF COMMUNICATION DESIGN (CD)"
-      ],
+      "responsibilities": ["Discipline Faculty, Animation Film Design"],
+      "membership": ["FACULTY OF COMMUNICATION DESIGN (CD)"],
       "expertise": [
         "Animation Film Design",
         "Storyboarding and Sequential Narratives",
@@ -384,9 +338,7 @@
         "Craft has been another important area of Jonak's professional engagement. He has undertaken craft product and systems development projects with NID, other academic institutions, NGOs and private firms. His work has also included research and field documentation as a Research Associate and Field Researcher for NID's publication, The Handbook of Handicrafts. Before joining NID, he taught as visiting faculty at several institutions across India, working with undergraduate and postgraduate students in different disciplines. Outside his professional and academic work, Jonak enjoys travelling, exploring cultural narratives and reading."
       ],
       "quote": null,
-      "responsibilities": [
-        "Discipline Faculty, Exhibition Design"
-      ],
+      "responsibilities": ["Discipline Faculty, Exhibition Design"],
       "membership": [
         "FACULTY OF COMMUNICATION DESIGN (CD)",
         "FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"
@@ -414,9 +366,7 @@
         "Head, Ph.D. Programme",
         "Discipline Faculty, Apparel Design"
       ],
-      "membership": [
-        "FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"
-      ],
+      "membership": ["FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"],
       "expertise": [
         "Design Research",
         "Systems Thinking",
@@ -441,9 +391,7 @@
         "Discipline Lead, Exhibition Design",
         "Discipline Faculty, New Media Design"
       ],
-      "membership": [
-        "FACULTY OF IT INTEGRATED DESIGN {ITID)"
-      ],
+      "membership": ["FACULTY OF IT INTEGRATED DESIGN {ITID)"],
       "expertise": [
         "Design of Technology",
         "Design Pedagogy",
@@ -462,12 +410,8 @@
         "Her curatorial work includes Nakashima at NID (2016), an exhibition on the life and work of Japanese-American craftsman George Nakashima; Centre and Beyond (February 2019), co-curated with Neelima Hasija, presenting fifty years of Ceramic and Glass Design at NID; and The Scholarly Work of Haku Shah: Votive Terracotta of India (February to March 2019), which she curated. Across her research, teaching and curatorial practice, Tanishka explores how exhibitions, museums and design histories can make cultural knowledge accessible and bring different perspectives to the interpretation of heritage."
       ],
       "quote": null,
-      "responsibilities": [
-        "Discipline Faculty, Exhibition Design"
-      ],
-      "membership": [
-        "FACULTY OF COMMUNICATION DESIGN (CD)"
-      ],
+      "responsibilities": ["Discipline Faculty, Exhibition Design"],
+      "membership": ["FACULTY OF COMMUNICATION DESIGN (CD)"],
       "expertise": [
         "Exhibition and Museum Design",
         "Design History: Postcolonial and Feminist Perspectives",
@@ -486,12 +430,8 @@
         "His involvement in innovation policy and ecosystem development extends to the Atal Innovation Mission (AIM) of NITI Aayog, Government of India. He has contributed to the Innovation Initiative Support Task Force, particularly in developing the Innovation Toolkit initiated by the Prime Minister's Office. At NID, he has also mentored a student who received the Schmidt-MacArthur Fellowship of the Ellen MacArthur Foundation for work in the circular economy. His academic engagement includes publishing, presenting, attending and organising forums and conferences in his areas of expertise."
       ],
       "quote": null,
-      "responsibilities": [
-        "Discipline Faculty, Strategic Design Management"
-      ],
-      "membership": [
-        "FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"
-      ],
+      "responsibilities": ["Discipline Faculty, Strategic Design Management"],
+      "membership": ["FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"],
       "expertise": [
         "Strategic Design",
         "Intellectual Property",
@@ -566,9 +506,7 @@
         "Head, Faculty of Communication Design",
         "Discipline Faculty, Graphic Design"
       ],
-      "membership": [
-        "FACULTY OF COMMUNICATION DESIGN (CD)"
-      ],
+      "membership": ["FACULTY OF COMMUNICATION DESIGN (CD)"],
       "expertise": [
         "Graphic Design",
         "Packaging Design",
@@ -592,9 +530,7 @@
         "Discipline Lead, New Media Design",
         "Discipline Faculty, New Media Design"
       ],
-      "membership": [
-        "FACULTY OF IT INTEGRATED DESIGN {ITID)"
-      ],
+      "membership": ["FACULTY OF IT INTEGRATED DESIGN {ITID)"],
       "expertise": [
         "User Interface and Experience Design",
         "Digital Product and Application Design",
@@ -619,9 +555,7 @@
         "Discipline Lead, Product Design",
         "Discipline Faculty, Product Design"
       ],
-      "membership": [
-        "FACULTY OF INDUSTRIAL DESIGN (ID)"
-      ],
+      "membership": ["FACULTY OF INDUSTRIAL DESIGN (ID)"],
       "expertise": [
         "Design Thinking and Methods",
         "Systems Thinking",
@@ -640,12 +574,8 @@
         "As a member of the winning team, he received first prize in the Interior Elements category at the Everything Corrugated Offers Competition, organised by Core Emballage Ltd., Ahmedabad."
       ],
       "quote": null,
-      "responsibilities": [
-        "Discipline Faculty, Furniture & Interior Design"
-      ],
-      "membership": [
-        "FACULTY OF INDUSTRIAL DESIGN (ID)"
-      ],
+      "responsibilities": ["Discipline Faculty, Furniture & Interior Design"],
+      "membership": ["FACULTY OF INDUSTRIAL DESIGN (ID)"],
       "expertise": [
         "Systems Thinking",
         "Indigenous Design and Folk Art",
@@ -678,9 +608,7 @@
         "Discipline Faculty, Interaction Design",
         "Mentor Publications"
       ],
-      "membership": [
-        "FACULTY OF IT INTEGRATED DESIGN {ITID)"
-      ],
+      "membership": ["FACULTY OF IT INTEGRATED DESIGN {ITID)"],
       "expertise": [
         "Interaction and User Experience Design",
         "Creative Thinking",
@@ -727,9 +655,7 @@
         "Discipline Lead, Universal Design (M Des)",
         "Discipline Faculty, Universal Design"
       ],
-      "membership": [
-        "FACULTY OF INDUSTRIAL DESIGN (ID)"
-      ],
+      "membership": ["FACULTY OF INDUSTRIAL DESIGN (ID)"],
       "expertise": [
         "Automotive and Industrial Design",
         "Design Conceptualisation and Prototyping",
@@ -750,9 +676,7 @@
         "Head, Centre for Bamboo Initiatives",
         "Discipline Faculty, Design for Retail Experience"
       ],
-      "membership": [
-        "FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"
-      ],
+      "membership": ["FACULTY OF INTER-DISCIPLINARY DESIGN STUDIES ODDS)"],
       "expertise": [
         "Furniture Design",
         "Bamboo and Natural Material Applications",
@@ -781,10 +705,7 @@
         "Discipline Faculty, Information Design",
         "Mentor Publications"
       ],
-      "membership": [
-        "FACULTY DESIGN FOUNDATION STUDIES",
-        "FACULTY OF IT INTEGRATED DESIGN {ITID)"
-      ],
+      "membership": ["FACULTY DESIGN FOUNDATION STUDIES", "FACULTY OF IT INTEGRATED DESIGN {ITID)"],
       "expertise": [
         "Visual Semiotics and Aesthetics",
         "Design Fundamentals and Basic Design Pedagogy",
@@ -804,12 +725,8 @@
         "As conference chair, Tarun organised two events at NID: Brands, Identity and Graphics 03 in 2003, endorsed by Icograda, and International Typography Day in 2011. He was invited as the keynote speaker at the International Typography Day conference held at IIT Mumbai in 2015."
       ],
       "quote": null,
-      "responsibilities": [
-        "Discipline Faculty, Graphic Design"
-      ],
-      "membership": [
-        "FACULTY OF COMMUNICATION DESIGN (CD)"
-      ],
+      "responsibilities": ["Discipline Faculty, Graphic Design"],
+      "membership": ["FACULTY OF COMMUNICATION DESIGN (CD)"],
       "expertise": [
         "Graphic Design",
         "Type Design and Typography",
@@ -836,9 +753,7 @@
         "Mentor Faculty Development Programmes",
         "Mentor Publications"
       ],
-      "membership": [
-        "FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"
-      ],
+      "membership": ["FACULTY OF TEXTILE, APPAREL AND LIFESTYLE ACCESSORY DESIGN (TAAD)"],
       "expertise": [
         "Design Education and Institution Building",
         "Textile and Crafts Design",
@@ -856,10 +771,7 @@
         "A strong advocate of NID Ahmedabad's role in nation-building, Dr. Mondal believes in a nation-first philosophy, with design placed at the heart of this endeavour. Inspired by the educational philosophies of Swami Vivekananda, he is committed to mentoring the next generation of designers and advancing design as a strategic instrument for societal progress and sustainable development. Having grown up in a small village in rural Bengal, with humble beginnings, he views education as a means of social and economic transformation for individuals and society. This belief informs his pursuit of a practical design philosophy grounded in the social and economic realities of the nation."
       ],
       "quote": null,
-      "responsibilities": [
-        "Director",
-        "Discipline Faculty, Lifestyle Accessory Design"
-      ],
+      "responsibilities": ["Director", "Discipline Faculty, Lifestyle Accessory Design"],
       "membership": [],
       "expertise": [
         "Sustainable Design",

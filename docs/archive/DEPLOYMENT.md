@@ -13,12 +13,12 @@ How the CMS goes live and the website switches to it. Nothing here has been done
 
 ## 1. Accounts and costs (decide first)
 
-| Piece | What | Cost to check before creating |
-|---|---|---|
+| Piece          | What                                                                | Cost to check before creating                                                                                 |
+| -------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Vercel project | `nid-cms`, from `NID-web/NID-CMS`, on the same account as x-website | Hobby is non-commercial; if the account is Hobby, the plan may need to change for a production institute site |
-| Postgres | Neon, through the Vercel Marketplace | The free tier is likely enough: the whole dataset is a few MB of rows |
-| File storage | Vercel Blob | The import uploads **529 MB** (296 originals plus three resized copies each); check the plan's Blob quota |
-| Email | Resend or Postmark, for password resets | Free tiers exist; needs a sending domain (an `nid.edu` subdomain needs NID IT) |
+| Postgres       | Neon, through the Vercel Marketplace                                | The free tier is likely enough: the whole dataset is a few MB of rows                                         |
+| File storage   | Vercel Blob                                                         | The import uploads **529 MB** (296 originals plus three resized copies each); check the plan's Blob quota     |
+| Email          | Resend or Postmark, for password resets                             | Free tiers exist; needs a sending domain (an `nid.edu` subdomain needs NID IT)                                |
 
 Nothing is created until these are agreed.
 
@@ -29,10 +29,10 @@ Nothing is created until these are agreed.
 3. **Add a Blob store** from the same tab. It sets `BLOB_READ_WRITE_TOKEN`.
 4. **Set the other variables**, for Production and Preview:
 
-| Variable | Value |
-|---|---|
-| `PAYLOAD_SECRET` | a new long random string (`openssl rand -hex 32`); never the local one |
-| `PUBLIC_SERVER_URL` | the project's production URL, e.g. `https://nid-cms.vercel.app` (later the real domain) |
+| Variable               | Value                                                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- |
+| `PAYLOAD_SECRET`       | a new long random string (`openssl rand -hex 32`); never the local one                                  |
+| `PUBLIC_SERVER_URL`    | the project's production URL, e.g. `https://nid-cms.vercel.app` (later the real domain)                 |
 | `SITE_DEPLOY_HOOK_URL` | **leave unset until step 6**, or publishing would rebuild the live site from a CMS it does not read yet |
 
 5. **Deploy.** First start runs the migration.

@@ -31,15 +31,15 @@ The content patches in `content/` use the same format, plus one convention for l
 
 In Payload these were checked when a document was **published**: a draft could break them. They applied to editors' saves only. The legacy importer was exempt, because legacy content predates the rules (an image with no alt text, the `our-themes` page with no sections) and refusing it would have dropped live pages. The backend needs the same exemption for existing rows: apply the rules to new saves, never to reading or migrating what is already there.
 
-| Rule | Why | Message used |
-|---|---|---|
-| **Every section needs a title.** | NID-CONTEXT §8.5. | "Every section needs a title." |
-| **No arrows in a link label.** The characters are `→ ← ↑ ↓ ➔ ➜ ⟶ ⟵ » « › ‹` (regex `/[→←↑↓➔➜⟶⟵»«›‹]/u`), the same set as x-website's `ARROW_CHARS` (`content-model.ts`). | The site draws arrows as icons in their own slot. In a label, a screen reader reads them aloud. | `"<label>" contains an arrow. Arrows are drawn by the site as icons; remove it from the label.` |
-| **A link needs a target:** a URL, a file or a page. | Otherwise it renders as a link to nowhere. | "A link needs an address, a file or a page." |
-| **At most 3 featured news items.** Count the published featured news items, excluding the one being saved. | NID-CONTEXT §8.2: the news mosaic leads with at most three featured items. | "3 news items are already featured. Unfeature one first." |
-| **Alt text is required at upload**, not when the image is used. | NID-CONTEXT §8.1: if it is not asked for at upload, it never gets written. Legacy images without alt send `altText: null`, and x-website falls back to the card's title for them. | "What the image shows. Required." (field help) |
-| **A static page needs at least one section** before it is published. Records (people, news…) keep their content in `detail` and may have none. | NID-CONTEXT §8.5: a page with no sections reads as neglect. | "A page needs at least one section before it can be published." |
-| **Only one theme is active.** Activating one deactivates the others. | `/public/site-config` sends one theme. The legacy data had two active. | none (automatic) |
+| Rule                                                                                                                                                                     | Why                                                                                                                                                                               | Message used                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Every section needs a title.**                                                                                                                                         | NID-CONTEXT §8.5.                                                                                                                                                                 | "Every section needs a title."                                                                  |
+| **No arrows in a link label.** The characters are `→ ← ↑ ↓ ➔ ➜ ⟶ ⟵ » « › ‹` (regex `/[→←↑↓➔➜⟶⟵»«›‹]/u`), the same set as x-website's `ARROW_CHARS` (`content-model.ts`). | The site draws arrows as icons in their own slot. In a label, a screen reader reads them aloud.                                                                                   | `"<label>" contains an arrow. Arrows are drawn by the site as icons; remove it from the label.` |
+| **A link needs a target:** a URL, a file or a page.                                                                                                                      | Otherwise it renders as a link to nowhere.                                                                                                                                        | "A link needs an address, a file or a page."                                                    |
+| **At most 3 featured news items.** Count the published featured news items, excluding the one being saved.                                                               | NID-CONTEXT §8.2: the news mosaic leads with at most three featured items.                                                                                                        | "3 news items are already featured. Unfeature one first."                                       |
+| **Alt text is required at upload**, not when the image is used.                                                                                                          | NID-CONTEXT §8.1: if it is not asked for at upload, it never gets written. Legacy images without alt send `altText: null`, and x-website falls back to the card's title for them. | "What the image shows. Required." (field help)                                                  |
+| **A static page needs at least one section** before it is published. Records (people, news…) keep their content in `detail` and may have none.                           | NID-CONTEXT §8.5: a page with no sections reads as neglect.                                                                                                                       | "A page needs at least one section before it can be published."                                 |
+| **Only one theme is active.** Activating one deactivates the others.                                                                                                     | `/public/site-config` sends one theme. The legacy data had two active.                                                                                                            | none (automatic)                                                                                |
 
 The proposal also listed these, but Payload never enforced them because the wire model had no field for them:
 
@@ -51,9 +51,9 @@ The proposal also listed these, but Payload never enforced them because the wire
 
 Some x-website pages read a section's blocks **by position**. When the count differs, they silently fall back to the copy built into the site (`getPage.ts` `PAGE_CONFIG`, `of:`). Nothing fails, and the CMS edit just doesn't show. The content script refused patches that broke these:
 
-| Page | Section | Blocks |
-|---|---|---|
-| `campuses` | About | exactly 5 |
+| Page                | Section | Blocks    |
+| ------------------- | ------- | --------- |
+| `campuses`          | About   | exactly 5 |
 | `directors-message` | Message | exactly 8 |
 
 Also by position, without a fixed count:

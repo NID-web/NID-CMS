@@ -21,10 +21,10 @@ These are on Sharmila's list in `claude/BUILD-PROMPTS.md` ("For Sharmila"):
 
 ## 2. Environment variables
 
-| Variable | Production | Preview | What |
-|---|---|---|---|
-| `NID_API_URL` | the production backend, e.g. `https://api.nid.edu` | the test backend, `https://nidapi.smartdiner.co` | Where the backend is. **Server-only:** never give it a `NEXT_PUBLIC_` name, or it would be built into the browser's code (CLAUDE.md) |
-| `APP_URL` | `https://admin.nid.edu` | the preview's stable branch URL, if previews must work (see below) | The CMS's own address. In production the Origin check accepts mutating requests (login, logout, every save) only from exactly this origin and ignores the Host and X-Forwarded-Host headers (`src/server/csrf.ts`). If it is missing, every mutation is refused with "The CMS is misconfigured: APP_URL is not set." |
+| Variable      | Production                                         | Preview                                                            | What                                                                                                                                                                                                                                                                                                                 |
+| ------------- | -------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NID_API_URL` | the production backend, e.g. `https://api.nid.edu` | the test backend, `https://nidapi.smartdiner.co`                   | Where the backend is. **Server-only:** never give it a `NEXT_PUBLIC_` name, or it would be built into the browser's code (CLAUDE.md)                                                                                                                                                                                 |
+| `APP_URL`     | `https://admin.nid.edu`                            | the preview's stable branch URL, if previews must work (see below) | The CMS's own address. In production the Origin check accepts mutating requests (login, logout, every save) only from exactly this origin and ignores the Host and X-Forwarded-Host headers (`src/server/csrf.ts`). If it is missing, every mutation is refused with "The CMS is misconfigured: APP_URL is not set." |
 
 Vercel builds previews in production mode too, so `APP_URL` applies to them. Each preview deployment gets its own URL, which won't match. If previews must be usable, set the Preview `APP_URL` to the branch's stable URL (`https://nid-cms-git-<branch>-<team>.vercel.app`); otherwise previews can show pages but can't log in. Don't relax the check for previews.
 
@@ -40,10 +40,10 @@ Running a production build locally (`npm run build && npm start`) needs `APP_URL
 
 ## 4. Backend settings that must match
 
-| Backend setting | Value | Why |
-|---|---|---|
-| `CMS_BASE_URL` | `https://admin.nid.edu` | Invite and reset links are built from it (`cms-access-and-workflow.md` §3). If it is wrong, links point somewhere else. If it is unset, the backend returns only the token and the CMS builds the link from its own address |
-| `CORS_ORIGIN` | not needed for this app (list `https://admin.nid.edu` if a value is required) | Only the CMS's server calls the backend, never the browser, so CORS never applies. The backend's default, `http://localhost:3001`, is for local development |
+| Backend setting | Value                                                                         | Why                                                                                                                                                                                                                         |
+| --------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CMS_BASE_URL`  | `https://admin.nid.edu`                                                       | Invite and reset links are built from it (`cms-access-and-workflow.md` §3). If it is wrong, links point somewhere else. If it is unset, the backend returns only the token and the CMS builds the link from its own address |
+| `CORS_ORIGIN`   | not needed for this app (list `https://admin.nid.edu` if a value is required) | Only the CMS's server calls the backend, never the browser, so CORS never applies. The backend's default, `http://localhost:3001`, is for local development                                                                 |
 
 The backend must also be reachable over HTTPS from Vercel's servers.
 

@@ -592,6 +592,22 @@ export interface components {
             endDate?: Record<string, never> | null;
             venue?: Record<string, never> | null;
         };
+        PersonPositionDto: {
+            /** @example Director */
+            title: string;
+            /**
+             * Format: date
+             * @description When the position started. Null if not recorded.
+             * @example 1970-10-01
+             */
+            startDate?: string | null;
+            /**
+             * Format: date
+             * @description When it ended. Null while still held (or not recorded).
+             * @example 1972-07-31
+             */
+            endDate?: string | null;
+        };
         CardRefDto: {
             id: number;
             slug: string;
@@ -602,6 +618,8 @@ export interface components {
             publishedAt?: Record<string, never> | null;
             /** @description Event cards only: when the event runs, earliest first (several entries if it runs on several dates). Null for every other content type. */
             eventDates?: components["schemas"]["CardEventDateDto"][] | null;
+            /** @description Person cards only: formal positions with their dates, earliest first (e.g. a past director's tenure). Null for every other content type. */
+            positions?: components["schemas"]["PersonPositionDto"][] | null;
         };
         SectionContentBlockDto: {
             id: number;

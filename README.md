@@ -4,7 +4,7 @@ The admin app where National Institute of Design staff edit the website's conten
 
 **Stack:** Next.js 16 (App Router) · React 19 · MUI 9 · TanStack Query · openapi-fetch · TypeScript.
 
-**Status (6 Dec 2026):** Phase 1 in progress. Login, sessions, the set-password page and the app shell work; the users, roles and departments screens are placeholders. Phase 2 adds content editing, once the backend's content APIs exist.
+**Status (7 Dec 2026):** Phase 1 is done: login, sessions, the set-password page, and the users, roles and departments screens, checked against the backend's spec in [`docs/SPEC-CHECK.md`](docs/SPEC-CHECK.md). Deploying: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Phase 2 adds content editing, once the backend's content APIs exist.
 
 ## Setup
 
@@ -38,6 +38,7 @@ Run `npm run api:types` whenever the backend's API changes, then fix the type er
 | Variable | What |
 |---|---|
 | `NID_API_URL` | The backend. Server-only. Default `https://nidapi.smartdiner.co`. |
+| `APP_URL` | Production only: the CMS's own address (`https://admin.nid.edu`). The Origin check accepts mutating requests only from it; without it a production server refuses them. Ignored in development. See `docs/DEPLOYMENT.md`. |
 
 ## Where things are
 
@@ -53,6 +54,8 @@ Run `npm run api:types` whenever the backend's API changes, then fix the type er
 | `src/lib/api/schema.d.ts` | the backend's types, generated |
 | `src/theme.ts` | the MUI theme |
 | `docs/backend/` | copies of the backend's docs: the flows, roles and screens this app implements |
+| `docs/SPEC-CHECK.md` | where each rule of those docs is implemented, and the security review |
+| `docs/DEPLOYMENT.md` | deploying on Vercel at admin.nid.edu |
 | `docs/RAGYA-REUSE.md` | admin components that can be ported from Ragya |
 | `docs/archive/` | the Payload-era proposal and deployment plan, and the rules learned then that still hold |
 | `content/` | the content team's copy patches, waiting for the backend's content APIs |

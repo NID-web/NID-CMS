@@ -38,6 +38,26 @@ test('a valid invite link sets the password', async ({ page }) => {
   await expect(page).toHaveURL('/login')
 })
 
+test('a link with the token in the fragment, which never reaches a server', async ({ page }) => {
+  const api = await mockApi(page)
+  api.on('POST', '/api/auth/link-info', ({ body }) => {
+    expect(body).toEqual({ token: 'fragment-token' })
+    return {
+      status: 200,
+      body: {
+        purpose: 'RESET',
+        name: 'Ravi Kumar',
+        email: 'ravi@example.invalid',
+        expiresAt: '2026-12-09T00:00:00.000Z',
+      },
+    }
+  })
+
+  await page.goto('/set-password#token=fragment-token')
+  await expect(page.getByRole('heading', { name: 'Reset your password' })).toBeVisible()
+  await expect(page).toHaveURL('/set-password')
+})
+
 test('an expired or used link', async ({ page }) => {
   const api = await mockApi(page)
   api.on('POST', '/api/auth/link-info', () => ({

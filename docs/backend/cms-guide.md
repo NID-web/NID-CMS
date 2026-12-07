@@ -14,7 +14,7 @@ Until the CMS exists, only developers can add content, in two ways:
 
 | Way | File(s) | Used for |
 |---|---|---|
-| **Seed** | [`prisma/seed.ts`](../prisma/seed.ts) | Fixed setup data (content types, tag groups and tags, positions, menus) and a few sample items |
+| **Seed** | [`prisma/seed.ts`](../prisma/seed.ts) | Fixed setup data (content types, tag groups and tags, positions, the menus themselves and the original footer entries) and a few sample items |
 | **Page import** | One JSON file per page in [`prisma/content/`](../prisma/content/), loaded by [`prisma/import-page.ts`](../prisma/import-page.ts) (batches: `prisma/import-batch-*.sh`) | Real migrated content: pages, people, events, news… |
 
 Run one import inside Docker:
@@ -24,6 +24,8 @@ docker compose exec app npx tsx prisma/import-page.ts prisma/content/<slug>.json
 ```
 
 The importer **replaces** a page's sections, hero images and tags as a whole each time it runs. The JSON file is the source of truth for that page.
+
+**Menus.** A page's place in the header/footer menus is set by the optional `navigation` field in its JSON file: `[{ "menu": "header", "parentSlug": "study-at-nid", "orderIndex": 5 }]` (leave `parentSlug` out for a top-level item). It replaces that page's menu entries on every import, `[]` removes the page from all menus, and leaving the field out keeps its current entries. The menu label is the page's title. The header menu (the Figma main menu) is loaded by `prisma/import-batch-9.sh`. Menu items whose page isn't decided yet are title-only placeholder pages with slugs starting `yet-to-confirm-`; rename them with `renameFromSlug` once the real slug is known. Contact and Placements have no content file yet, so `prisma/fix-header-menu.ts` sets their header entries.
 
 **The CMS will replace both of these for day-to-day editing.** `import-page.ts` is a useful reference: it already does most of what a "save item" endpoint will need (create the item, its type detail row, sections, hero images, tags, contacts, SEO).
 

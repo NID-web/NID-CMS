@@ -13,7 +13,12 @@ import { Notice, PageHeader, Panel } from '@/components/ui'
 import { api, ApiError } from '@/lib/api/client'
 import { describeError } from '@/lib/errors'
 import { notify } from '@/lib/notify'
-import { checkNewPassword, hasErrors, type NewPasswordErrors } from '@/lib/passwords'
+import {
+  checkNewPassword,
+  hasErrors,
+  isWrongCurrentPassword,
+  type NewPasswordErrors,
+} from '@/lib/passwords'
 
 // cms-access-and-workflow.md §3 C: Change password screen. Forced after a
 // temporary password, and reachable from the user menu.
@@ -51,9 +56,7 @@ export function ChangePasswordForm() {
       router.replace('/')
     } catch (caught) {
       setBusy(false)
-      if (caught instanceof ApiError && caught.status === 401) {
-        // The client has already refreshed once and retried, so this 401 is
-        // the backend's answer about the password, not an expired token.
+      if (isWrongCurrentPassword(caught)) {
         setFieldErrors({ current: 'Current password is incorrect' })
       } else if (caught instanceof ApiError && caught.status === 400) {
         setError(caught.message)

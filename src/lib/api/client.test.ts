@@ -151,12 +151,10 @@ describe('api client: single refresh', () => {
 
   it('returns a second 401 to the caller instead of refreshing again', async () => {
     const browser = fakeBrowser()
-    browser.state.routes.set('/api/auth/change-password', () =>
-      json(401, { message: 'Current password is incorrect' }),
-    )
+    browser.state.routes.set('/api/backend/cms/users', () => json(401, { message: 'Unauthorized' }))
     const { client, navigate } = browser.tab()
 
-    const res = await client.fetch('/api/auth/change-password', { method: 'POST' })
+    const res = await client.fetch('/api/backend/cms/users')
 
     expect(res.status).toBe(401)
     expect(browser.state.refreshCalls).toBe(1)

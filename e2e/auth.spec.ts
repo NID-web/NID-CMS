@@ -60,7 +60,15 @@ test('login with mustChangePassword → forced change → dashboard', async ({ p
   api.on('POST', '/api/auth/change-password', async ({ body }) => {
     const { currentPassword, newPassword } = body as Record<string, string>
     if (currentPassword !== 'temporary-1') {
-      return { status: 401, body: { message: 'Current password is incorrect' } }
+      // NID-backend's AuthService.changePassword: a 400 with a single message.
+      return { status: 400, body: { message: 'Current password is incorrect', statusCode: 400 } }
+    }
+    if (newPassword === 'server says no') {
+      // Its ValidationPipe: a 400 with a list of messages.
+      return {
+        status: 400,
+        body: { message: ['newPassword must be shorter than 73 characters'], statusCode: 400 },
+      }
     }
     expect(newPassword).toBe('my own password')
     api.state.me = { ...SUPER_ADMIN, mustChangePassword: false }
@@ -98,12 +106,20 @@ test('login with mustChangePassword → forced change → dashboard', async ({ p
   await confirm.fill('my own password')
   await page.getByRole('button', { name: 'Change password' }).click()
   await expect(page.getByText('Current password is incorrect')).toBeVisible()
-  // The backend answers 401 for an expired token too, so the client refreshed
-  // and retried once before believing it (BUILD-PROMPTS.md, note 7 for the backend).
-  expect(api.count('/api/auth/refresh')).toBe(1)
-  expect(api.count('/api/auth/change-password', 401)).toBe(2)
+  // §3 C: a 400, so no refresh and no retry.
+  expect(api.count('/api/auth/refresh')).toBe(0)
+  expect(api.count('/api/auth/change-password', 400)).toBe(1)
 
+  // A new password the backend refuses is not a wrong current password.
   await current.fill('temporary-1')
+  await next.fill('server says no')
+  await confirm.fill('server says no')
+  await page.getByRole('button', { name: 'Change password' }).click()
+  await expect(page.getByText('newPassword must be shorter than 73 characters')).toBeVisible()
+  await expect(page.getByText('Current password is incorrect')).toHaveCount(0)
+
+  await next.fill('my own password')
+  await confirm.fill('my own password')
   await page.getByRole('button', { name: 'Change password' }).click()
   await expect(page).toHaveURL('/')
   await expect(page.getByRole('heading', { name: 'Welcome, Asha Rao' })).toBeVisible()

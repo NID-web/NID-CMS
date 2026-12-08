@@ -1,0 +1,9 @@
+// TanStack Query keys for the /cms data, in one place because changes in one
+// area show up in another: a role's name appears on users, a department's on
+// roles. Every key for one area starts with its prefix here, so one
+// invalidation refreshes the list and anything open.
+export const USERS_KEY = ['cms', 'users'] as const
+export const ROLES_KEY = ['cms', 'roles'] as const
+export const DEPARTMENTS_KEY = ['cms', 'departments'] as const
+export const PERMISSIONS_KEY = ['cms', 'permissions'] as const
+export const LANGUAGES_KEY = ['cms', 'languages'] as const

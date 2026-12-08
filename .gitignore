@@ -40,8 +40,6 @@ next-env.d.ts
 
 .env
 
-/media
-
 # Playwright
 node_modules/
 /test-results/
@@ -49,5 +47,6 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 
-# The importer's cache of the legacy CMS (scripts/legacy.ts)
-/.legacy-cache/
+
+# Local notes and Claude Code prompts, not shared
+/claude/

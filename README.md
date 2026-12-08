@@ -1,59 +1,63 @@
 # NID CMS
 
-The content management system for the National Institute of Design website. Editors use it at `/admin`. The website, [NID-web/x-website](https://github.com/NID-web/x-website), reads it at build time through the `/public` API.
+The admin app where National Institute of Design staff edit the website's content. It is a front end only. Content, users, roles and every permission check live in the NID backend (NestJS; test server https://nidapi.smartdiner.co, API docs at [/api/docs](https://nidapi.smartdiner.co/api/docs)). This app calls the backend's `/auth` and `/cms` APIs from its own server, so the browser never holds a token. The website, [NID-web/x-website](https://github.com/NID-web/x-website), reads the same backend.
 
-**Stack:** Payload 3 · Next.js 16 · React 19 · Postgres · TypeScript. Uploads go to Vercel Blob when deployed and to `./media` locally.
+**Stack:** Next.js 16 (App Router) · React 19 · MUI 9 · TanStack Query · openapi-fetch · TypeScript.
 
-Why it is built this way: [docs/PROPOSAL.md](docs/PROPOSAL.md). How it goes live: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). What could be taken from Ragya's admin: [docs/RAGYA-REUSE.md](docs/RAGYA-REUSE.md).
+**Status (7 Dec 2026):** Phase 1 is done: login, sessions, the set-password page, and the users, roles and departments screens, checked against the backend's spec in [`docs/SPEC-CHECK.md`](docs/SPEC-CHECK.md). Deploying: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Phase 2 adds content editing, once the backend's content APIs exist.
 
 ## Setup
 
-Needs Node 24.22.3 or newer (`.nvmrc`) and Postgres 16.
+Needs Node 24.15 or newer.
 
 ```bash
-createdb nid_cms
-cp .env.example .env        # then set PAYLOAD_SECRET to a long random string
+cp .env.example .env     # NID_API_URL: the test server by default, http://localhost:3000 for a local backend
 npm install
-npm run dev                 # http://localhost:3000/admin: the first account you create is the admin
+npm run dev              # http://localhost:3001
 ```
 
-In development Payload creates and alters the tables itself. Production schema changes go through migrations (`npm run payload migrate:create`), never through that automatic push.
-
-Create migrations with `BLOB_READ_WRITE_TOKEN` set (any well-formed value, e.g. `vercel_blob_rw_schemaonly_placeholder`). The Blob storage plugin is only switched on when the token is set, and it adds a `_objectkey` column to `media`. A migration generated without it leaves production missing that column, and every media query fails (`column "_objectkey" does not exist`), as the first deploy did on 28 Nov 2026.
-
-## Copying the content from the current CMS
-
-```bash
-npm run import:legacy       # reads nidapi.smartdiner.co, writes into this database
-npm run parity              # compares every /public response with the old CMS's
-```
-
-The import is idempotent. It matches rows on their old ids, so it can run again until the switch-over. It caches what it reads in `.legacy-cache/`; delete that folder to read the live CMS afresh, which the final import must do. `parity` needs this server running, and takes a URL to check a deployment instead: `npm run parity -- https://…`.
-
-## The API the website reads
-
-| Route | Returns |
-|---|---|
-| `GET /public/content/{slug}` | one document: sections, blocks, detail, contacts, SEO, menus |
-| `GET /public/content-items?contentType=…` | a list of cards (`page`, `limit` ≤ 50, `sort`, `isFeatured`, `taxonomyTermSlug`) |
-| `GET /public/site-config` | settings and the active theme |
-| `GET /public/contact-details` · `/public/content-types` · `/public/taxonomies` · `/public/collaborators` · `/public/themes` · `/public/navigation/{header,footer}` | as named |
-| `GET /health` | 200 when the database answers |
-
-The shapes are in [src/wire/dto.ts](src/wire/dto.ts), copied from the old CMS's OpenAPI document. They are the contract with x-website: change them only together with it.
+The app runs on port 3001 because the backend uses 3000 locally.
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | dev server |
-| `npm run build` | production build |
-| `npm test` | serialiser and validation tests (no database) |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run generate:types` | rewrites `src/payload-types.ts` after a collection changes |
-| `npm run generate:importmap` | after adding a custom admin component |
-| `npm run content:apply -- <dir>` | applies content patches as drafts ([content/README.md](content/README.md)) |
+| Command                           | What it does                                                                                                                                                                                        |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                     | dev server on port 3001                                                                                                                                                                             |
+| `npm run build` / `npm start`     | production build, and serve it                                                                                                                                                                      |
+| `npm run lint`                    | ESLint                                                                                                                                                                                              |
+| `npm run typecheck`               | `tsc --noEmit`                                                                                                                                                                                      |
+| `npm run format` / `format:check` | Prettier                                                                                                                                                                                            |
+| `npm test`                        | unit tests (Vitest)                                                                                                                                                                                 |
+| `npm run test:e2e`                | end-to-end tests (Playwright; run `npx playwright install chromium` once first). They mock this app's `/api` routes in the browser, so no backend is needed; a dev server already on 3001 is reused |
+| `npm run api:types`               | regenerates `src/lib/api/schema.d.ts` from `${NID_API_URL}/api/docs-json`                                                                                                                           |
+
+Run `npm run api:types` whenever the backend's API changes, then fix the type errors it shows. Commit the generated file.
 
 ## Environment
 
-See [.env.example](.env.example). On Vercel: `DATABASE_URL` (Neon), `PAYLOAD_SECRET`, `PUBLIC_SERVER_URL`, `BLOB_READ_WRITE_TOKEN` (Vercel Blob) and `SITE_DEPLOY_HOOK_URL` (x-website's deploy hook, so that publishing rebuilds the site).
+| Variable      | What                                                                                                                                                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NID_API_URL` | The backend. Server-only. Default `https://nidapi.smartdiner.co`.                                                                                                                                                         |
+| `APP_URL`     | Production only: the CMS's own address (`https://admin.nid.edu`). The Origin check accepts mutating requests only from it; without it a production server refuses them. Ignored in development. See `docs/DEPLOYMENT.md`. |
+
+## Where things are
+
+| Path                         | What                                                                                                 |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `src/app/`                   | pages; route handlers that call the backend go under `src/app/api/`                                  |
+| `src/app/(app)/`             | the logged-in screens, inside the app shell                                                          |
+| `src/components/ui/`         | the building blocks every screen reuses (page header, panels, notices, confirm dialog, lists, pager) |
+| `src/components/session.tsx` | who is logged in (`useMe`), and the `Can` / `requirePermission` display guards                       |
+| `src/lib/api/client.ts`      | the browser's only way to `/api`: refresh on 401, one refresh at a time across tabs                  |
+| `src/server/`                | server-only: the backend client, session cookies, the Origin check                                   |
+| `e2e/`                       | Playwright tests against a mocked `/api`                                                             |
+| `src/lib/api/schema.d.ts`    | the backend's types, generated                                                                       |
+| `src/theme.ts`               | the MUI theme                                                                                        |
+| `docs/backend/`              | copies of the backend's docs: the flows, roles and screens this app implements                       |
+| `docs/SPEC-CHECK.md`         | where each rule of those docs is implemented, and the security review                                |
+| `docs/DEPLOYMENT.md`         | deploying on Vercel at admin.nid.edu                                                                 |
+| `docs/RAGYA-REUSE.md`        | admin components that can be ported from Ragya                                                       |
+| `docs/archive/`              | the Payload-era proposal and deployment plan, and the rules learned then that still hold             |
+| `content/`                   | the content team's copy patches, waiting for the backend's content APIs                              |
+
+The Payload version of this repo is at commit `85584c4`.

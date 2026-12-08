@@ -1,32 +1,39 @@
 # NID CMS
 
-Payload 3 on Next.js 16, Postgres. It serves the `/public` API that the NID website ([NID-web/x-website](https://github.com/NID-web/x-website)) reads at build time. Read `README.md` for setup and `docs/PROPOSAL.md` for why it is built this way.
+The admin app where NID staff edit the website's content: Next.js 16 (App Router), React 19, MUI 9, TanStack Query, TypeScript strict. It has **no database of its own and serves no public API.** All data lives in the NID backend, Sharmila's NestJS app (test server https://nidapi.smartdiner.co, Swagger at `/api/docs`). The website, [NID-web/x-website](https://github.com/NID-web/x-website), reads that backend too, never this app. Read `README.md` for setup.
+
+This repo used to be a Payload CMS. That version is at commit `85584c4`. What it learned that still holds is in `docs/archive/payload-knowledge.md`.
 
 Node 24 on this Mac is keg-only Homebrew: prefix commands with `PATH=/opt/homebrew/opt/node@24/bin:$PATH`.
 
-## The contract
+## The backend owns everything
 
-- **`src/wire/dto.ts` is the contract with x-website.** It mirrors the old CMS's OpenAPI document field for field, and x-website's `src/lib/api/types.ts` guards those fields. Never rename, drop or retype a field on our side alone. Adding an optional field is safe: the front end ignores unknown fields.
-- **x-website's `design/tokens/content-model.ts` is NOT what this CMS sends.** x-website's page adapter maps the wire format onto it. Don't serve content-model.ts shapes from `/public`.
-- **Nulls are sent, not omitted.** The legacy API sends every nullable key, and `npm run parity` compares key for key.
-- **Wire ids are numbers, kept from the old CMS** (`legacyId`). New rows get ids from `src/wire/ids.ts`, offset above every legacy id. Media ids are strings (the old cuids), and x-website refuses some images by id, so `media.legacyId` must survive every import.
-- **`contentType` and `template` are closed sets** (`src/content/types.ts`), not collections. x-website branches on the keys. A new key is a change agreed with the front end.
-- **One spec drives both the admin and the serialiser** for each type's `detail` (`src/content/detail.ts`). Add a detail field there, never in only one of the two places.
+- **The backend owns all data and every access rule.** The CMS hides what a user cannot do, for display only. The backend checks every call. A hidden button is not protection. When the backend refuses something, show its message rather than guessing why.
+- **The browser never talks to the backend directly and never sees a token.** Every backend call goes through this app's own server: route handlers under `src/app/api`. Tokens live in httpOnly cookies set by those handlers, never in a response body, `localStorage` or a non-httpOnly cookie. `NID_API_URL` is server-only: never give it a `NEXT_PUBLIC_` name.
+- **`src/lib/api/schema.d.ts` is generated from the backend's Swagger** (`npm run api:types`). When the backend changes, regenerate it and fix the type errors. Never retype backend shapes by hand, and never hand-edit the file.
 
-## Rules that fail silently
+## The backend's docs
 
-- **`/public` responses are `Cache-Control: no-store`.** A publish rebuilds the site, and the build must read the row just published. A CDN-cached response ships the old content with a green build.
-- **The `/public` routes read with `overrideAccess` and a published-only filter** (`src/wire/read.ts`). Payload's own REST API stays closed to anyone not signed in. Anything new that is public goes through `src/wire`, never by opening a collection's `read` access.
-- **Editors' saves are validated, the importer's are not** (`req.context.legacyImport`, `src/content/validation.ts`). Legacy content predates the rules (an image with no alt, a page with no sections), and refusing it would drop live pages. Don't set that flag anywhere else.
-- **TEXT blocks are stored as Lexical and sent as inline HTML: `<strong>`, `<em>`, no `<p>`, paragraphs split by a blank line** (`src/content/richtext.ts`, both directions). That is all x-website's `richText` keeps; it strips every other tag. So the editor offers bold and italic only (`payload.config.ts`). Adding a feature (links, lists, headings) lets editors write formatting that vanishes from the site without a word.
-- **`orderIndex` is the position** (1-based) for sections, blocks and menu items. The legacy values had gaps and ties, and `npm run parity` ignores them by design.
+- **`docs/backend/` holds verbatim copies of the backend's docs.** Never edit them. When the backend changes, copy them again and update the source commit in `docs/backend/README.md`. Corrections go to Sharmila.
+- **The backend docs are the source of truth for flows and messages:**
+  - `docs/backend/cms-access-and-workflow.md`: login, tokens, roles, departments, approval, and screens A–H
+  - `docs/backend/cms-guide.md`: the content model and what the CMS must support
+- **Cite their section when you implement a rule**, e.g. `// cms-access-and-workflow.md §3 E: one refresh at a time`. Use the wording they give for user-facing messages.
 
-## Content from documents
+## Requirements carried over from the Payload CMS
 
-Copy that arrives as documents becomes patch files in `content/<batch>/` and is applied by `npm run content:apply`. That script saves drafts only, built from the published version, and checks every change first: section titles, tags, guards, arrows. See `content/README.md`. Run it after the final legacy import, never before: the importer overwrites records. Never publish from a script; a publisher reviews each draft in the admin.
+These come from what x-website renders, not from Payload, so they bind the Phase 2 content editor (details and reasons in `docs/archive/payload-knowledge.md`):
+
+- **TEXT blocks are inline HTML: `<strong>` and `<em>` only, no `<p>`, paragraphs split by a blank line.** x-website strips every other tag. An editor that offers links, lists or headings lets people write formatting that vanishes from the site without a word.
+- **Editor rules:** every section needs a title, no arrows in link labels, at most 3 featured news items, alt text required at upload.
+- **Some pages read blocks by position** (`campuses` About: 5 blocks, `directors-message` Message: 8, the first TEXT block is the standfirst). Changing the count makes the site fall back to built-in copy, silently.
+
+`content/` holds the content team's copy patches. They wait for the backend's content APIs (Phase 2); see `content/README.md`.
 
 ## Workspace hygiene
 
-- `src/payload-types.ts` and `src/app/(payload)/` are generated. Regenerate them (`npm run generate:types`, `generate:importmap`); never hand-edit them.
-- Comments say why, not what. Cite `docs/PROPOSAL.md` or x-website's `NID-CONTEXT.md §n`, not a tool's node ids.
-- `.legacy-cache/` and `media/` are local only (gitignored).
+- The dev server runs on **port 3001** (`npm run dev`). The backend runs on 3000 locally, and its default `CORS_ORIGIN` is `http://localhost:3001`.
+- `src/lib/api/schema.d.ts` and `next-env.d.ts` are generated; never hand-edit them.
+- Comments say why, not what. Cite the backend docs' sections or x-website's `NID-CONTEXT.md §n`.
+
+@AGENTS.md

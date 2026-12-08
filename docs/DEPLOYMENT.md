@@ -1,73 +1,68 @@
-# Deploying NID-CMS (plan, 28 Nov 2026)
+# Deploying the NID CMS on Vercel
 
-How the CMS goes live and the website switches to it. Nothing here has been done yet. The steps marked **[account]** need someone with access to the Vercel account that hosts x-website (today, only the team member who owns it). Each step says how to check it before moving on, and the switch-over can be undone with one environment variable.
+The CMS is a Next.js app with no database. Everything it shows comes from the NID backend, which it calls from its own server. Deploying it means a Vercel project, three settings, a DNS record from NID IT, and two settings on the backend.
 
-## What is ready in the code
+The Payload-era plan, which needed Postgres, Blob and email, is in `docs/archive/DEPLOYMENT.md`. None of that applies now.
 
-- **Production build passes** (`npm run build`).
-- **The database schema arrives as a migration** (`src/migrations/`). A production server applies pending migrations when it starts (`prodMigrations`, `payload.config.ts`). This was tested on an empty Postgres: 40 tables, the same as development. Development keeps pushing schema directly; production never does.
-- **Uploads go to Vercel Blob** as soon as `BLOB_READ_WRITE_TOKEN` is set. Files are served straight from Blob URLs, which answer the HEAD requests x-website's build uses to check files.
+## Before launch: what the backend must fix first
 
-## 1. Accounts and costs (decide first)
+These are on Sharmila's list in `claude/BUILD-PROMPTS.md` ("For Sharmila"). The backend fixed #1 (rate limit), #2 (refresh grace) and #9 (`#token=` links) in `e136da3`; what's left:
 
-| Piece | What | Cost to check before creating |
-|---|---|---|
-| Vercel project | `nid-cms`, from `NID-web/NID-CMS`, on the same account as x-website | Hobby is non-commercial; if the account is Hobby, the plan may need to change for a production institute site |
-| Postgres | Neon, through the Vercel Marketplace | The free tier is likely enough: the whole dataset is a few MB of rows |
-| File storage | Vercel Blob | The import uploads **529 MB** (296 originals plus three resized copies each); check the plan's Blob quota |
-| Email | Resend or Postmark, for password resets | Free tiers exist; needs a sending domain (an `nid.edu` subdomain needs NID IT) |
+- **#8, `users.manage` holders granting themselves more.** Still open, and on hold until NID confirms its roles and who manages users (backend doc §11 item 4). The CMS hides your own roles from you unless you're a Super Admin, and only a Super Admin can tick `users.manage` or `roles.manage` in the role editor (`docs/SPEC-CHECK.md`), but that is display only. The backend still accepts the change, and the same person can invite a second account with any role but Super Admin and receive its link. Until it's decided, give `users.manage` only to Super Admins.
 
-Nothing is created until these are agreed.
+## 1. The Vercel project
 
-## 2. Create the project **[account]**
+1. Import `NID-web/NID-CMS` into Vercel (the Vercel GitHub app needs access to the `NID-web` org; an org admin approves that).
+2. Framework: Next.js. Build command: `npm run build` (the default). Install: `npm ci`. Node: **24.x** (`package.json` needs 24.15 or newer).
+3. **Function region:** pick the region closest to the backend's server. Every screen makes at least one call from Vercel to the backend, so that distance is added to every request.
+4. Set the environment variables (section 2) **before the first deploy**. Without `APP_URL` a production deployment refuses every login.
 
-1. **Import `NID-web/NID-CMS` into Vercel.** The Vercel GitHub app needs access to the `NID-web` org; an org admin approves that. Framework: Next.js. Build command: `npm run build` (the default). Node: 24.x.
-2. **Add Neon** from the project's Storage tab. It sets the database URL variables. Use the **pooled** connection string for `DATABASE_URL`, because each serverless function opens its own connections.
-3. **Add a Blob store** from the same tab. It sets `BLOB_READ_WRITE_TOKEN`.
-4. **Set the other variables**, for Production and Preview:
+## 2. Environment variables
 
-| Variable | Value |
-|---|---|
-| `PAYLOAD_SECRET` | a new long random string (`openssl rand -hex 32`); never the local one |
-| `PUBLIC_SERVER_URL` | the project's production URL, e.g. `https://nid-cms.vercel.app` (later the real domain) |
-| `SITE_DEPLOY_HOOK_URL` | **leave unset until step 6**, or publishing would rebuild the live site from a CMS it does not read yet |
+| Variable      | Production                                         | Preview                                                            | What                                                                                                                                                                                                                                                                                                                 |
+| ------------- | -------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NID_API_URL` | the production backend, e.g. `https://api.nid.edu` | the test backend, `https://nidapi.smartdiner.co`                   | Where the backend is. **Server-only:** never give it a `NEXT_PUBLIC_` name, or it would be built into the browser's code (CLAUDE.md)                                                                                                                                                                                 |
+| `APP_URL`     | `https://admin.nid.edu`                            | the preview's stable branch URL, if previews must work (see below) | The CMS's own address. In production the Origin check accepts mutating requests (login, logout, every save) only from exactly this origin and ignores the Host and X-Forwarded-Host headers (`src/server/csrf.ts`). If it is missing, every mutation is refused with "The CMS is misconfigured: APP_URL is not set." |
 
-5. **Deploy.** First start runs the migration.
+Vercel builds previews in production mode too, so `APP_URL` applies to them. Each preview deployment gets its own URL, which won't match. If previews must be usable, set the Preview `APP_URL` to the branch's stable URL (`https://nid-cms-git-<branch>-<team>.vercel.app`); otherwise previews can show pages but can't log in. Don't relax the check for previews.
 
-**Check:** `GET /health` answers `{"status":"ok"}`, and `/admin` shows "Create your first user". Create the first account: it becomes the admin.
+No other secrets: the app keeps no keys of its own. Tokens live only in the users' httpOnly cookies, which are Secure in production.
 
-## 3. Load the content (from a laptop)
+Running a production build locally (`npm run build && npm start`) needs `APP_URL=http://localhost:3001` in `.env` for the same reason.
 
-The importer runs locally against the production database and Blob store:
+## 3. The domain: admin.nid.edu (needs NID IT)
 
-```bash
-rm -rf .legacy-cache      # read the current CMS afresh
-DATABASE_URL='<Neon pooled URL>' BLOB_READ_WRITE_TOKEN='<token>' npm run import:legacy
-npm run parity -- https://nid-cms.vercel.app
-```
+1. In the Vercel project, Settings → Domains → add `admin.nid.edu`. Vercel shows the record it needs, normally a **CNAME** from `admin` to `cname.vercel-dns.com` (use the exact value Vercel shows).
+2. **NID IT** adds that record in the `nid.edu` DNS. Vercel issues the HTTPS certificate on its own once the record resolves.
+3. Make `admin.nid.edu` the production domain, and set `APP_URL` to it (section 2).
 
-**Check:** parity reports every response matching. It takes about 10 minutes, mostly waiting on the current CMS's rate limit.
+## 4. Backend settings that must match
 
-## 4. Try the website against it, on a preview **[account]**
+| Backend setting | Value                                                                         | Why                                                                                                                                                                                                                         |
+| --------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CMS_BASE_URL`  | `https://admin.nid.edu`                                                       | Invite and reset links are built from it (`cms-access-and-workflow.md` §3). If it is wrong, links point somewhere else. If it is unset, the backend returns only the token and the CMS builds the link from its own address |
+| `CORS_ORIGIN`   | not needed for this app (list `https://admin.nid.edu` if a value is required) | Only the CMS's server calls the backend, never the browser, so CORS never applies. The backend's default, `http://localhost:3001`, is for local development                                                                 |
 
-In **x-website**'s Vercel project, set `CMS_API_URL=https://nid-cms.vercel.app` for **Preview only**, and push any branch.
+The backend must also be reachable over HTTPS from Vercel's servers.
 
-**Check:** the preview build's summary box says `MODE LIVE`, `DOCUMENTS n fetched, 0 failed`, `FLOORS n checked, 0 short`. Then click through the preview: home, a campus, a faculty page, news, the regulatory documents. Production is untouched throughout.
+## 5. Things to know
 
-## 5. Switch over
+### The backend's rate limit
 
-1. **Content freeze.** Nobody edits in the current CMS from here on.
-2. **Final import**, from a fresh cache (step 3 again), then parity.
-3. **[account]** In x-website, set `CMS_API_URL` for **Production** to the new CMS, and redeploy.
+The backend allows 100 requests a minute (`THROTTLE_LIMIT` per `THROTTLE_TTL_SECONDS`). Calls with a valid access token are counted **per user**, so editors no longer share one limit even though every CMS request reaches the backend from Vercel's servers. Calls without one (login, refresh, invite links) are counted per address, and for the CMS that address is Vercel's, so those are shared; they are few. The CMS shows "Too many requests. Wait a minute and try again." on a 429.
 
-**Check:** the production build summary as in step 4, then the live site.
+### Refreshing after a reload
 
-**Rollback:** set `CMS_API_URL` back to `https://nidapi.smartdiner.co` and redeploy. Keep the old CMS running, read-only, for a few weeks.
+The backend rotates the refresh token on every refresh and treats an old one coming back as theft, ending all of that user's sessions. A page reload at the wrong moment can lose the reply. The backend forgives that: a just-used refresh token gets a new pair for 10 seconds, unless a session of the user ended meanwhile (logout, password change). That lives in the backend, so it works whichever Vercel instance the retry reaches. The browser still runs one refresh at a time, across tabs too, and logout waits for a running refresh, as the backend asks (§3 E).
 
-## 6. After the switch
+### Invite and reset tokens stay out of request logs
 
-- **[account]** Create a deploy hook in x-website (Settings → Git → Deploy Hooks, branch `main`), and set it as `SITE_DEPLOY_HOOK_URL` in nid-cms. From then on, publishing rebuilds the site.
-- **Never run the importer again** against production: it would overwrite editors' changes with the old CMS's content.
-- **Email adapter** for password resets (step 1's choice).
-- **Domain:** `cms.nid.edu`, or similar, via NID IT's DNS. Then update `PUBLIC_SERVER_URL` and x-website's `CMS_API_URL` together.
-- **Editors' accounts and roles** (the open decision in `PROPOSAL.md` §6.2).
+Links are `…/set-password#token=…`. Browsers never send what follows `#` to a server, so the token can't land in Vercel's request logs or the backend's nginx log. The page reads it, removes it from the address bar at once, and sends no Referer. It still accepts `?token=` for links sent before the change; those expire within 3 days (invite) or 1 hour (reset).
+
+## 6. Check after the first deploy
+
+1. `https://admin.nid.edu` redirects to `/login`.
+2. Log in. If it fails with "APP_URL is not set" or "Cross-origin request refused", `APP_URL` is missing or doesn't match the address in the browser exactly (scheme, host, no path).
+3. Users → Get invite link: the link starts with `https://admin.nid.edu/set-password#token=`. If not, fix the backend's `CMS_BASE_URL`.
+4. Open the link in a private window and set a password, then log in as that user.
+5. In the browser's dev tools, Application → Cookies: `nid_at` and `nid_rt` are HttpOnly and Secure, and `nid_rt`'s path is `/api/auth`.

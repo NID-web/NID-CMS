@@ -75,6 +75,10 @@ export interface SessionHooks {
   loadMe?: () => Promise<Me>
 }
 
+// cms-access-and-workflow.md §3 table, "Temporary password": the 403 `reason`
+// while the password must be changed.
+const PASSWORD_CHANGE_REQUIRED = 'PASSWORD_CHANGE_REQUIRED'
+
 const REFRESH_PATH = '/api/auth/refresh'
 const ME_PATH = '/api/auth/me'
 
@@ -153,27 +157,36 @@ export function createApiClient(deps: ApiClientDeps) {
   }
 
   // §3 G: a 403 means either "not allowed" or "change your password first".
+  // The backend says which in `reason`; a body without one (a backend from
+  // before e136da3) falls back to the cached /auth/me.
   async function forbidden(res: Response, path: string): Promise<never> {
     const body = await readBody(res)
     const message = messageOf(body, "You don't have permission.")
-    if (path !== ME_PATH) {
-      let me: Me | undefined
-      try {
-        me = await (hooks.loadMe ?? (() => json<Me>(ME_PATH)))()
-      } catch {
-        // Can't tell why; treat it as a plain refusal.
+    const reason = reasonOf(body)
+    const mustChange =
+      reason !== undefined
+        ? reason === PASSWORD_CHANGE_REQUIRED
+        : path !== ME_PATH && (await mustChangePasswordPerMe())
+    if (mustChange) {
+      if (pathnameOf(deps.currentPath()) !== '/change-password') {
+        // A full page load would cut off a refresh another request in this
+        // tab may have started; its new cookies would be lost and the next
+        // refresh would reuse the old token (§3 E). Let it finish first.
+        void settled().then(() => deps.navigate('/change-password'))
       }
-      if (me?.mustChangePassword) {
-        if (pathnameOf(deps.currentPath()) !== '/change-password') {
-          // A full page load would cut off a refresh another request in this
-          // tab may have started; its new cookies would be lost and the next
-          // refresh would reuse the old token (§3 E). Let it finish first.
-          void settled().then(() => deps.navigate('/change-password'))
-        }
-        throw new PasswordChangeRequiredError(message, body)
-      }
+      throw new PasswordChangeRequiredError(message, body)
     }
     throw new ForbiddenError(message, body)
+  }
+
+  async function mustChangePasswordPerMe(): Promise<boolean> {
+    try {
+      const me = await (hooks.loadMe ?? (() => json<Me>(ME_PATH)))()
+      return me.mustChangePassword
+    } catch {
+      // Can't tell why; treat it as a plain refusal.
+      return false
+    }
   }
 
   /**
@@ -249,6 +262,13 @@ async function readBody(res: Response): Promise<unknown> {
 // NestJS gives { message: string } or, for validation, { message: string[] }.
 function messageOf(body: unknown, fallback: string): string {
   return bodyMessage(body) ?? fallback
+}
+
+/** The 403 body's `reason`, when it has one (§3 G). */
+function reasonOf(body: unknown): unknown {
+  return body && typeof body === 'object' && 'reason' in body
+    ? (body as { reason: unknown }).reason
+    : undefined
 }
 
 /** The backend's own message in an error body, if it gave one. */

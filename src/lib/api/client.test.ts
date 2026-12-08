@@ -231,8 +231,56 @@ describe('api client: session over', () => {
 
 describe('api client: 403', () => {
   const me = (mustChangePassword: boolean) => ({ mustChangePassword }) as Me
+  const passwordChangeRequired = {
+    statusCode: 403,
+    message: 'Password change required. Call POST /auth/change-password first.',
+    reason: 'PASSWORD_CHANGE_REQUIRED',
+  }
+  const noMe = vi.fn(async (): Promise<Me> => {
+    throw new Error('/auth/me should not be asked')
+  })
 
-  it('goes to /change-password when the password must be changed', async () => {
+  it('goes to /change-password on reason PASSWORD_CHANGE_REQUIRED, without asking /auth/me', async () => {
+    const browser = fakeBrowser({ accessValid: true })
+    browser.state.routes.set('/api/backend/cms/roles', () => json(403, passwordChangeRequired))
+    const { client, navigate } = browser.tab('/roles')
+    client.setSessionHooks({ loadMe: noMe })
+
+    await expect(client.fetch('/api/backend/cms/roles')).rejects.toBeInstanceOf(
+      PasswordChangeRequiredError,
+    )
+    expect(navigate).toHaveBeenCalledWith('/change-password')
+    expect(noMe).not.toHaveBeenCalled()
+  })
+
+  it('stays put when already on /change-password', async () => {
+    const browser = fakeBrowser({ accessValid: true })
+    browser.state.routes.set('/api/backend/cms/roles', () => json(403, passwordChangeRequired))
+    const { client, navigate } = browser.tab('/change-password')
+
+    await expect(client.fetch('/api/backend/cms/roles')).rejects.toBeInstanceOf(
+      PasswordChangeRequiredError,
+    )
+    expect(navigate).not.toHaveBeenCalled()
+  })
+
+  it('treats any other reason as not allowed, without asking /auth/me', async () => {
+    const browser = fakeBrowser({ accessValid: true })
+    browser.state.routes.set('/api/backend/cms/roles', () =>
+      json(403, { message: 'Not for you', reason: 'SOMETHING_ELSE' }),
+    )
+    const { client, navigate } = browser.tab('/roles')
+    client.setSessionHooks({ loadMe: noMe })
+
+    const error = await client.fetch('/api/backend/cms/roles').catch((e: unknown) => e)
+
+    expect(error).toBeInstanceOf(ForbiddenError)
+    expect(error).not.toBeInstanceOf(PasswordChangeRequiredError)
+    expect(navigate).not.toHaveBeenCalled()
+    expect(noMe).not.toHaveBeenCalled()
+  })
+
+  it('falls back to the cached /auth/me when the body has no reason', async () => {
     const browser = fakeBrowser({ accessValid: true })
     browser.state.routes.set('/api/backend/cms/roles', () => json(403, { message: 'Forbidden' }))
     const { client, navigate } = browser.tab('/roles')
@@ -322,10 +370,9 @@ describe('api client: leaving while a refresh is in flight', () => {
     // Answered after the other request's refresh has started.
     browser.state.routes.set('/api/backend/cms/users', async () => {
       await new Promise((resolve) => setTimeout(resolve, 5))
-      return json(403, { message: 'Forbidden' })
+      return json(403, { message: 'Password change required.', reason: 'PASSWORD_CHANGE_REQUIRED' })
     })
-    const loadMe = async () => ({ mustChangePassword: true }) as Me
-    const { client, navigate } = browser.tab('/roles', { loadMe })
+    const { client, navigate } = browser.tab('/roles')
     let refreshedWhenLeaving: boolean | undefined
     navigate.mockImplementation(() => {
       refreshedWhenLeaving = browser.state.accessValid

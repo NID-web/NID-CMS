@@ -6,11 +6,9 @@ The Payload-era plan, which needed Postgres, Blob and email, is in `docs/archive
 
 ## Before launch: what the backend must fix first
 
-These are on Sharmila's list in `claude/BUILD-PROMPTS.md` ("For Sharmila"):
+These are on Sharmila's list in `claude/BUILD-PROMPTS.md` ("For Sharmila"). The backend fixed #1 (rate limit), #2 (refresh grace) and #9 (`#token=` links) in `e136da3`; what's left:
 
-- **#2, a grace period on refresh-token reuse.** Needed before launch; see "The refresh safety net" below.
-- **#8, `users.manage` holders granting themselves more.** The CMS now hides your own roles from you unless you're a Super Admin (`docs/SPEC-CHECK.md`), but that is display only. The backend still accepts the change, and the same person can invite a second account with any role but Super Admin and receive its link.
-- **#1, the rate limit,** below. Not strictly blocking, but editors will hit it.
+- **#8, `users.manage` holders granting themselves more.** Still open, and on hold until NID confirms its roles and who manages users (backend doc §11 item 4). The CMS hides your own roles from you unless you're a Super Admin, and only a Super Admin can tick `users.manage` or `roles.manage` in the role editor (`docs/SPEC-CHECK.md`), but that is display only. The backend still accepts the change, and the same person can invite a second account with any role but Super Admin and receive its link. Until it's decided, give `users.manage` only to Super Admins.
 
 ## 1. The Vercel project
 
@@ -49,22 +47,22 @@ The backend must also be reachable over HTTPS from Vercel's servers.
 
 ## 5. Things to know
 
-### The backend's rate limit is shared by every editor
+### The backend's rate limit
 
-Every CMS request reaches the backend from Vercel's servers, not from the editor's browser. The backend's per-IP limit (100 requests a minute) is therefore shared by all editors, and a busy morning with several people saving and opening lists can hit it. The CMS shows "Too many requests. Wait a minute and try again." when it does. **To raise with the backend** ("For Sharmila" #1): key the limit by user for authenticated `/cms` calls. Also check `trust proxy` behind nginx, or every visitor may already share one bucket.
+The backend allows 100 requests a minute (`THROTTLE_LIMIT` per `THROTTLE_TTL_SECONDS`). Calls with a valid access token are counted **per user**, so editors no longer share one limit even though every CMS request reaches the backend from Vercel's servers. Calls without one (login, refresh, invite links) are counted per address, and for the CMS that address is Vercel's, so those are shared; they are few. The CMS shows "Too many requests. Wait a minute and try again." on a 429.
 
-### The refresh safety net is only partial on Vercel
+### Refreshing after a reload
 
-The backend rotates the refresh token on every refresh and treats an old one coming back as theft, ending all of that user's sessions. The browser never sends two refreshes at once, but a page reload at the wrong moment can lose the reply. The CMS's server remembers each refresh for 30 seconds and hands the same new pair back if the old token returns (`src/server/refresh-grace.ts`). That memory lives in one server instance. On Vercel the retry may reach a different instance that never saw the first refresh, and the user is logged out everywhere. **The backend's grace period ("For Sharmila" #2) is needed before launch.**
+The backend rotates the refresh token on every refresh and treats an old one coming back as theft, ending all of that user's sessions. A page reload at the wrong moment can lose the reply. The backend forgives that: a just-used refresh token gets a new pair for 10 seconds, unless a session of the user ended meanwhile (logout, password change). That lives in the backend, so it works whichever Vercel instance the retry reaches. The browser still runs one refresh at a time, across tabs too, and logout waits for a running refresh, as the backend asks (§3 E).
 
-### Invite and reset tokens in request logs
+### Invite and reset tokens stay out of request logs
 
-The CMS keeps the set-password token out of its own logs and removes it from the address bar as soon as the page reads it. But the link is `…/set-password?token=…`, so the browser sends the token with the page request, and Vercel's request logs and the backend's nginx may record it. A link is single-use and short-lived, but anyone who can read those logs during that window could use it. The page also accepts the token after `#` (`/set-password#token=…`), which browsers never send to a server. The backend can switch its links to that form with no CMS change ("For Sharmila" #9). Until then, limit who can read the project's logs.
+Links are `…/set-password#token=…`. Browsers never send what follows `#` to a server, so the token can't land in Vercel's request logs or the backend's nginx log. The page reads it, removes it from the address bar at once, and sends no Referer. It still accepts `?token=` for links sent before the change; those expire within 3 days (invite) or 1 hour (reset).
 
 ## 6. Check after the first deploy
 
 1. `https://admin.nid.edu` redirects to `/login`.
 2. Log in. If it fails with "APP_URL is not set" or "Cross-origin request refused", `APP_URL` is missing or doesn't match the address in the browser exactly (scheme, host, no path).
-3. Users → Get invite link: the link starts with `https://admin.nid.edu/set-password`. If not, fix the backend's `CMS_BASE_URL`.
+3. Users → Get invite link: the link starts with `https://admin.nid.edu/set-password#token=`. If not, fix the backend's `CMS_BASE_URL`.
 4. Open the link in a private window and set a password, then log in as that user.
 5. In the browser's dev tools, Application → Cookies: `nid_at` and `nid_rt` are HttpOnly and Secure, and `nid_rt`'s path is `/api/auth`.

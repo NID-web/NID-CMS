@@ -38,13 +38,13 @@ export function SetPasswordForm() {
     // The link's token is a key to the account. It is read once, kept only in
     // memory, and taken out of the address bar at once so it doesn't linger in
     // history, bookmarks or a screen share.
-    // `#token=` is read as well as `?token=`: a fragment never reaches a
-    // server, so it can't land in Vercel's or nginx's request logs
-    // (BUILD-PROMPTS.md, "For Sharmila" #9).
-    const query = new URLSearchParams(window.location.search)
+    // §3 D: links carry it after `#`, which never reaches a server (so it can't
+    // land in Vercel's or nginx's request logs); `?token=` is still read for
+    // links sent before the backend moved to `#`.
     const fragment = new URLSearchParams(window.location.hash.slice(1))
-    const token = query.get('token') ?? fragment.get('token')
-    if (query.has('token') || fragment.has('token')) {
+    const query = new URLSearchParams(window.location.search)
+    const token = fragment.get('token') ?? query.get('token')
+    if (fragment.has('token') || query.has('token')) {
       window.history.replaceState(null, '', window.location.pathname)
     }
 

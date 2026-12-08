@@ -6,12 +6,13 @@ export type UserLink = components['schemas']['UserLinkDto']
  * The link to share for an invite or reset. The backend builds it from its
  * CMS_BASE_URL; without that it returns only the token (url: null), and the
  * link points at this app's own set-password page (cms-access-and-workflow.md
- * §3 "Invite and password reset", screen H).
+ * §3 "Invite and password reset", screen H). The token goes after `#`, as in
+ * the backend's own links, so it never reaches a server.
  */
 export function inviteLinkUrl(link: Pick<UserLink, 'url' | 'token'>, origin: string): string {
   if (link.url) return link.url
   const url = new URL('/set-password', origin)
-  url.searchParams.set('token', link.token)
+  url.hash = new URLSearchParams({ token: link.token }).toString()
   return url.toString()
 }
 

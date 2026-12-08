@@ -107,7 +107,7 @@ test('add a user, then copy the invite link', async ({ page, context }) => {
   await expect(linkDialog).toBeVisible()
   await expect(linkDialog.getByText('This link is shown only once')).toBeVisible()
   await expect(linkDialog.getByText(/Valid until .* \(3 days\)/)).toBeVisible()
-  const link = 'http://localhost:3001/set-password?token=invite-token-123'
+  const link = 'http://localhost:3001/set-password#token=invite-token-123'
   await expect(linkDialog.getByLabel('Link')).toHaveValue(link)
 
   // Losing the dialog would lose the link: only Done closes it.
@@ -188,7 +188,7 @@ test('a reset link from the user page', async ({ page }) => {
       status: 201,
       body: {
         purpose: 'RESET',
-        url: 'https://admin.nid.edu/set-password?token=reset-token',
+        url: 'https://admin.nid.edu/set-password#token=reset-token',
         token: 'reset-token',
         expiresAt: '2026-12-06T13:00:00.000Z',
       },
@@ -199,7 +199,7 @@ test('a reset link from the user page', async ({ page }) => {
   await page.getByRole('button', { name: 'Get reset link' }).click()
   const dialog = page.getByRole('dialog', { name: 'Password reset link for Ravi Kumar' })
   await expect(dialog.getByLabel('Link')).toHaveValue(
-    'https://admin.nid.edu/set-password?token=reset-token',
+    'https://admin.nid.edu/set-password#token=reset-token',
   )
   await expect(dialog.getByText(/\(1 hour\).*earlier link .* no longer works/)).toBeVisible()
 })

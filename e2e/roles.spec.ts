@@ -38,6 +38,7 @@ const PERMISSIONS: Schemas['PermissionDto'][] = [
     description: 'Upload files to the media library',
   },
   { code: 'roles.manage', module: 'roles', action: 'manage', description: 'Create and edit roles' },
+  { code: 'users.manage', module: 'users', action: 'manage', description: 'Manage CMS users' },
 ]
 
 const DEPARTMENTS: Schemas['DepartmentDto'][] = [
@@ -232,6 +233,46 @@ test.describe('as a role manager who isn’t a Super Admin', () => {
         "You don't have permission: You cannot change a role you have. Ask a Super Admin.",
       ),
     ).toBeVisible()
+  })
+})
+
+// cms-access-and-workflow.md §11 item 4: until NID confirms who manages users,
+// only Super Admins give users.manage (and roles.manage). Display only.
+test.describe('users.manage and roles.manage', () => {
+  const NOTE = 'Only a Super Admin can change this, until NID confirms who manages users.'
+
+  test('a Super Admin can tick them', async ({ page }) => {
+    await backend(page)
+    await page.goto('/roles/new')
+    await expect(page.getByLabel(/Manage CMS users/)).toBeEnabled()
+    await expect(page.getByLabel(/Create and edit roles/)).toBeEnabled()
+    await expect(page.getByText(NOTE)).toHaveCount(0)
+  })
+
+  test('anyone else sees them greyed out, with why, and a save keeps them as they were', async ({
+    page,
+  }) => {
+    const { api, roles } = await backend(page, ROLE_MANAGER)
+    roles.set(8, { ...UNUSED, permissionCodes: ['users.manage'] })
+
+    await page.goto('/roles/new')
+    await expect(page.getByLabel(/Manage CMS users/)).toBeDisabled()
+    await expect(page.getByLabel(/Create and edit roles/)).toBeDisabled()
+    await expect(page.getByText(NOTE)).toHaveCount(2)
+    await expect(page.getByLabel(/Upload files to the media library/)).toBeEnabled()
+
+    api.on('PATCH', '/api/backend/cms/roles/8', ({ body }) => {
+      const { permissionCodes } = body as { permissionCodes: string[] }
+      expect([...permissionCodes].sort()).toEqual(['media.upload', 'users.manage'])
+      return { status: 200, body: roles.get(8) }
+    })
+    await page.goto('/roles/8')
+    await expect(page.getByLabel(/Manage CMS users/)).toBeChecked()
+    await expect(page.getByLabel(/Manage CMS users/)).toBeDisabled()
+    await page.getByLabel(/Upload files to the media library/).check()
+    await page.getByRole('button', { name: 'Save changes' }).click()
+    await expect(page.getByText('Role saved.')).toBeVisible()
+    expect(api.count('/api/backend/cms/roles/8', 200)).toBeGreaterThan(0)
   })
 })
 

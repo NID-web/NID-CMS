@@ -124,17 +124,22 @@ export function ContentPermissionMatrix({
   )
 }
 
-/** System permissions (media, menus, users…) as a checklist, by their descriptions. */
+/**
+ * System permissions (media, menus, users…) as a checklist, by their
+ * descriptions. `locked` codes show as they are and can't be changed.
+ */
 export function SystemPermissionList({
   catalog,
   value,
   onChange,
   disabled = false,
+  locked = new Set(),
 }: {
   catalog: PermissionCatalog
   value: readonly string[]
   onChange: (permissionCodes: string[]) => void
   disabled?: boolean
+  locked?: ReadonlySet<string>
 }) {
   if (!catalog.system.length) {
     return <Typography color="text.secondary">No system permissions.</Typography>
@@ -144,7 +149,7 @@ export function SystemPermissionList({
       {catalog.system.map((permission) => (
         <FormControlLabel
           key={permission.code}
-          disabled={disabled}
+          disabled={disabled || locked.has(permission.code)}
           sx={{ alignItems: 'flex-start', mb: 1 }}
           control={
             <Checkbox
@@ -160,8 +165,10 @@ export function SystemPermissionList({
               <Typography>{permission.label}</Typography>
               <Typography variant="body2" color="text.secondary">
                 {permission.code}
-                {TOP_ADMIN.has(permission.code) &&
-                  ' · For top admins only: it lets someone change who can do what.'}
+                {locked.has(permission.code)
+                  ? ' · Only a Super Admin can change this, until NID confirms who manages users.'
+                  : TOP_ADMIN.has(permission.code) &&
+                    ' · For top admins only: it lets someone change who can do what.'}
               </Typography>
             </>
           }

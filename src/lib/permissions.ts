@@ -163,3 +163,17 @@ export const toggleColumn = (
   action: ContentAction,
   on: boolean,
 ) => setCodes(selected, columnCodes(rows, action), on)
+
+/**
+ * cms-access-and-workflow.md §11 item 4 (still open): until NID confirms who
+ * manages users, only Super Admins should hold users.manage. roles.manage goes
+ * with it, since it could add users.manage to a role its holder has. The
+ * backend doesn't enforce this yet: it is a display rule, so the role editor
+ * stops a non-Super Admin ticking them by accident, not on purpose.
+ */
+export const SUPER_ADMIN_ONLY = new Set(['users.manage', 'roles.manage'])
+
+/** The system permissions this user may not tick or untick in the role editor. */
+export function lockedPermissions(me: { isSuperAdmin: boolean }): ReadonlySet<string> {
+  return me.isSuperAdmin ? new Set() : SUPER_ADMIN_ONLY
+}

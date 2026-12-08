@@ -15,7 +15,7 @@ import { useMe } from '@/components/session'
 import { ErrorNotice, Loading, Panel } from '@/components/ui'
 import { can } from '@/lib/access'
 import type { Department } from '@/lib/departments'
-import { buildCatalog, catalogFromCodes } from '@/lib/permissions'
+import { buildCatalog, catalogFromCodes, lockedPermissions } from '@/lib/permissions'
 import {
   checkRoleForm,
   EMPTY_ROLE_FORM,
@@ -176,6 +176,7 @@ export function RoleEditor({
           value={form.permissionCodes}
           onChange={(permissionCodes) => change({ permissionCodes })}
           disabled={readOnly}
+          locked={lockedPermissions(me)}
         />
       </Panel>
 

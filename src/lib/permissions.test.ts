@@ -4,6 +4,7 @@ import {
   catalogFromCodes,
   columnSelection,
   CONTENT_ACTIONS,
+  lockedPermissions,
   rowSelection,
   toggleCode,
   toggleColumn,
@@ -131,5 +132,18 @@ describe('catalogFromCodes', () => {
       },
     ])
     expect(fromCodes.system).toEqual([{ code: 'users.manage', label: 'users.manage' }])
+  })
+})
+
+describe('lockedPermissions (§11 item 4)', () => {
+  it('locks users.manage and roles.manage for anyone but a Super Admin', () => {
+    expect([...lockedPermissions({ isSuperAdmin: false })].sort()).toEqual([
+      'roles.manage',
+      'users.manage',
+    ])
+  })
+
+  it('locks nothing for a Super Admin', () => {
+    expect(lockedPermissions({ isSuperAdmin: true }).size).toBe(0)
   })
 })

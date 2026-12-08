@@ -7,7 +7,6 @@ import {
   SessionExpiredError,
   type ApiClient,
   type ApiClientDeps,
-  type Me,
 } from './client'
 
 const NOW = 1_800_000_000_000
@@ -228,27 +227,21 @@ describe('api client: session over', () => {
 })
 
 describe('api client: 403', () => {
-  const me = (mustChangePassword: boolean) => ({ mustChangePassword }) as Me
   const passwordChangeRequired = {
     statusCode: 403,
     message: 'Password change required. Call POST /auth/change-password first.',
     reason: 'PASSWORD_CHANGE_REQUIRED',
   }
-  const noMe = vi.fn(async (): Promise<Me> => {
-    throw new Error('/auth/me should not be asked')
-  })
 
-  it('goes to /change-password on reason PASSWORD_CHANGE_REQUIRED, without asking /auth/me', async () => {
+  it('goes to /change-password on reason PASSWORD_CHANGE_REQUIRED', async () => {
     const browser = fakeBrowser({ accessValid: true })
     browser.state.routes.set('/api/backend/cms/roles', () => json(403, passwordChangeRequired))
     const { client, navigate } = browser.tab('/roles')
-    client.setSessionHooks({ loadMe: noMe })
 
     await expect(client.fetch('/api/backend/cms/roles')).rejects.toBeInstanceOf(
       PasswordChangeRequiredError,
     )
     expect(navigate).toHaveBeenCalledWith('/change-password')
-    expect(noMe).not.toHaveBeenCalled()
   })
 
   it('stays put when already on /change-password', async () => {
@@ -262,63 +255,35 @@ describe('api client: 403', () => {
     expect(navigate).not.toHaveBeenCalled()
   })
 
-  it('treats any other reason as not allowed, without asking /auth/me', async () => {
+  it.each([
+    ['no reason', { message: 'Requires permission: users.manage', statusCode: 403 }],
+    ['another reason', { message: 'Not for you', reason: 'SOMETHING_ELSE' }],
+    ['no body', undefined],
+  ])("any other 403 (%s) is a refusal, and /auth/me isn't asked", async (_case, body) => {
     const browser = fakeBrowser({ accessValid: true })
-    browser.state.routes.set('/api/backend/cms/roles', () =>
-      json(403, { message: 'Not for you', reason: 'SOMETHING_ELSE' }),
-    )
-    const { client, navigate } = browser.tab('/roles')
-    client.setSessionHooks({ loadMe: noMe })
+    browser.state.routes.set('/api/backend/cms/users', () => json(403, body))
+    const { client, navigate } = browser.tab('/users')
 
-    const error = await client.fetch('/api/backend/cms/roles').catch((e: unknown) => e)
+    const error = await client.fetch('/api/backend/cms/users').catch((e: unknown) => e)
 
     expect(error).toBeInstanceOf(ForbiddenError)
     expect(error).not.toBeInstanceOf(PasswordChangeRequiredError)
     expect(navigate).not.toHaveBeenCalled()
-    expect(noMe).not.toHaveBeenCalled()
+    expect(browser.callsTo('/api/auth/me')).toBe(0)
   })
 
-  it('falls back to the cached /auth/me when the body has no reason', async () => {
-    const browser = fakeBrowser({ accessValid: true })
-    browser.state.routes.set('/api/backend/cms/roles', () => json(403, { message: 'Forbidden' }))
-    const { client, navigate } = browser.tab('/roles')
-    client.setSessionHooks({ loadMe: async () => me(true) })
-
-    await expect(client.fetch('/api/backend/cms/roles')).rejects.toBeInstanceOf(
-      PasswordChangeRequiredError,
-    )
-    expect(navigate).toHaveBeenCalledWith('/change-password')
-  })
-
-  it('asks /api/auth/me itself when no cached value is wired up', async () => {
-    const browser = fakeBrowser({ accessValid: true })
-    browser.state.routes.set('/api/backend/cms/roles', () => json(403))
-    browser.state.routes.set('/api/auth/me', () => json(200, me(true)))
-    const { client, navigate } = browser.tab()
-    client.setSessionHooks({})
-
-    await expect(client.fetch('/api/backend/cms/roles')).rejects.toBeInstanceOf(
-      PasswordChangeRequiredError,
-    )
-    expect(navigate).toHaveBeenCalledWith('/change-password')
-  })
-
-  it("throws ForbiddenError with the backend's message otherwise", async () => {
+  it("keeps the backend's message", async () => {
     const browser = fakeBrowser({ accessValid: true })
     browser.state.routes.set('/api/backend/cms/users/1', () =>
       json(403, { message: 'Only a Super Admin can manage a Super Admin account' }),
     )
-    const { client, navigate } = browser.tab()
-    client.setSessionHooks({ loadMe: async () => me(false) })
+    const { client } = browser.tab()
 
     const error = await client.fetch('/api/backend/cms/users/1').catch((e: unknown) => e)
 
-    expect(error).toBeInstanceOf(ForbiddenError)
-    expect(error).not.toBeInstanceOf(PasswordChangeRequiredError)
     expect((error as ForbiddenError).message).toBe(
       'Only a Super Admin can manage a Super Admin account',
     )
-    expect(navigate).not.toHaveBeenCalled()
   })
 })
 

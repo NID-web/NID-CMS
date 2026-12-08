@@ -11,7 +11,7 @@ import {
 } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Snackbars } from '@/components/ui'
-import { api, ApiError, fetchMe, ME_QUERY_KEY, SessionExpiredError } from '@/lib/api/client'
+import { api, ApiError, SessionExpiredError } from '@/lib/api/client'
 import { describeError } from '@/lib/errors'
 import { notify } from '@/lib/notify'
 import theme from '@/theme'
@@ -67,13 +67,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   // In an effect, not at render: the api client is module state, and on the
   // server it would be shared between requests.
   useEffect(() => {
-    api.setSessionHooks({
-      onSessionEnded: () => queryClient.clear(),
-      // cms-access-and-workflow.md §3 G: a cached /auth/me is enough to tell
-      // a refusal from a pending password change.
-      loadMe: () =>
-        queryClient.fetchQuery({ queryKey: ME_QUERY_KEY, queryFn: fetchMe, staleTime: Infinity }),
-    })
+    api.setSessionHooks({ onSessionEnded: () => queryClient.clear() })
   }, [queryClient])
 
   // TanStack Query refetches on visibilitychange only, which never fires when

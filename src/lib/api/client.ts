@@ -71,8 +71,6 @@ export interface ApiClientDeps {
 export interface SessionHooks {
   /** The session is over: drop cached data before leaving for /login. */
   onSessionEnded?: () => void
-  /** /auth/me; a cached value is fine (only mustChangePassword is read). */
-  loadMe?: () => Promise<Me>
 }
 
 // cms-access-and-workflow.md §3 table, "Temporary password": the 403 `reason`
@@ -156,18 +154,13 @@ export function createApiClient(deps: ApiClientDeps) {
     }
   }
 
-  // §3 G: a 403 means either "not allowed" or "change your password first".
-  // The backend says which in `reason`; a body without one (a backend from
-  // before e136da3) falls back to the cached /auth/me.
-  async function forbidden(res: Response, path: string): Promise<never> {
+  // §3 G: a 403 means either "not allowed" or "change your password first",
+  // and the backend says which: only `"reason": "PASSWORD_CHANGE_REQUIRED"`
+  // is the second.
+  async function forbidden(res: Response): Promise<never> {
     const body = await readBody(res)
     const message = messageOf(body, "You don't have permission.")
-    const reason = reasonOf(body)
-    const mustChange =
-      reason !== undefined
-        ? reason === PASSWORD_CHANGE_REQUIRED
-        : path !== ME_PATH && (await mustChangePasswordPerMe())
-    if (mustChange) {
+    if (reasonOf(body) === PASSWORD_CHANGE_REQUIRED) {
       if (pathnameOf(deps.currentPath()) !== '/change-password') {
         // A full page load would cut off a refresh another request in this
         // tab may have started; its new cookies would be lost and the next
@@ -177,16 +170,6 @@ export function createApiClient(deps: ApiClientDeps) {
       throw new PasswordChangeRequiredError(message, body)
     }
     throw new ForbiddenError(message, body)
-  }
-
-  async function mustChangePasswordPerMe(): Promise<boolean> {
-    try {
-      const me = await (hooks.loadMe ?? (() => json<Me>(ME_PATH)))()
-      return me.mustChangePassword
-    } catch {
-      // Can't tell why; treat it as a plain refusal.
-      return false
-    }
   }
 
   /**
@@ -210,7 +193,7 @@ export function createApiClient(deps: ApiClientDeps) {
       if ((await refreshOnce(seen)) === 'ended') endSession()
       res = await send(input, init)
     }
-    if (res.status === 403) return forbidden(res, path)
+    if (res.status === 403) return forbidden(res)
     return res
   }
 

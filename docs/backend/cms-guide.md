@@ -2,7 +2,7 @@
 
 This guide is for developers building the **CMS** (the admin side where editors add and edit content). It explains how content is structured, what each setting does on the public website, and what the CMS needs to support.
 
-- **Status (Oct 2026):** the CMS is **not built yet**. The backend has only public, read-only APIs (see [`frontend-api-guide.md`](./frontend-api-guide.md)). There are no create/update/delete endpoints and no admin login yet.
+- **Status (Dec 2026):** CMS login, roles, departments and the admin APIs for them are **built**. The content-editing and media upload APIs are **not built yet**; the website reads content through the public, read-only APIs (see [`frontend-api-guide.md`](./frontend-api-guide.md)).
 - Table-by-table reference: [`database-schema.md`](./database-schema.md).
 - Login, roles, departments, approval and Hindi: [`cms-access-and-workflow.md`](./cms-access-and-workflow.md).
 
@@ -38,7 +38,7 @@ Every piece of content (Home page, History page, a news article, an event, a per
 - a **content type** (`static`, `news`, `event`, `person`, `campus`, … 22 types, listed in `content_types`),
 - an optional **type detail** row with fields specific to that type (e.g. `events.registration_link`, `people.designation`),
 - its own **sections** (the page body),
-- its own **hero images**, **SEO**, **contacts** and **tags**.
+- its own **hero images**, **SEO**, **contacts**, **facts** and **tags**.
 
 Every content item gets its own public page at its slug. So in the CMS, **"add a news article"** and **"add a page"** are the same action with a different content type.
 
@@ -54,7 +54,7 @@ Every content item gets its own public page at its slug. So in the CMS, **"add a
 | Slug | `slug` | The page's URL / API key. **Must be unique.** Changing it breaks old links, so warn the editor |
 | Summary | `summary` | Intro text under the hero; also the card's `heroText` |
 | Thumbnail | `thumbnail_media_id` | Image on the card when the item is listed elsewhere |
-| Status | `status` | `DRAFT` / `PUBLISHED` / `UNPUBLISHED` / `ARCHIVED`. **Only `PUBLISHED` appears on the website.** Going live goes through approval (see [`cms-access-and-workflow.md`](./cms-access-and-workflow.md), section 5) |
+| Status | `status` | `DRAFT` / `PUBLISHED` / `UNPUBLISHED` / `ARCHIVED`. **Only `PUBLISHED` appears on the website.** A save goes live straight away, or waits for approval when the site-wide approval switch is on (off at launch; see [`cms-access-and-workflow.md`](./cms-access-and-workflow.md), section 5) |
 | Owner department | `department_id` *(planned)* | Not shown on the website. Decides which roles can edit the item |
 | Publish date | `published_at` | Shown as the date; default "latest first" sort uses it |
 | Expiry date | `expiry_at` | Optional. After this date the item **disappears from the website automatically** (e.g. a notification) |
@@ -76,9 +76,11 @@ Below the common fields, the form shows the fields for the item's content type. 
 | event | Schedules: one row per campus + venue + start/end date (`event_campus_schedule`) |
 | discipline | Faculty, campuses, programmes, faculty members, student works |
 | campus | Service centres, labs & facilities |
+| research_center | Campuses (`research_center_campuses`) |
 | programme | Campuses, disciplines, people |
 | person | Positions, disciplines |
 | student award | Recipient (a person) |
+| partner | Region (Asia / Africa / Australia / Europe / America), city, country, website. No pickers. Partners are the International partner directory; sponsors and footer logos are `collaboration` items instead |
 
 These links show up automatically on the item's public page. No sections are needed for them.
 
@@ -146,9 +148,11 @@ One `seo_meta` row per item: meta title, description, keywords, canonical URL, O
 
 `content_item_contacts`: emails/phones shown on a specific page (label, type, value, optional person name). Sitewide contacts are separate (`contact_details`).
 
+**Page facts** (`content_item_facts`): the short facts beside a page, e.g. "Established" / "1961", "Seats" / "19", "Campus" / "Ahmedabad". An ordered list of label + value rows; both are plain text the editor can change. Any page can have them.
+
 ### 3.9 Media library
 
-Uploads go to `media_assets` (original file + metadata) with optimized versions in `media_variants`. Every image/video/document field in the CMS picks from here. See [`media-storage-implementation.md`](./media-storage-implementation.md).
+Uploads go to `media_assets`, stored exactly as uploaded (no resizing or video conversion; images up to 5 MB, videos up to 20 MB). Alt text is required at upload, and the editor sets a focal point (default centre). Every image/video/document field in the CMS picks from here. See [`media-storage-implementation.md`](./media-storage-implementation.md).
 
 ### 3.10 Sitewide settings
 
@@ -181,11 +185,12 @@ Also: `content_items.created_by` / `updated_by` are set on every save, and `chan
 
 ## 5. Build checklist
 
-- [ ] Setup script + first Super Admin (no seeded users)
-- [ ] Admin login (JWT), invite/reset links
-- [ ] Roles, departments, languages + permission guard
+- [x] Setup script + first Super Admin (no seeded users)
+- [x] Admin login (JWT), invite/reset links
+- [x] Roles, departments, languages + permission guard
 - [ ] Hindi (translations) in the CMS and public APIs
-- [ ] Approval flow with pending versions
+- [ ] Versions: last 5 per item, view and restore
+- [ ] Approval flow with pending changes + site-wide switch (off at launch), approval lists and badges
 - [ ] Activity log screen (last)
 - [ ] Media upload + library
 - [ ] Item list per content type (all statuses, search, filter)

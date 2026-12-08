@@ -219,7 +219,7 @@ export interface paths {
         put?: never;
         /**
          * Exchange a refresh token for a new token pair
-         * @description Each refresh token works once. Reusing an old one ends all sessions.
+         * @description Each refresh token works once. Reusing an old one ends all sessions, except within 10 seconds of its use (a lost reply): then a new pair is returned.
          */
         post: operations["AuthController_refresh"];
         delete?: never;
@@ -545,6 +545,52 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/cms/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The media library (newest first) */
+        get: operations["MediaController_list"];
+        put?: never;
+        /**
+         * Upload one file to the media library
+         * @description Stored exactly as uploaded (no resizing or conversion). Returns the media id to use when saving a page. Alt text is required for images and videos, a title for PDFs.
+         */
+        post: operations["MediaController_upload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/media/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One file, with the pages that use it */
+        get: operations["MediaController_get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a file (soft delete)
+         * @description Refused while any page uses the file; the 409 response lists those pages (`usages`).
+         */
+        delete: operations["MediaController_remove"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit alt text, title, caption, credit or focal point
+         * @description The file itself cannot be replaced: upload a new one and save the page with the new id.
+         */
+        patch: operations["MediaController_update"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -554,6 +600,18 @@ export interface components {
             key: string;
             displayName: string;
         };
+        MediaFocalDto: {
+            /**
+             * @description Fraction of the image width (0 = left edge, 1 = right edge).
+             * @example 0.5
+             */
+            x: number;
+            /**
+             * @description Fraction of the image height (0 = top edge, 1 = bottom edge).
+             * @example 0.3
+             */
+            y: number;
+        };
         MediaRefDto: {
             id: string;
             /** @description Resolved, servable URL for this media file. */
@@ -562,6 +620,18 @@ export interface components {
             title?: Record<string, never> | null;
             caption?: Record<string, never> | null;
             mimeType: string;
+            /**
+             * @description Images only: width in pixels. Null for videos, PDFs and images not measured yet.
+             * @example 1600
+             */
+            width?: number | null;
+            /**
+             * @description Images only: height in pixels. Null for videos, PDFs and images not measured yet.
+             * @example 900
+             */
+            height?: number | null;
+            /** @description The image's main subject, for cropping it to different layouts. Null = not set: crop around the centre. */
+            focal?: components["schemas"]["MediaFocalDto"] | null;
         };
         TemplateRefDto: {
             id: number;
@@ -586,6 +656,12 @@ export interface components {
             /** @description Who this email/phone belongs to (e.g. "Jitendra Singh Rajput, Dean") - free text, not a Person link. */
             personName?: Record<string, never> | null;
         };
+        FactDto: {
+            /** @example Established */
+            label: string;
+            /** @example 1961 */
+            value: string;
+        };
         CardEventDateDto: {
             /** Format: date-time */
             startDate: string;
@@ -608,6 +684,24 @@ export interface components {
              */
             endDate?: string | null;
         };
+        CardLinkDto: {
+            /** @example ahmedabad-campus */
+            slug: string;
+            /** @example Ahmedabad Campus */
+            title: string;
+        };
+        PartnerLocationDto: {
+            /**
+             * @description The directory tab it is listed under. AUSTRALIA includes New Zealand.
+             * @example EUROPE
+             * @enum {string}
+             */
+            region: "ASIA" | "AFRICA" | "AUSTRALIA" | "EUROPE" | "AMERICA";
+            /** @example Milan */
+            city?: string | null;
+            /** @example Italy */
+            country?: string | null;
+        };
         CardRefDto: {
             id: number;
             slug: string;
@@ -620,6 +714,17 @@ export interface components {
             eventDates?: components["schemas"]["CardEventDateDto"][] | null;
             /** @description Person cards only: formal positions with their dates, earliest first (e.g. a past director's tenure). Null for every other content type. */
             positions?: components["schemas"]["PersonPositionDto"][] | null;
+            /**
+             * @description Discipline cards only: number of seats. Null for every other content type.
+             * @example 19
+             */
+            seats?: string | null;
+            /** @description Discipline cards only: its faculty (e.g. Communication Design), for grouping cards. Null for every other content type. */
+            faculty?: components["schemas"]["CardLinkDto"] | null;
+            /** @description Discipline cards only: the campus(es) it is offered at. Null for every other content type. */
+            campuses?: components["schemas"]["CardLinkDto"][] | null;
+            /** @description Partner cards only: region, city and country, for grouping the partner directory by region. Null for every other content type. */
+            location?: components["schemas"]["PartnerLocationDto"] | null;
         };
         SectionContentBlockDto: {
             id: number;
@@ -679,6 +784,8 @@ export interface components {
             seo?: components["schemas"]["SeoMetaDto"] | null;
             /** @description Contact details specific to this content item (e.g. a campus's office email/phone) - distinct from sitewide contact_details. */
             contacts: components["schemas"]["ContactRefDto"][];
+            /** @description Short facts shown beside the page, in display order (e.g. "Established" / "1961", "Seats" / "19"). Both label and value are editable text. Empty when the page has none. */
+            facts: components["schemas"]["FactDto"][];
             sections: components["schemas"]["SectionDto"][];
             /** @description Sitewide header/footer navigation, identical on every page - kept as its own object, separate from this page's own content. */
             navigation: components["schemas"]["PageNavigationDto"];
@@ -810,7 +917,7 @@ export interface components {
             newPassword: string;
         };
         LinkTokenDto: {
-            /** @description The `token` from an invite/reset link (`?token=...`). */
+            /** @description The `token` from an invite/reset link (`#token=...`). */
             token: string;
         };
         LinkInfoDto: {
@@ -822,7 +929,7 @@ export interface components {
             expiresAt: string;
         };
         SetPasswordDto: {
-            /** @description The `token` from an invite/reset link (`?token=...`). */
+            /** @description The `token` from an invite/reset link (`#token=...`). */
             token: string;
             newPassword: string;
         };
@@ -990,6 +1097,148 @@ export interface components {
             nativeName: string | null;
             isDefault: boolean;
             isActive: boolean;
+        };
+        UploadMediaDto: {
+            /**
+             * @description Required for images and videos. Not used for PDFs.
+             * @example Students at work in the ceramics studio
+             */
+            altText?: string;
+            /**
+             * @description Required for PDFs (the link text the website shows). Optional for images and videos.
+             * @example Tender notice: Hostel renovation 2026
+             */
+            title?: string;
+            caption?: string;
+            /** @example Photo: NID Photography Lab */
+            credit?: string;
+            /**
+             * @description Focal point, as a fraction of the image width (0 = left, 1 = right). Default 0.5.
+             * @example 0.5
+             */
+            focalX?: number;
+            /**
+             * @description Focal point, as a fraction of the image height (0 = top, 1 = bottom). Default 0.5.
+             * @example 0.5
+             */
+            focalY?: number;
+            /**
+             * Format: binary
+             * @description JPEG, PNG, WebP or GIF up to 5 MB; MP4 up to 20 MB; PDF up to 10 MB.
+             */
+            file: string;
+        };
+        FocalPointDto: {
+            /** @example 0.5 */
+            x: number;
+            /** @example 0.5 */
+            y: number;
+        };
+        MediaUploaderDto: {
+            id: number;
+            /** @example Asha Rao */
+            name: string;
+        };
+        MediaDto: {
+            id: string;
+            /** @description Public URL of the file. */
+            url: string;
+            /** @enum {string} */
+            mediaType: "IMAGE" | "VIDEO" | "DOCUMENT";
+            /** @example image/jpeg */
+            mimeType: string;
+            /** @example IMG_2041.jpg */
+            originalFilename: string;
+            /** @example 845213 */
+            fileSizeBytes: number;
+            /** @description Images only. */
+            width?: number | null;
+            /** @description Images only. */
+            height?: number | null;
+            title?: string | null;
+            altText?: string | null;
+            caption?: string | null;
+            credit?: string | null;
+            /** @description Null = not set (centre). */
+            focal?: components["schemas"]["FocalPointDto"] | null;
+            uploadedBy?: components["schemas"]["MediaUploaderDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        MediaListResponseDto: {
+            items: components["schemas"]["MediaDto"][];
+            pagination: components["schemas"]["PaginationMetaDto"];
+        };
+        MediaUsageDto: {
+            contentItemId: number;
+            /** @example ahmedabad-campus */
+            slug: string;
+            /** @example Ahmedabad Campus */
+            title: string;
+            /**
+             * @description The page status (PUBLISHED, UNPUBLISHED, DRAFT, ARCHIVED).
+             * @example PUBLISHED
+             */
+            status: string;
+            /** @enum {string} */
+            usedAs: "THUMBNAIL" | "HERO" | "GALLERY" | "DOCUMENT" | "HERO_CAROUSEL" | "SECTION_BLOCK" | "SEO_IMAGE" | "COLLABORATION_LOGO";
+        };
+        MediaDetailDto: {
+            id: string;
+            /** @description Public URL of the file. */
+            url: string;
+            /** @enum {string} */
+            mediaType: "IMAGE" | "VIDEO" | "DOCUMENT";
+            /** @example image/jpeg */
+            mimeType: string;
+            /** @example IMG_2041.jpg */
+            originalFilename: string;
+            /** @example 845213 */
+            fileSizeBytes: number;
+            /** @description Images only. */
+            width?: number | null;
+            /** @description Images only. */
+            height?: number | null;
+            title?: string | null;
+            altText?: string | null;
+            caption?: string | null;
+            credit?: string | null;
+            /** @description Null = not set (centre). */
+            focal?: components["schemas"]["FocalPointDto"] | null;
+            uploadedBy?: components["schemas"]["MediaUploaderDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** @description Pages (not deleted) that use this file. While this is not empty, the file cannot be deleted. */
+            usages: components["schemas"]["MediaUsageDto"][];
+        };
+        MediaDetailsDto: {
+            /**
+             * @description Required for images and videos. Not used for PDFs.
+             * @example Students at work in the ceramics studio
+             */
+            altText?: string;
+            /**
+             * @description Required for PDFs (the link text the website shows). Optional for images and videos.
+             * @example Tender notice: Hostel renovation 2026
+             */
+            title?: string;
+            caption?: string;
+            /** @example Photo: NID Photography Lab */
+            credit?: string;
+            /**
+             * @description Focal point, as a fraction of the image width (0 = left, 1 = right). Default 0.5.
+             * @example 0.5
+             */
+            focalX?: number;
+            /**
+             * @description Focal point, as a fraction of the image height (0 = top, 1 = bottom). Default 0.5.
+             * @example 0.5
+             */
+            focalY?: number;
         };
     };
     responses: never;
@@ -1360,6 +1609,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["TokenResponseDto"];
                 };
+            };
+            /** @description Current password is incorrect, or the new one is invalid. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Missing/expired access token, or the user is not active. */
             401: {
@@ -2208,6 +2464,235 @@ export interface operations {
             };
             /** @description Missing permission, or the user must change their password first. */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MediaController_list: {
+        parameters: {
+            query?: {
+                /** @description Matches the title, alt text or original file name. */
+                search?: string;
+                type?: "IMAGE" | "VIDEO" | "DOCUMENT";
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MediaListResponseDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MediaController_upload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["UploadMediaDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MediaDto"];
+                };
+            };
+            /** @description No file, a file type that is not accepted, or a missing alt text / title. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Over the limit: images 5 MB, videos 20 MB, PDFs 10 MB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MediaController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MediaDetailDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MediaController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Still used by one or more pages. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MediaController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MediaDetailsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MediaDto"];
+                };
+            };
+            /** @description Alt text / title removed where required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

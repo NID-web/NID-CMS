@@ -52,37 +52,46 @@ afterEach(() => {
 })
 
 describe('POST /api/auth/refresh', () => {
-  it('answers a repeated old token within 30 s from memory, with the same cookies', async () => {
-    // A unique token per test: the route's memory is shared across the file.
-    const first = await POST(refreshRequest('old-token-a'), undefined)
-    vi.setSystemTime(NOW + 29_000)
-    const second = await POST(refreshRequest('old-token-a'), undefined)
+  it('passes the new pair on as cookies', async () => {
+    const res = await POST(refreshRequest('old-token'), undefined)
 
-    expect(backendRefresh).toHaveBeenCalledTimes(1)
-    expect([first.status, second.status]).toEqual([200, 200])
-    expect(cookieValues(second)).toEqual(cookieValues(first))
-    expect(cookieValues(first).some((c) => /^nid_rt=.+/.test(c))).toBe(true)
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ mustChangePassword: false })
+    expect(backendRefresh).toHaveBeenCalledWith('/auth/refresh', {
+      body: { refreshToken: 'old-token' },
+    })
+    expect(cookieValues(res).some((c) => /^nid_rt=.+/.test(c))).toBe(true)
+    expect(cookieValues(res).some((c) => /^nid_at=.+/.test(c))).toBe(true)
   })
 
-  it('calls the backend again after 30 s', async () => {
-    await POST(refreshRequest('old-token-b'), undefined)
-    vi.setSystemTime(NOW + 30_001)
-    await POST(refreshRequest('old-token-b'), undefined)
+  it('sends a repeated token to the backend, which owns the grace (§3)', async () => {
+    await POST(refreshRequest('old-token'), undefined)
+    await POST(refreshRequest('old-token'), undefined)
 
     expect(backendRefresh).toHaveBeenCalledTimes(2)
   })
 
-  it('still ends the session on a 401, and remembers nothing', async () => {
+  it('ends the session on a 401', async () => {
     backendRefresh.mockResolvedValue({
       error: { message: 'Refresh token already used', statusCode: 401 },
       response: new Response(null, { status: 401 }),
     })
-    const res = await POST(refreshRequest('old-token-c'), undefined)
-    await POST(refreshRequest('old-token-c'), undefined)
+    const res = await POST(refreshRequest('old-token'), undefined)
 
     expect(res.status).toBe(401)
     expect(await res.json()).toMatchObject({ message: 'Refresh token already used' })
     expect(cookiesOf(res).some((c) => c.startsWith('nid_rt=;'))).toBe(true)
-    expect(backendRefresh).toHaveBeenCalledTimes(2)
+  })
+
+  it('leaves the session alone on a 5xx', async () => {
+    backendRefresh.mockResolvedValue({
+      error: undefined,
+      response: new Response(null, { status: 503, statusText: 'Service Unavailable' }),
+    })
+    const res = await POST(refreshRequest('old-token'), undefined)
+
+    expect(res.status).toBe(503)
+    expect(await res.json()).toEqual({ message: 'Service Unavailable' })
+    expect(cookiesOf(res)).toEqual([])
   })
 })

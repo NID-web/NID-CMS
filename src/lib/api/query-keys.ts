@@ -7,3 +7,7 @@ export const ROLES_KEY = ['cms', 'roles'] as const
 export const DEPARTMENTS_KEY = ['cms', 'departments'] as const
 export const PERMISSIONS_KEY = ['cms', 'permissions'] as const
 export const LANGUAGES_KEY = ['cms', 'languages'] as const
+// The content types feed the menu and the dashboard; their item counts move
+// with every create, delete and restore, which invalidate this key.
+export const CONTENT_TYPES_KEY = ['cms', 'content-types'] as const
+export const CONTENT_ITEMS_KEY = ['cms', 'content-items'] as const

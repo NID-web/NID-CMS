@@ -161,7 +161,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Sitewide settings and the active theme */
+        /** Sitewide settings and the themes that are on */
         get: operations["SiteConfigController_get"];
         put?: never;
         post?: never;
@@ -179,8 +179,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * All configured sitewide themes
-         * @description Every row in themes, not just the active one - see /public/site-config for that. Used by pages that showcase the full set (e.g. Our Themes).
+         * The sitewide themes that are on
+         * @description Every theme switched on in the CMS (any number). How the website uses them is its own choice. Each motif is a name or an image.
          */
         get: operations["ThemesController_list"];
         put?: never;
@@ -579,7 +579,7 @@ export interface paths {
         post?: never;
         /**
          * Delete a file (soft delete)
-         * @description Refused while any page uses the file; the 409 response lists those pages (`usages`).
+         * @description Refused while any page or theme uses the file; the 409 response lists them (`usages`, `themes`).
          */
         delete: operations["MediaController_remove"];
         options?: never;
@@ -589,6 +589,661 @@ export interface paths {
          * @description The file itself cannot be replaced: upload a new one and save the page with the new id.
          */
         patch: operations["MediaController_update"];
+        trace?: never;
+    };
+    "/cms/content-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Content types the user can work on
+         * @description Only types the user has any permission on. `can` says what they may do for at least one department; each item has its own `can`.
+         */
+        get: operations["CmsContentController_listTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/content-types/{key}/form": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The edit form of a content type
+         * @description The type's own fields (kind, required, options) and its links (target type, one or many, editable or shown only). The save is checked against the same definitions.
+         */
+        get: operations["CmsContentController_form"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/content-picker": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search item titles of any type, for link pickers
+         * @description Any CMS user (no permission on the type needed). Not deleted, every status, max 50, by title.
+         */
+        get: operations["CmsContentController_picker"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tag groups with their tags, for the tag picker */
+        get: operations["CmsContentController_tags"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/content-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Items of one type, every status
+         * @description Not deleted. Only items of the user's departments (all-department roles see everything). `deleted=true`: the Deleted list instead, for departments where the user has delete permission.
+         */
+        get: operations["CmsContentController_listItems"];
+        put?: never;
+        /**
+         * Create a draft, empty or as a copy of a page of the same type
+         * @description Needs create permission for the chosen department. The draft is not on the website until it is published. See docs/cms-guide.md, section 8.2.
+         */
+        post: operations["CmsContentController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/content-items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One item with everything the edit screen shows
+         * @description Common fields, the type's own fields, links to other items, hero, every section (switched-off ones too), facts, contacts, tags and SEO.
+         */
+        get: operations["CmsContentController_getItem"];
+        /**
+         * Save the whole item (one save for the page)
+         * @description Send every part (null or [] clears it). Order = array order; media and items as ids. Needs edit permission for the item's department. A published item changes live straight away. See docs/cms-guide.md, section 7.
+         */
+        put: operations["CmsContentController_save"];
+        post?: never;
+        /**
+         * Delete the item (hidden, can be restored)
+         * @description Needs delete permission. Hidden from the website and CMS lists; nothing else is removed. See GET .../usage first.
+         */
+        delete: operations["CmsContentController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/content-items/{id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The kept versions of an item (last 5), newest first */
+        get: operations["CmsContentController_versions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/content-items/{id}/versions/{number}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One version in full, with the parts that differ from now */
+        get: operations["CmsContentController_version"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/content-items/{id}/versions/{number}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save a version's content again
+         * @description Content only: the slug, status and department stay as they are. Checked and approved like a save (edit permission).
+         */
+        post: operations["CmsContentController_restoreVersion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/slug-suggestion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A free slug made from a title, for a new page
+         * @description `Master of Design` -> `master-of-design` (`-2`, `-3`... if taken, deleted pages included).
+         */
+        get: operations["CmsContentController_slugSuggestion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/content-items/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Put the item on the website
+         * @description A draft's first publish needs edit permission; publishing an unpublished item again needs delete. Sets publishedAt to now if empty. Already published: no change.
+         */
+        post: operations["CmsContentController_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/content-items/{id}/unpublish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Take the item off the website (it stays in the CMS)
+         * @description Needs delete permission. Not published: no change.
+         */
+        post: operations["CmsContentController_unpublish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/content-items/{id}/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Where the item is used, for the "are you sure?" step
+         * @description Menus, and pages (not deleted) linking to it: blocks, hand-picked lists, and links kept on the other page (e.g. the programmes of a discipline).
+         */
+        get: operations["CmsContentController_usage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/content-items/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bring a deleted item back
+         * @description Needs delete permission. A published item comes back unpublished; a draft stays a draft.
+         */
+        post: operations["CmsContentController_restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/settings/approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The approval switch
+         * @description Off at launch. On: changes to live pages from users without approve permission wait for approval.
+         */
+        get: operations["CmsApprovalsController_getApproval"];
+        /**
+         * Turn the approval switch on or off (Super Admin)
+         * @description Takes effect at once. Changes already waiting stay waiting when it is turned off.
+         */
+        put: operations["CmsApprovalsController_setApproval"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Changes waiting for my approval, or my own changes
+         * @description to-approve: waiting changes the user may approve, oldest first. mine: the user's changes, newest first; opening it marks the results as seen.
+         */
+        get: operations["CmsApprovalsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/approvals/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Counts for the CMS menu badges */
+        get: operations["CmsApprovalsController_counts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/approvals/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One change, with the live page and the proposed one
+         * @description For its sender and for users who may approve it.
+         */
+        get: operations["CmsApprovalsController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/approvals/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve: the change goes live
+         * @description Needs approve permission for the page's department and English. Checked again with the save rules.
+         */
+        post: operations["CmsApprovalsController_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/approvals/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject, with a comment for the sender
+         * @description The sender can change the page and send it again.
+         */
+        post: operations["CmsApprovalsController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/approvals/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw my change while it is still waiting */
+        post: operations["CmsApprovalsController_withdraw"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/menus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The menus (header, footer) */
+        get: operations["CmsMenusController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/menus/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One menu as a tree, hidden items and pages not live included */
+        get: operations["CmsMenusController_get"];
+        /**
+         * Save the whole menu (goes live at once)
+         * @description At most two levels. Pages must exist and not be deleted; a page with items under it may appear only once.
+         */
+        put: operations["CmsMenusController_save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/site-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The site settings (CMS-only settings left out) */
+        get: operations["CmsSettingsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/site-settings/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change a setting's value (goes live at once)
+         * @description The value must match the setting's type. Settings can't be added or removed here.
+         */
+        put: operations["CmsSettingsController_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/contact-details": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The sitewide contacts, in order */
+        get: operations["CmsSettingsController_listContacts"];
+        /** Save the whole list of sitewide contacts (goes live at once) */
+        put: operations["CmsSettingsController_saveContacts"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/themes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every theme, on or off */
+        get: operations["CmsThemesController_list"];
+        put?: never;
+        /** Add a theme */
+        post: operations["CmsThemesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/themes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Replace a theme (name, colours, motifs, on/off) */
+        put: operations["CmsThemesController_update"];
+        post?: never;
+        /** Delete a theme */
+        delete: operations["CmsThemesController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/tag-groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tag groups with their tags and page counts */
+        get: operations["CmsTagsController_list"];
+        put?: never;
+        /** Add a tag group (the key cannot change later) */
+        post: operations["CmsTagsController_createGroup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/tag-groups/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a tag group (only when it has no tags) */
+        delete: operations["CmsTagsController_removeGroup"];
+        options?: never;
+        head?: never;
+        /** Rename a tag group */
+        patch: operations["CmsTagsController_renameGroup"];
+        trace?: never;
+    };
+    "/cms/tag-groups/{id}/tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a tag to the group (the slug cannot change later) */
+        post: operations["CmsTagsController_createTag"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/tag-groups/{id}/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder the group's tags */
+        put: operations["CmsTagsController_reorder"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cms/tags/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a tag (only when nothing uses it) */
+        delete: operations["CmsTagsController_removeTag"];
+        options?: never;
+        head?: never;
+        /** Rename a tag (the slug stays) */
+        patch: operations["CmsTagsController_renameTag"];
+        trace?: never;
+    };
+    "/cms/tags/{id}/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Pages that have the tag and pages whose dynamic lists use it */
+        get: operations["CmsTagsController_usage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
 }
@@ -838,10 +1493,19 @@ export interface components {
             /** @description The setting value coerced to its declared valueType (string/number/boolean/parsed JSON). */
             value: Record<string, never>;
         };
+        ThemeMotifDto: {
+            /**
+             * @description Name of artwork in the website code. Null when an image is set.
+             * @example peacock
+             */
+            name?: string | null;
+            /** @description An image from the media library. Null when a name is set. */
+            image?: components["schemas"]["MediaRefDto"] | null;
+        };
         ThemeDto: {
             id: number;
             name: string;
-            /** @description Whether this is the theme currently applied sitewide. */
+            /** @description On = sent to the website. The public APIs only return themes that are on; how the website uses them is its own choice. */
             isActive: boolean;
             description?: Record<string, never> | null;
             colour1: string;
@@ -849,14 +1513,15 @@ export interface components {
             colour3: string;
             colour4: string;
             colour5: string;
-            motif1: string;
-            motif2: string;
-            motif3: string;
+            motif1: components["schemas"]["ThemeMotifDto"];
+            motif2: components["schemas"]["ThemeMotifDto"];
+            motif3: components["schemas"]["ThemeMotifDto"];
         };
         SiteConfigResponseDto: {
-            /** @description Every row in site_settings. There is no public/private flag on this table yet, so treat anything stored here as visitor-visible - this endpoint is unauthenticated. Revisit if a setting that must stay internal-only needs to be added later. */
+            /** @description The sitewide settings. CMS-only settings (group "cms", e.g. the approval switch) are left out. */
             settings: components["schemas"]["SiteSettingDto"][];
-            theme?: components["schemas"]["ThemeDto"] | null;
+            /** @description The themes that are on (same list as GET /public/themes). How the website uses them is its own choice. */
+            themes: components["schemas"]["ThemeDto"][];
         };
         LoginDto: {
             /** @example editor@nid.edu */
@@ -1185,6 +1850,11 @@ export interface components {
             /** @enum {string} */
             usedAs: "THUMBNAIL" | "HERO" | "GALLERY" | "DOCUMENT" | "HERO_CAROUSEL" | "SECTION_BLOCK" | "SEO_IMAGE" | "COLLABORATION_LOGO";
         };
+        MediaThemeUsageDto: {
+            id: number;
+            /** @example Peacock */
+            name: string;
+        };
         MediaDetailDto: {
             id: string;
             /** @description Public URL of the file. */
@@ -1214,6 +1884,8 @@ export interface components {
             updatedAt: string;
             /** @description Pages (not deleted) that use this file. While this is not empty, the file cannot be deleted. */
             usages: components["schemas"]["MediaUsageDto"][];
+            /** @description Themes that use this file as a motif. While this is not empty, the file cannot be deleted. */
+            themes: components["schemas"]["MediaThemeUsageDto"][];
         };
         MediaDetailsDto: {
             /**
@@ -1239,6 +1911,740 @@ export interface components {
              * @example 0.5
              */
             focalY?: number;
+        };
+        ContentCanDto: {
+            /** @description Create new items (types only). */
+            create: boolean;
+            /** @description Edit the English content. */
+            edit: boolean;
+            delete: boolean;
+            /** @description Publish without approval when the approval switch is on (section 5 of cms-access-and-workflow.md). */
+            approve: boolean;
+            /** @description Changes to a live page go live straight away (approval switch off, or the user may approve). False = they are sent for approval: label the button "Send for approval" instead of "Publish". */
+            publishDirectly: boolean;
+        };
+        CmsContentTypeDto: {
+            /** @description Stable key, e.g. 'news', 'programme'. */
+            key: string;
+            displayName: string;
+            /** @description Items of this type the user can see (not deleted). */
+            itemCount: number;
+            /** @description True when the user may do it for at least one department; each item has its own `can`. */
+            can: components["schemas"]["ContentCanDto"];
+        };
+        FieldDefinitionDto: {
+            /**
+             * @description Key in `fields`.
+             * @example duration
+             */
+            name: string;
+            /** @example Duration */
+            label: string;
+            /**
+             * @description text: one line. longText: several lines, simple HTML allowed (p, br, strong, em, ul, ol, li, a). integer. dateTime: ISO string. enum: one of `options`. url: http/https. email. colour: #RRGGBB.
+             * @enum {string}
+             */
+            kind: "text" | "longText" | "integer" | "dateTime" | "enum" | "url" | "email" | "colour";
+            required: boolean;
+            /** @description For enum fields. */
+            options?: string[];
+        };
+        LinkDefinitionDto: {
+            /**
+             * @description Key in `links`.
+             * @example disciplines
+             */
+            name: string;
+            /** @example Disciplines */
+            label: string;
+            /**
+             * @description What the save sends: item: id or null. items: [ids]. people: [{ personId, roleLabel }]. positions: [{ title, startDate, endDate }]. schedules: [{ campusId, venue, startDate, endDate }]. media: media id or null.
+             * @enum {string}
+             */
+            kind: "item" | "items" | "people" | "positions" | "schedules" | "media";
+            /**
+             * @description Content type of the linked items (for the picker).
+             * @example discipline
+             */
+            targetType?: string;
+            required: boolean;
+            /** @description False = shown only: edited on the other item (`editedOn`), not sent in the save. */
+            editable: boolean;
+            /** @example programme */
+            editedOn?: string;
+        };
+        ContentFormDto: {
+            contentType: components["schemas"]["ContentTypeRefDto"];
+            /** @description False for types without own fields (static pages): the save sends `fields: null`. */
+            hasFields: boolean;
+            fields: components["schemas"]["FieldDefinitionDto"][];
+            links: components["schemas"]["LinkDefinitionDto"][];
+        };
+        ContentItemRefDto: {
+            id: number;
+            /** @example animation-film-design-bdes */
+            slug: string;
+            /** @example Animation Film Design */
+            title: string;
+            /** @example discipline */
+            contentTypeKey: string;
+            /** @enum {string} */
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            /** @description True if the linked item was deleted. */
+            deleted: boolean;
+        };
+        CmsTagOptionDto: {
+            id: number;
+            name: string;
+            slug: string;
+        };
+        CmsTagGroupDto: {
+            /** @example person_recognition */
+            key: string;
+            /** @example Person Recognition */
+            name: string;
+            tags: components["schemas"]["CmsTagOptionDto"][];
+        };
+        UserRefDto: {
+            id: number;
+            /** @example Asha Rao */
+            name: string;
+        };
+        CmsContentListItemDto: {
+            id: number;
+            slug: string;
+            title: string;
+            /** @enum {string} */
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            isFeatured: boolean;
+            orderIndex?: number | null;
+            /** Format: date-time */
+            publishedAt?: string | null;
+            /** Format: date-time */
+            expiryAt?: string | null;
+            thumbnail?: components["schemas"]["MediaRefDto"] | null;
+            department?: components["schemas"]["DepartmentRefDto"] | null;
+            /** Format: date-time */
+            updatedAt: string;
+            updatedBy?: components["schemas"]["UserRefDto"] | null;
+            /** @description The user may edit this item. */
+            canEdit: boolean;
+            /** @description The user may unpublish, delete or restore this item (and publish it again). */
+            canDelete: boolean;
+            /**
+             * Format: date-time
+             * @description Set in the Deleted list only.
+             */
+            deletedAt?: string | null;
+        };
+        CmsContentListResponseDto: {
+            items: components["schemas"]["CmsContentListItemDto"][];
+            pagination: components["schemas"]["PaginationMetaDto"];
+        };
+        CmsHeroDto: {
+            /**
+             * @description STATIC for a single banner; CAROUSEL / AUTO_ROTATE for a slider.
+             * @enum {string}
+             */
+            mode: "STATIC" | "CAROUSEL" | "AUTO_ROTATE";
+            rotationIntervalMs?: number | null;
+            /** @description In order. Images and videos can be mixed (see mimeType). */
+            media: components["schemas"]["MediaRefDto"][];
+        };
+        CmsSectionBlockDto: {
+            id: number;
+            /** @enum {string} */
+            blockType: "TEXT" | "IMAGE" | "VIDEO" | "CONTENT_REFERENCE" | "LINK";
+            orderIndex: number;
+            /** @description TEXT: the text (HTML). LINK: the label. */
+            text?: string | null;
+            /** @description IMAGE / VIDEO, or a LINK to a document. */
+            media?: components["schemas"]["MediaRefDto"] | null;
+            /** @description CONTENT_REFERENCE, or a LINK to a page. */
+            item?: components["schemas"]["ContentItemRefDto"] | null;
+            /** @description LINK to an outside site. */
+            url?: string | null;
+        };
+        CmsStructuredSectionDto: {
+            contentType: components["schemas"]["ContentTypeRefDto"];
+            /** @enum {string} */
+            mode: "CURATED" | "DYNAMIC";
+            /** @description CURATED: the hand-picked items, in order. */
+            items: components["schemas"]["ContentItemRefDto"][];
+            /** @description DYNAMIC: e.g. { isFeatured: true } or { taxonomyTermSlug }. */
+            filter?: Record<string, never> | null;
+            sort?: string | null;
+            resultLimit?: number | null;
+        };
+        CmsSectionDto: {
+            id: number;
+            /** @enum {string} */
+            sectionType: "SPECIFIC" | "STRUCTURED";
+            title?: string | null;
+            orderIndex: number;
+            /** @description Switched-off sections are included. */
+            isEnabled: boolean;
+            /** @description SPECIFIC sections. */
+            blocks: components["schemas"]["CmsSectionBlockDto"][];
+            /** @description STRUCTURED sections. */
+            structured?: components["schemas"]["CmsStructuredSectionDto"] | null;
+        };
+        CmsFactDto: {
+            id: number;
+            /** @example Duration */
+            label: string;
+            /** @example 4 years */
+            value: string;
+        };
+        CmsContactDto: {
+            id: number;
+            label: string;
+            /** @enum {string} */
+            type: "EMAIL" | "PHONE";
+            value: string;
+            personName?: string | null;
+        };
+        CmsTagDto: {
+            id: number;
+            /** @example Pride of NID */
+            name: string;
+            /** @example pride-of-nid */
+            slug: string;
+            /** @example person_recognition */
+            taxonomyKey: string;
+            /** @example Person Recognition */
+            taxonomyName: string;
+        };
+        CmsPendingChangeDto: {
+            id: number;
+            /** @enum {string} */
+            action: "EDIT" | "PUBLISH" | "UNPUBLISH" | "DELETE";
+            sentBy?: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            sentAt: string;
+            /**
+             * Format: date-time
+             * @description Last updated by the sender.
+             */
+            updatedAt: string;
+            /** @description The user sent it (and may update or withdraw it). */
+            mine: boolean;
+        };
+        CmsRejectionDto: {
+            changeId: number;
+            /** @enum {string} */
+            action: "EDIT" | "PUBLISH" | "UNPUBLISH" | "DELETE";
+            comment: string;
+            sentBy?: components["schemas"]["UserRefDto"] | null;
+            reviewedBy?: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            reviewedAt: string;
+        };
+        CmsContentItemDto: {
+            id: number;
+            contentType: components["schemas"]["ContentTypeRefDto"];
+            title: string;
+            /** @description Shown, not editable (for now). */
+            slug: string;
+            summary?: string | null;
+            /** @enum {string} */
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            /** Format: date-time */
+            publishedAt?: string | null;
+            /** Format: date-time */
+            expiryAt?: string | null;
+            isFeatured: boolean;
+            orderIndex?: number | null;
+            department?: components["schemas"]["DepartmentRefDto"] | null;
+            thumbnail?: components["schemas"]["MediaRefDto"] | null;
+            /** @description Null = no hero. */
+            hero?: components["schemas"]["CmsHeroDto"] | null;
+            /** @description The type's own fields (e.g. event: registrationLink; person: designation, bio). Null for types without any (static pages). */
+            fields?: Record<string, never> | null;
+            /** @description Links to other items, by type: e.g. programme { disciplines, campuses, people }, person { positions, disciplines, programmes }, event { schedules }. Every linked item is a ContentItemRef (any status). Empty for types without links. */
+            links: Record<string, never>;
+            sections: components["schemas"]["CmsSectionDto"][];
+            facts: components["schemas"]["CmsFactDto"][];
+            contacts: components["schemas"]["CmsContactDto"][];
+            tags: components["schemas"]["CmsTagDto"][];
+            seo?: components["schemas"]["SeoMetaDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            createdBy?: components["schemas"]["UserRefDto"] | null;
+            /**
+             * Format: date-time
+             * @description Last change. The save sends it back as `expectedUpdatedAt`; if the item changed meanwhile, the save is refused (409).
+             */
+            updatedAt: string;
+            updatedBy?: components["schemas"]["UserRefDto"] | null;
+            /** @description A change waiting for approval (docs/cms-guide.md, 9). Banner: "Change sent by X on <date>". If `mine`, the edit screen loads the proposed page from GET /cms/approvals/{id}. */
+            pendingChange?: components["schemas"]["CmsPendingChangeDto"] | null;
+            /** @description The latest change was rejected and nothing newer was sent: show the comment. */
+            lastRejection?: components["schemas"]["CmsRejectionDto"] | null;
+            can: components["schemas"]["ContentCanDto"];
+        };
+        SaveHeroDto: {
+            /** @description Images and/or videos in order (1-20). One = a single banner; more = a slider. */
+            mediaIds: string[];
+            rotationIntervalMs?: Record<string, never> | null;
+        };
+        SaveBlockDto: {
+            /** @enum {string} */
+            blockType: "TEXT" | "IMAGE" | "VIDEO" | "CONTENT_REFERENCE" | "LINK";
+            /** @description TEXT: the text (simple HTML allowed). LINK: the label. */
+            text?: Record<string, never> | null;
+            /** @description IMAGE: an image. VIDEO: a video. LINK: a document. */
+            mediaId?: Record<string, never> | null;
+            /** @description CONTENT_REFERENCE or LINK: an item. */
+            itemId?: Record<string, never> | null;
+            /** @description LINK only: https://…, http://… or mailto:… */
+            url?: Record<string, never> | null;
+        };
+        SaveStructuredDto: {
+            /** @example news */
+            contentTypeKey: string;
+            /** @enum {string} */
+            mode: "CURATED" | "DYNAMIC";
+            /** @description CURATED: 1-100 items of `contentTypeKey`, in order. */
+            itemIds?: number[];
+            /** @description DYNAMIC: `{ "isFeatured": true }` and/or `{ "taxonomyTermSlug": "…" }`. */
+            filter?: Record<string, never> | null;
+            /** @enum {string|null} */
+            sort?: "publishedAt:asc" | "publishedAt:desc" | "title:asc" | "title:desc" | "orderIndex:asc" | "orderIndex:desc" | null;
+            resultLimit?: Record<string, never> | null;
+        };
+        SaveSectionDto: {
+            /** @enum {string} */
+            sectionType: "SPECIFIC" | "STRUCTURED";
+            title?: Record<string, never> | null;
+            isEnabled: boolean;
+            /** @description SPECIFIC: 1-100 blocks. */
+            blocks?: components["schemas"]["SaveBlockDto"][];
+            /** @description STRUCTURED only. */
+            structured?: components["schemas"]["SaveStructuredDto"];
+        };
+        SaveFactDto: {
+            /** @example Duration */
+            label: string;
+            /** @example 4 years */
+            value: string;
+        };
+        SaveContactDto: {
+            /** @example Admissions */
+            label: string;
+            /** @enum {string} */
+            type: "EMAIL" | "PHONE";
+            /** @example admissions@nid.edu */
+            value: string;
+            personName?: Record<string, never> | null;
+        };
+        SaveSeoDto: {
+            metaTitle?: Record<string, never> | null;
+            metaDescription?: Record<string, never> | null;
+            keywords?: Record<string, never> | null;
+            canonicalUrl?: Record<string, never> | null;
+            ogTitle?: Record<string, never> | null;
+            ogDescription?: Record<string, never> | null;
+            /** @description An image. */
+            ogImageMediaId?: Record<string, never> | null;
+            isIndexed: boolean;
+            isFollowed: boolean;
+        };
+        SaveCmsContentItemDto: {
+            /** @description The `updatedAt` the page was loaded with. If someone saved in between, the save is refused (409, reason CONTENT_CHANGED). */
+            expectedUpdatedAt: string;
+            title: string;
+            summary: string | null;
+            publishedAt: string | null;
+            expiryAt: string | null;
+            isFeatured: boolean;
+            orderIndex: number | null;
+            /** @description Owner department. Changing it needs edit permission on this type for all departments. */
+            departmentId: number;
+            /** @description An image. */
+            thumbnailMediaId: string | null;
+            /** @description null = no hero. */
+            hero: components["schemas"]["SaveHeroDto"] | null;
+            /** @description The type's own fields, exactly as listed by GET /cms/content-types/{key}/form. null for types without fields. */
+            fields: Record<string, never> | null;
+            /** @description The editable links of the type (see the form). `{}` for types without editable links. */
+            links: Record<string, never>;
+            sections: components["schemas"]["SaveSectionDto"][];
+            facts: components["schemas"]["SaveFactDto"][];
+            contacts: components["schemas"]["SaveContactDto"][];
+            tagIds: number[];
+            /** @description null = none. */
+            seo: components["schemas"]["SaveSeoDto"] | null;
+        };
+        ContentChangeDto: {
+            id: number;
+            /**
+             * @description EDIT = new content for the page; PUBLISH / UNPUBLISH / DELETE = a request to do that.
+             * @enum {string}
+             */
+            action: "EDIT" | "PUBLISH" | "UNPUBLISH" | "DELETE";
+            /** @enum {string} */
+            status: "PENDING" | "APPROVED" | "REJECTED" | "WITHDRAWN" | "CANCELLED";
+            /** @description The page. */
+            item: components["schemas"]["ContentItemRefDto"];
+            sentBy?: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            sentAt: string;
+            /**
+             * Format: date-time
+             * @description Last updated by the sender.
+             */
+            updatedAt: string;
+            reviewedBy?: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            reviewedAt?: string | null;
+            /** @description The rejection comment. */
+            comment?: string | null;
+            /** @description For the sender: the result was already seen (false = counted in myUnseenResults). */
+            seen: boolean;
+        };
+        CmsContentVersionSummaryDto: {
+            /**
+             * @description 1, 2, 3... per item.
+             * @example 7
+             */
+            number: number;
+            /**
+             * @description BEFORE_CMS = the page before its first CMS save; CREATED = as created in the CMS; SAVE; APPROVED = went live after approval; RESTORED = an older version saved again.
+             * @enum {string}
+             */
+            source: "BEFORE_CMS" | "CREATED" | "SAVE" | "APPROVED" | "RESTORED";
+            restoredFromNumber?: number | null;
+            /** @description The title in that version. */
+            title: string;
+            createdBy?: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CmsContentVersionDto: {
+            /**
+             * @description 1, 2, 3... per item.
+             * @example 7
+             */
+            number: number;
+            /**
+             * @description BEFORE_CMS = the page before its first CMS save; CREATED = as created in the CMS; SAVE; APPROVED = went live after approval; RESTORED = an older version saved again.
+             * @enum {string}
+             */
+            source: "BEFORE_CMS" | "CREATED" | "SAVE" | "APPROVED" | "RESTORED";
+            restoredFromNumber?: number | null;
+            createdBy?: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * @description Parts that differ from the page now.
+             * @example [
+             *       "title",
+             *       "fields.body",
+             *       "sections"
+             *     ]
+             */
+            changedFromNow: string[];
+            /** @description The page in that version, in the same shape as GET /cms/content-items/{id} (without `can`, `pendingChange`, `lastRejection`). */
+            item: Record<string, never>;
+        };
+        RestoreVersionDto: {
+            /** @description The `updatedAt` of the page as loaded (like a save): 409 if it changed since. */
+            expectedUpdatedAt: string;
+        };
+        SlugSuggestionDto: {
+            /**
+             * @description Not used by any page (deleted ones too) right now.
+             * @example master-of-design
+             */
+            slug: string;
+        };
+        CreateCmsContentItemDto: {
+            /**
+             * @description Content type key.
+             * @example news
+             */
+            type: string;
+            title: string;
+            /**
+             * @description a-z, 0-9 and hyphens; not used by any page (deleted ones too). Fixed after creation. Suggest one with GET /cms/slug-suggestion.
+             * @example master-of-design
+             */
+            slug: string;
+            /** @description Owner department: one the user can create this type in. */
+            departmentId: number;
+            /** @description Copy the content of this page (same type). Not copied: title, slug, status, dates, featured, order, canonical URL and links edited on other pages. */
+            copyFromId?: number;
+        };
+        MenuUsageDto: {
+            /** @example header */
+            menuKey: string;
+            /** @example Header */
+            menuName: string;
+            /** @description True when the page is a heading other menu entries sit under. */
+            asParent: boolean;
+        };
+        PageUsageDto: {
+            /** @description The page using it. */
+            item: components["schemas"]["ContentItemRefDto"];
+            /**
+             * @description Where on that page.
+             * @example Section "Our programmes": hand-picked list
+             */
+            where: string;
+        };
+        CmsContentUsageDto: {
+            menus: components["schemas"]["MenuUsageDto"][];
+            /** @description Pages (not deleted) that link to this one. */
+            pages: components["schemas"]["PageUsageDto"][];
+        };
+        ApprovalSettingDto: {
+            /** @description True = changes to live pages from users without approve permission wait for approval. */
+            required: boolean;
+        };
+        ContentChangeListResponseDto: {
+            items: components["schemas"]["ContentChangeDto"][];
+            pagination: components["schemas"]["PaginationMetaDto"];
+        };
+        ApprovalCountsDto: {
+            /** @description Waiting changes the user may approve. */
+            toApprove: number;
+            /** @description The user's changes that were approved, rejected or cancelled since they last opened "My changes". */
+            myUnseenResults: number;
+        };
+        ContentChangeRefsDto: {
+            /** @description Pages the proposed page refers to by id. */
+            items: components["schemas"]["ContentItemRefDto"][];
+            /** @description Files the proposed page refers to by id. */
+            media: components["schemas"]["MediaRefDto"][];
+        };
+        ContentChangeDetailDto: {
+            id: number;
+            /**
+             * @description EDIT = new content for the page; PUBLISH / UNPUBLISH / DELETE = a request to do that.
+             * @enum {string}
+             */
+            action: "EDIT" | "PUBLISH" | "UNPUBLISH" | "DELETE";
+            /** @enum {string} */
+            status: "PENDING" | "APPROVED" | "REJECTED" | "WITHDRAWN" | "CANCELLED";
+            /** @description The page. */
+            item: components["schemas"]["ContentItemRefDto"];
+            sentBy?: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            sentAt: string;
+            /**
+             * Format: date-time
+             * @description Last updated by the sender.
+             */
+            updatedAt: string;
+            reviewedBy?: components["schemas"]["UserRefDto"] | null;
+            /** Format: date-time */
+            reviewedAt?: string | null;
+            /** @description The rejection comment. */
+            comment?: string | null;
+            /** @description For the sender: the result was already seen (false = counted in myUnseenResults). */
+            seen: boolean;
+            /** @description The page as it is now (live), in the GET /cms/content-items/{id} shape. */
+            live: Record<string, never>;
+            /** @description EDIT only: the proposed page as a save body (ids; titles in `refs`). The sender loads it into the edit screen to update the change. */
+            proposed?: components["schemas"]["SaveCmsContentItemDto"] | null;
+            /**
+             * @description EDIT only: the parts that differ from the live page.
+             * @example [
+             *       "title",
+             *       "fields.body"
+             *     ]
+             */
+            changedParts: string[];
+            refs: components["schemas"]["ContentChangeRefsDto"];
+        };
+        RejectChangeDto: {
+            /** @description Why: shown to the sender. */
+            comment: string;
+        };
+        CmsMenuSummaryDto: {
+            /** @example header */
+            key: string;
+            /** @example Header */
+            name: string;
+            /** @description Items in the menu, at every level. */
+            itemCount: number;
+        };
+        CmsMenuItemDto: {
+            /** @description The page this item links to. */
+            contentItemId: number;
+            /** @description The page's title, shown as the menu label. */
+            title: string;
+            slug: string;
+            /** @example page */
+            contentTypeKey: string;
+            /**
+             * @description The page status. The website only shows pages that are live (published and not expired).
+             * @enum {string}
+             */
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            /** @description The page was deleted. It no longer shows on the website; remove it from the menu before saving. */
+            deleted: boolean;
+            /** @description Shown on the website (false = hidden). */
+            visible: boolean;
+            children: components["schemas"]["CmsMenuItemDto"][];
+        };
+        CmsMenuDto: {
+            /** @example header */
+            key: string;
+            /** @example Header */
+            name: string;
+            /** @description Changes whenever the menu changes. Send it back with PUT; an old one gets 409. */
+            revision: string;
+            items: components["schemas"]["CmsMenuItemDto"][];
+        };
+        SaveMenuChildDto: {
+            contentItemId: number;
+            visible: boolean;
+        };
+        SaveMenuItemDto: {
+            contentItemId: number;
+            visible: boolean;
+            /** @description Pages under this one (one level only). Their order is the order on the website. */
+            children?: components["schemas"]["SaveMenuChildDto"][];
+        };
+        SaveMenuDto: {
+            /** @description The revision from GET. */
+            revision: string;
+            /** @description The whole menu, in order. Replaces the current one. */
+            items: components["schemas"]["SaveMenuItemDto"][];
+        };
+        CmsSiteSettingDto: {
+            /** @example default_seo_title_suffix */
+            key: string;
+            /** @example seo */
+            group?: Record<string, never> | null;
+            /** @enum {string} */
+            valueType: "STRING" | "NUMBER" | "BOOLEAN" | "JSON";
+            /** @description The value as its type: text, number, true/false, or JSON (object/array). */
+            value: Record<string, never>;
+        };
+        UpdateSiteSettingDto: {
+            /** @description The new value, matching the setting's type (text, number, true/false, JSON). */
+            value: Record<string, never>;
+        };
+        SaveContactDetailDto: {
+            /** @example General Enquiries */
+            label: string;
+            /** @enum {string} */
+            type: "EMAIL" | "PHONE";
+            /**
+             * @description An email address, or a phone number as it should show.
+             * @example info@nid.edu
+             */
+            value: string;
+        };
+        SaveContactDetailsDto: {
+            /** @description The whole list, in order. Replaces the current one. */
+            items: components["schemas"]["SaveContactDetailDto"][];
+        };
+        SaveThemeMotifDto: {
+            /**
+             * @description Name of artwork in the website code. Give a name or an image.
+             * @example peacock
+             */
+            name?: string;
+            /** @description An image from the media library. Give a name or an image. */
+            mediaId?: string;
+        };
+        SaveThemeDto: {
+            /** @example Peacock */
+            name: string;
+            description?: Record<string, never> | null;
+            /** @description On = sent to the website. */
+            isActive: boolean;
+            /** @example #005A61 */
+            colour1: string;
+            /** @example #005B55 */
+            colour2: string;
+            /** @example #185C3E */
+            colour3: string;
+            /** @example #52437B */
+            colour4: string;
+            /** @example #674816 */
+            colour5: string;
+            motif1: components["schemas"]["SaveThemeMotifDto"];
+            motif2: components["schemas"]["SaveThemeMotifDto"];
+            motif3: components["schemas"]["SaveThemeMotifDto"];
+        };
+        CmsManagedTagDto: {
+            id: number;
+            /** @example Notable Alumni */
+            name: string;
+            /**
+             * @description Used by the website and dynamic lists. Cannot be changed.
+             * @example notable-alumni
+             */
+            slug: string;
+            /** @description Pages (not deleted) that have this tag. */
+            pageCount: number;
+        };
+        CmsManagedTagGroupDto: {
+            id: number;
+            /**
+             * @description Used by the website. Cannot be changed.
+             * @example person_recognition
+             */
+            key: string;
+            /** @example Person Recognition */
+            name: string;
+            /** @description In order. */
+            tags: components["schemas"]["CmsManagedTagDto"][];
+        };
+        CreateTagGroupDto: {
+            /**
+             * @description Lowercase letters and digits separated by underscores. Cannot be changed later.
+             * @example person_recognition
+             */
+            key: string;
+            /** @example Person Recognition */
+            name: string;
+        };
+        RenameDto: {
+            name: string;
+        };
+        CreateTagDto: {
+            name: string;
+            /**
+             * @description Lowercase letters, digits and hyphens; unique across all tags. Cannot be changed later.
+             * @example notable-alumni
+             */
+            slug: string;
+        };
+        ReorderTagsDto: {
+            /** @description Every tag of the group, in the new order. */
+            tagIds: number[];
+        };
+        TagUsagePageDto: {
+            id: number;
+            slug: string;
+            title: string;
+            /** @enum {string} */
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            /** @example person */
+            contentTypeKey: string;
+        };
+        TagUsageListDto: {
+            id: number;
+            slug: string;
+            title: string;
+            /** @enum {string} */
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            /** @example person */
+            contentTypeKey: string;
+            /** @description The section that lists pages with this tag. */
+            sectionTitle?: Record<string, never> | null;
+        };
+        TagUsageDto: {
+            /** @description Pages (not deleted) that have the tag. */
+            pages: components["schemas"]["TagUsagePageDto"][];
+            /** @description Pages (not deleted) with a dynamic list filtered by the tag. */
+            lists: components["schemas"]["TagUsageListDto"][];
         };
     };
     responses: never;
@@ -2639,7 +4045,7 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Still used by one or more pages. */
+            /** @description Still used by pages or themes. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -2677,6 +4083,2058 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_listTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentTypeDto"][];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_form: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentFormDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unknown content type. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_picker: {
+        parameters: {
+            query: {
+                /** @description Content type key. */
+                type: string;
+                /** @description Part of the title or slug. */
+                search?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentItemRefDto"][];
+                };
+            };
+            /** @description Unknown content type. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_tags: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsTagGroupDto"][];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_listItems: {
+        parameters: {
+            query: {
+                /** @description Content type key (from GET /cms/content-types). */
+                type: string;
+                /** @description Matches the title or slug. */
+                search?: string;
+                status?: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+                /** @description Owner department id. */
+                departmentId?: number;
+                isFeatured?: boolean;
+                /** @description true = the Deleted list (to restore from): only deleted items of departments where the user has delete permission. */
+                deleted?: boolean;
+                /** @description 'updatedAt:desc' = recently changed first. */
+                sort?: "updatedAt:desc" | "title:asc" | "publishedAt:desc" | "orderIndex:asc";
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentListResponseDto"];
+                };
+            };
+            /** @description Unknown content type. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCmsContentItemDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentItemDto"];
+                };
+            };
+            /** @description Unknown type, slug taken or not valid, inactive department, copy of another type, or the copied content breaks a save rule (list of messages). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description No create permission for the department, or no access to the page being copied.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_getItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentItemDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No such item, or it was deleted. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveCmsContentItemDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentItemDto"];
+                };
+            };
+            /** @description The page is live and the user can't publish directly (approval switch on): the change waits for approval. Saving again while it waits updates it. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentChangeDto"];
+                };
+            };
+            /** @description A list of messages saying where, e.g. `sections[2].blocks[0].mediaId must be an image`. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description No edit permission, or moving to another department without all-department edit.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No such item, or it was deleted. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Someone saved since `expectedUpdatedAt` (`reason: CONTENT_CHANGED`, with `updatedAt` and `updatedBy`), or someone else's change is waiting for approval (`reason: CHANGE_PENDING`). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A published page, approval switch on: the delete waits for approval. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentChangeDto"];
+                };
+            };
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description No delete permission.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No such item, or it was deleted. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Waiting for approval but a change is already waiting (`reason: CHANGE_PENDING`). A direct delete cancels a waiting change instead. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_versions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentVersionSummaryDto"][];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No such item, or it was deleted. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_version: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                number: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentVersionDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No such item or version (only the last 5 are kept). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_restoreVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                number: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RestoreVersionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentItemDto"];
+                };
+            };
+            /** @description Waits for approval (as a save). */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentChangeDto"];
+                };
+            };
+            /** @description The version breaks a save rule now, e.g. it links to a page deleted since (list of messages). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description As a save. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_slugSuggestion: {
+        parameters: {
+            query: {
+                title: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SlugSuggestionDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentItemDto"];
+                };
+            };
+            /** @description Waits for approval (approval switch on). */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentChangeDto"];
+                };
+            };
+            /** @description The page is not complete: the save rules fail (list of messages, e.g. `fields is required for news items`). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description No permission.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No such item, or it was deleted. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description A change is waiting for approval (`reason: CHANGE_PENDING`). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_unpublish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentItemDto"];
+                };
+            };
+            /** @description Waits for approval (approval switch on). */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentChangeDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description No delete permission.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No such item, or it was deleted. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description A change is waiting for approval (`reason: CHANGE_PENDING`). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_usage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentUsageDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description No access to the item.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No such item, or it was deleted. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsContentController_restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsContentItemDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description No delete permission.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No deleted item with this id. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsApprovalsController_getApproval: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalSettingDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsApprovalsController_setApproval: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApprovalSettingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalSettingDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description Not a Super Admin.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsApprovalsController_list: {
+        parameters: {
+            query: {
+                /** @description to-approve = waiting changes the user may approve; mine = the user's own changes (opening it marks the results as seen). */
+                view: "to-approve" | "mine";
+                status?: "PENDING" | "APPROVED" | "REJECTED" | "WITHDRAWN" | "CANCELLED";
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentChangeListResponseDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsApprovalsController_counts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalCountsDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsApprovalsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentChangeDetailDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description Not the sender or an approver.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsApprovalsController_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentChangeDetailDto"];
+                };
+            };
+            /** @description The change breaks a save rule now (e.g. a linked page was deleted since): reject it with a comment. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description No approve permission.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No longer waiting. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsApprovalsController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectChangeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentChangeDto"];
+                };
+            };
+            /** @description No comment. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description No approve permission.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No longer waiting. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsApprovalsController_withdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContentChangeDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description Not the sender.
+             *
+             *     Missing permission, or the user must change their password first.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No longer waiting. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsMenusController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsMenuSummaryDto"][];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsMenusController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsMenuDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsMenusController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveMenuDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsMenuDto"];
+                };
+            };
+            /** @description The list of problems. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description reason MENU_CHANGED: someone else saved the menu first. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsSettingsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsSiteSettingDto"][];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsSettingsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSiteSettingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsSiteSettingDto"];
+                };
+            };
+            /** @description Wrong type of value. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsSettingsController_listContacts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactDetailDto"][];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsSettingsController_saveContacts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveContactDetailsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactDetailDto"][];
+                };
+            };
+            /** @description The list of problems. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsThemesController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ThemeDto"][];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsThemesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveThemeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ThemeDto"];
+                };
+            };
+            /** @description The list of problems. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsThemesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveThemeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ThemeDto"];
+                };
+            };
+            /** @description The list of problems. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsThemesController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsTagsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsManagedTagGroupDto"][];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsTagsController_createGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateTagGroupDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsManagedTagGroupDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Key already used. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsTagsController_removeGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description It still has tags. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsTagsController_renameGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsManagedTagGroupDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsTagsController_createTag: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateTagDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsManagedTagGroupDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Slug already used by another tag. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsTagsController_reorder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderTagsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsManagedTagGroupDto"];
+                };
+            };
+            /** @description Not every tag of the group listed. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsTagsController_removeTag: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Still used; the body has the usage. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsTagsController_renameTag: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CmsManagedTagGroupDto"];
+                };
+            };
+            /** @description Missing/expired access token, or the user is not active. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing permission, or the user must change their password first. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CmsTagsController_usage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TagUsageDto"];
+                };
             };
             /** @description Missing/expired access token, or the user is not active. */
             401: {

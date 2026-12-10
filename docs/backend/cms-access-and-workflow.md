@@ -2,8 +2,9 @@
 
 This is the **single place** that explains how the CMS decides **who can log in, who can do what, and how content goes live**. Other docs link here instead of repeating it.
 
-- **Status (Dec 2026):** Phase 1 (setup, login, roles, departments, languages, admin APIs) is **built**. Content saving with versions and approval (behind a site-wide switch, off at launch), Hindi text, document categories and the activity log are **planned**. Each section says *Built* or *Planned*; update it as parts get built.
-- The CMS's content-editing APIs (Phase 2) will use the access rule in section 1; today it protects the admin APIs only.
+- **Status (Dec 2026):** Phase 1 (setup, login, roles, departments, languages, admin APIs) and content saving with versions and approval (behind a site-wide switch, off at launch) are **built**. Hindi text, document categories and the activity log are **planned**. Each section says *Built* or *Planned*; update it as parts get built.
+- The CMS content APIs use the access rule in section 1. Reading, saving, creating, publishing, unpublishing, deleting and restoring content, versions and approval are built in the CMS APIs ([`cms-guide.md`](./cms-guide.md), sections 6 to 9); the approval switch (section 5.3) is off at launch, so saves go live straight away until a Super Admin turns it on.
+- Every permission explained (what it allows, which are created automatically, example roles): [`cms-permissions.md`](./cms-permissions.md).
 - Content model (items, sections, tags…): [`cms-guide.md`](./cms-guide.md). Table reference: [`database-schema.md`](./database-schema.md) (new tables are added there once they exist).
 
 ---
@@ -152,6 +153,8 @@ Media: `media.upload` lets a user upload files and edit their details (alt text,
 
 Permissions are a **fixed list from code** — admins can't invent new ones, because a permission does nothing unless code checks it.
 
+The full list with what each permission allows, and the code rules for what `edit` covers, are in [`cms-permissions.md`](./cms-permissions.md).
+
 ### Roles (made by admins in the CMS)
 
 A role = a set of permissions + the departments it covers (or All) + the languages it covers (or All).
@@ -210,14 +213,15 @@ In code: protect a route with `@CmsAuth('<permission>', …)` (any one of them);
 
 ---
 
-## 5. Saving, versions and approval (Planned)
+## 5. Saving, versions and approval (Built)
 
-Approval is built into the first CMS release, behind a **site-wide switch**. While the switch is **off**, every save goes live straight away; when a Super Admin turns it **on**, changes from users without approve permission wait for an approver. The CMS screens are the same in both modes.
+Built (Dec 2026); the APIs, tables and exact rules are in [`cms-guide.md`](./cms-guide.md), section 9. Approval is built into the first CMS release, behind a **site-wide switch**. While the switch is **off**, every save goes live straight away; when a Super Admin turns it **on**, changes from users without approve permission wait for an approver. The CMS screens are the same in both modes.
 
 ### 5.1 Saving
 
-- **No draft stage.** The editor fills in the form and clicks one button. With approval on it reads **"Send for approval"**; for a user who can approve (or while approval is off) it reads **"Publish"**.
+- **No separate "submit" step.** New pages start as drafts ([`cms-guide.md`](./cms-guide.md), section 8), and saving a page that isn't on the website never needs approval: approval guards only what goes live. The editor fills in the form and clicks one button. With approval on it reads **"Send for approval"**; for a user who can approve (or while approval is off) it reads **"Publish"**.
 - **Who may save:** a role with `content.<type>.edit` (`create` for a new item, `delete` to delete) for the item's department and the language.
+- **What `edit` covers (agreed 2026-12-09):** the whole page, including sections, links to other pages, featured and dates. Moving a page to another department needs `edit` with "All departments". Any CMS user can search page titles in link pickers. Hindi-only editors change only Hindi text. Details: [`cms-permissions.md`](./cms-permissions.md) §5.
 - **What happens on save:**
 
 | Approval switch | User can approve (`content.<type>.approve`, same department + language)? | Result |
@@ -234,7 +238,7 @@ Approval is built into the first CMS release, behind a **site-wide switch**. Whi
 
 - Every change that goes live becomes a new **version** of the item. The **last 5 versions** of each item are kept; older ones are dropped.
 - The CMS can list them, show any one in full, and restore one. Restoring saves that old copy as a new change (through approval if it's on); it doesn't rewind the history.
-- **Two people editing the same item:** the save sends the version number it started from. If someone else's change went live in between, the save is refused (409) and the CMS asks the editor to reload.
+- **Two people editing the same item:** the save sends the `updatedAt` it started from (`expectedUpdatedAt`). If someone else's change went live in between, the save is refused (409) and the CMS asks the editor to reload.
 
 ### 5.3 The approval switch
 

@@ -17,7 +17,10 @@ Node 24 on this Mac is keg-only Homebrew: prefix commands with `PATH=/opt/homebr
 - **`docs/backend/` holds verbatim copies of the backend's docs.** Never edit them. When the backend changes, copy them again and update the source commit in `docs/backend/README.md`. Corrections go to Sharmila.
 - **The backend docs are the source of truth for flows and messages:**
   - `docs/backend/cms-access-and-workflow.md`: login, tokens, roles, departments, approval, and screens A–H
-  - `docs/backend/cms-guide.md`: the content model and what the CMS must support
+  - `docs/backend/cms-guide.md`: the content model and what the CMS must support; §6–10 are the content APIs (reading, saving, create/publish/delete, versions and approval, menus, site settings and tags)
+  - `docs/backend/cms-permissions.md`: every permission, what it allows, and the code rules for what `edit` covers
+  - `docs/backend/media-storage-implementation.md`: media uploads, storage and variants
+  - `docs/backend/frontend-api-guide.md`: the public API the website reads (reference only: what the CMS's changes look like on the site)
 - **Cite their section when you implement a rule**, e.g. `// cms-access-and-workflow.md §3 E: one refresh at a time`. Use the wording they give for user-facing messages.
 
 ## Requirements carried over from the Payload CMS

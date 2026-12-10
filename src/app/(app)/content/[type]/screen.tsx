@@ -90,9 +90,11 @@ function ItemList({ type, name, canDelete }: { type: string; name: string; canDe
   // Read once per visit: "3 hours ago" doesn't need to tick.
   const [now] = useState(() => Date.now())
 
+  // A new page or tab is a step Back can undo, and starts at the top; a
+  // filter replaces the URL and leaves the filters where they are on screen.
   const go = (change: Partial<ContentListState>, mode: 'push' | 'replace' = 'replace') => {
     const url = `${pathname}${listStateToSearch(changeListState(state, change))}`
-    if (mode === 'push') router.push(url, { scroll: false })
+    if (mode === 'push') router.push(url)
     else router.replace(url, { scroll: false })
   }
 

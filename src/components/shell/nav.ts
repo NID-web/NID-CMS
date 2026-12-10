@@ -1,6 +1,7 @@
 import ApartmentOutlined from '@mui/icons-material/ApartmentOutlined'
 import DashboardOutlined from '@mui/icons-material/DashboardOutlined'
 import GroupOutlined from '@mui/icons-material/GroupOutlined'
+import PhotoLibraryOutlined from '@mui/icons-material/PhotoLibraryOutlined'
 import ShieldOutlined from '@mui/icons-material/ShieldOutlined'
 import type SvgIcon from '@mui/material/SvgIcon'
 import type { Me } from '@/lib/api/client'
@@ -22,6 +23,8 @@ export interface NavItem {
 // every call.
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Dashboard', href: '/', icon: DashboardOutlined, group: 'main' },
+  // cms-permissions.md: browsing the library needs only a CMS login.
+  { label: 'Media', href: '/media', icon: PhotoLibraryOutlined, group: 'main' },
   {
     label: 'Users',
     href: '/users',

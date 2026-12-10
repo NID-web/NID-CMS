@@ -51,6 +51,18 @@ The backend must also be reachable over HTTPS from Vercel's servers.
 
 The backend allows 100 requests a minute (`THROTTLE_LIMIT` per `THROTTLE_TTL_SECONDS`). Calls with a valid access token are counted **per user**, so editors no longer share one limit even though every CMS request reaches the backend from Vercel's servers. Calls without one (login, refresh, invite links) are counted per address, and for the CMS that address is Vercel's, so those are shared; they are few. The CMS shows "Too many requests. Wait a minute and try again." on a 429.
 
+### Uploads larger than 4.5 MB (decide before launch)
+
+Uploads go through the CMS's own server like every other call, because the browser never holds a token. Vercel Functions accept request bodies up to **4.5 MB** by default (Vercel docs, "Functions limitations", checked 10 Dec 2026), and a bigger body is refused with 413 `FUNCTION_PAYLOAD_TOO_LARGE` before it reaches the CMS. The backend takes images up to 5 MB, PDFs up to 10 MB and videos up to 20 MB (`media-storage-implementation.md` §1). So on a default Vercel project, an image between 4.5 and 5 MB, a PDF over 4.5 MB, or almost any video can't be uploaded. The CMS then says "This file is too large for the CMS server to pass on. Try a smaller file."
+
+Locally there is no such limit: the proxy forwards the whole body (checked with a 12 MB file, stored byte for byte, and a 21 MB one, which got the backend's own 413).
+
+The ways out, to choose before launch:
+
+1. **Vercel's large request bodies (Public Beta): up to 20 MiB.** Needs a Pro or Enterprise plan, fluid compute, function memory set to Performance (4 GB) and `VERCEL_SUPPORT_LARGE_REQUEST_BODY=1`, then a redeploy. 20 MiB covers the backend's limits, though a 20 MB video plus the form around it is close to the edge. No code change.
+2. **Direct uploads to the backend with a one-time upload ticket.** The CMS's server would ask the backend for a short-lived ticket that allows one upload, and the browser would send the file straight to the backend with it. That needs a new backend API, and a decision that a single-use upload ticket in the browser is acceptable under the no-token rule (CLAUDE.md).
+3. **Host the CMS somewhere without the limit**, e.g. next to the backend.
+
 ### Refreshing after a reload
 
 The backend rotates the refresh token on every refresh and treats an old one coming back as theft, ending all of that user's sessions. A page reload at the wrong moment can lose the reply. The backend forgives that: a just-used refresh token gets a new pair for 10 seconds, unless a session of the user ended meanwhile (logout, password change). That lives in the backend, so it works whichever Vercel instance the retry reaches. The browser still runs one refresh at a time, across tabs too, and logout waits for a running refresh, as the backend asks (§3 E).
@@ -66,3 +78,4 @@ Links are `…/set-password#token=…`. Browsers never send what follows `#` to 
 3. Users → Get invite link: the link starts with `https://admin.nid.edu/set-password#token=`. If not, fix the backend's `CMS_BASE_URL`.
 4. Open the link in a private window and set a password, then log in as that user.
 5. In the browser's dev tools, Application → Cookies: `nid_at` and `nid_rt` are HttpOnly and Secure, and `nid_rt`'s path is `/api/auth`.
+6. Media → Upload a small image with alt text, then delete it. Try one just over 4.5 MB to see which upload limit applies (section 5).

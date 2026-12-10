@@ -144,12 +144,18 @@ export function createApiClient(deps: ApiClientDeps) {
   }
 
   async function send(input: string | Request, init?: RequestInit): Promise<Response> {
+    // A Request's body can be read once, so each attempt sends a copy.
+    return attemptOnce(() =>
+      input instanceof Request ? deps.fetch(input.clone()) : deps.fetch(input, init),
+    )
+  }
+
+  async function attemptOnce(attempt: () => Promise<Response>): Promise<Response> {
     try {
-      // A Request's body can be read once, so each attempt sends a copy.
-      return input instanceof Request
-        ? await deps.fetch(input.clone())
-        : await deps.fetch(input, init)
+      return await attempt()
     } catch (error) {
+      // The caller cancelled (an upload's Cancel button): not a network fault.
+      if (isAbort(error)) throw error
       throw new NetworkError(error)
     }
   }
@@ -180,18 +186,22 @@ export function createApiClient(deps: ApiClientDeps) {
   async function apiFetch(input: string | Request, init?: RequestInit): Promise<Response> {
     const path = pathnameOf(input instanceof Request ? input.url : input)
     if (NO_REFRESH_PATHS.has(path)) return send(input, init)
+    return withSession(() => send(input, init))
+  }
 
+  /** The session rules around one request: refresh before or after it, never two at once. */
+  async function withSession(sendOnce: () => Promise<Response>): Promise<Response> {
     const expiry = deps.readAccessExpiry()
     if (expiry !== null && expiry - deps.now() < REFRESH_MARGIN_MS) {
       if ((await refreshOnce(expiry)) === 'ended') endSession()
     }
 
     const seen = deps.readAccessExpiry()
-    let res = await send(input, init)
+    let res = await sendOnce()
     if (res.status === 401) {
       // §3 E: refresh once, retry once. A second 401 goes back to the caller.
       if ((await refreshOnce(seen)) === 'ended') endSession()
-      res = await send(input, init)
+      res = await sendOnce()
     }
     if (res.status === 403) return forbidden(res)
     return res
@@ -208,6 +218,15 @@ export function createApiClient(deps: ApiClientDeps) {
   return {
     fetch: apiFetch,
     json,
+    /**
+     * apiFetch for a request fetch can't make, such as an upload that reports
+     * its progress (XMLHttpRequest). `attempt` sends it once and is called
+     * again for the retry after a refresh. It may reject with an AbortError
+     * when the caller cancels; any other rejection becomes a NetworkError.
+     */
+    send(attempt: () => Promise<Response>): Promise<Response> {
+      return withSession(() => attemptOnce(attempt))
+    },
     /**
      * Runs `task` once no refresh is running in any tab, holding the refresh
      * lock meanwhile, so none starts. For a logout: run alongside a refresh,
@@ -227,6 +246,10 @@ export function createApiClient(deps: ApiClientDeps) {
 export type ApiClient = ReturnType<typeof createApiClient>
 
 function noop() {}
+
+function isAbort(error: unknown): boolean {
+  return error instanceof DOMException && error.name === 'AbortError'
+}
 
 function pathnameOf(url: string): string {
   return new URL(url, 'http://cms.invalid').pathname

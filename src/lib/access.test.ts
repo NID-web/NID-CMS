@@ -42,22 +42,29 @@ describe('can', () => {
 describe('navItemsFor', () => {
   const labels = (user: Me) => navItemsFor(user).map((item) => item.label)
 
-  it('shows Users and Roles only with their permissions; Departments to everyone', () => {
-    expect(labels(me({ permissions: ['content.news.view'] }))).toEqual(['Dashboard', 'Departments'])
+  it('shows Users and Roles only with their permissions; Media and Departments to everyone', () => {
+    expect(labels(me({ permissions: ['content.news.view'] }))).toEqual([
+      'Dashboard',
+      'Media',
+      'Departments',
+    ])
     // users.manage may read roles, as the backend allows GET /cms/roles for it.
     expect(labels(me({ permissions: ['users.manage'] }))).toEqual([
       'Dashboard',
+      'Media',
       'Users',
       'Roles',
       'Departments',
     ])
     expect(labels(me({ permissions: ['roles.manage'] }))).toEqual([
       'Dashboard',
+      'Media',
       'Roles',
       'Departments',
     ])
     expect(labels(me({ isSuperAdmin: true }))).toEqual([
       'Dashboard',
+      'Media',
       'Users',
       'Roles',
       'Departments',

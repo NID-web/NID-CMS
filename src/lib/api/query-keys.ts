@@ -11,3 +11,6 @@ export const LANGUAGES_KEY = ['cms', 'languages'] as const
 // with every create, delete and restore, which invalidate this key.
 export const CONTENT_TYPES_KEY = ['cms', 'content-types'] as const
 export const CONTENT_ITEMS_KEY = ['cms', 'content-items'] as const
+// The library, its pages and each file's detail. An upload, an edit or a
+// delete invalidates all of them, since one file shows in all.
+export const MEDIA_KEY = ['cms', 'media'] as const

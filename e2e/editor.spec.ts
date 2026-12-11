@@ -103,6 +103,33 @@ test('Save waits for a change, sends the whole page, and starts again from what 
   await expect(saveButton(page)).toBeDisabled()
 })
 
+test('the rich-text toolbar writes what x-website renders: a numbered list as <ol><li>', async ({
+  page,
+}) => {
+  const backend = await editorBackend(page)
+  backend.onSave(() => ({ status: 200, body: { ...ITEM, updatedAt: '2026-12-11T09:00:00.000Z' } }))
+  await page.goto(URL)
+  const toolbar = page.getByRole('group', { name: 'Eligibility: formatting' })
+  await expect(toolbar.getByRole('button')).toHaveText(['', '', '', ''])
+  await expect(toolbar.getByRole('button', { name: 'Numbered list' })).toBeVisible()
+  await expect(toolbar.getByRole('button', { name: /link/i })).toHaveCount(0)
+
+  const eligibility = page.getByRole('textbox', { name: 'Eligibility' })
+  await eligibility.click()
+  await page.keyboard.press('ControlOrMeta+a')
+  await page.keyboard.type('Pass 10+2')
+  await toolbar.getByRole('button', { name: 'Numbered list' }).click()
+  await page.keyboard.press('End')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('Qualify in the DAT')
+  await saveButton(page).click()
+
+  await expect(page.getByText('Saved.')).toBeVisible()
+  expect(backend.saves[0].fields?.eligibility).toBe(
+    '<ol><li>Pass 10+2</li><li>Qualify in the DAT</li></ol>',
+  )
+})
+
 test('409 CONTENT_CHANGED says who saved and when, and Reload loads their version', async ({
   page,
 }) => {

@@ -3,6 +3,7 @@
 import FormatBold from '@mui/icons-material/FormatBold'
 import FormatItalic from '@mui/icons-material/FormatItalic'
 import FormatListBulleted from '@mui/icons-material/FormatListBulleted'
+import FormatListNumbered from '@mui/icons-material/FormatListNumbered'
 import Box from '@mui/material/Box'
 import FormHelperText from '@mui/material/FormHelperText'
 import FormLabel from '@mui/material/FormLabel'
@@ -102,6 +103,7 @@ function Rich({
       bold: e?.isActive('bold') ?? false,
       italic: e?.isActive('italic') ?? false,
       list: e?.isActive('bulletList') ?? false,
+      numbered: e?.isActive('orderedList') ?? false,
     }),
   })
 
@@ -156,6 +158,14 @@ function Rich({
             >
               <FormatListBulleted fontSize="small" />
             </ToggleButton>
+            <ToggleButton
+              value="numbered"
+              selected={active?.numbered}
+              aria-label="Numbered list"
+              onClick={() => editor?.chain().focus().toggleOrderedList().run()}
+            >
+              <FormatListNumbered fontSize="small" />
+            </ToggleButton>
           </ToggleButtonGroup>
         )}
         <Box
@@ -169,8 +179,8 @@ function Rich({
               color: readOnly ? 'text.secondary' : 'text.primary',
             },
             '& .ProseMirror p': { m: 0 },
-            '& .ProseMirror p + p, & .ProseMirror p + ul, & .ProseMirror ul + p': { mt: 1.5 },
-            '& .ProseMirror ul': { my: 0, pl: 3 },
+            '& .ProseMirror ul, & .ProseMirror ol': { my: 0, pl: 3 },
+            '& .ProseMirror > * + *': { mt: 1.5 },
           }}
         >
           <EditorContent editor={editor} />

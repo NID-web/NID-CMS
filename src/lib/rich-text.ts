@@ -5,13 +5,14 @@
 // docs/PHASE2-NOTES.md §7): no <p> wrapper, paragraphs split by a blank line,
 // <strong> and <em> inline, a list as <ul><li>…</li></ul>, "&" written raw and
 // only "<" and ">" escaped (the backend's cleanRichText turns its sanitiser's
-// "&amp;" back into "&"). cms-guide.md §7.4 allows more (<p> <br> <ol> <a>),
-// and x-website renders only some of it, so the editor offers bold, italic and
-// bullet lists and nothing else.
+// "&amp;" back into "&"). cms-guide.md §7.4 allows more (<p> <br> <a>), but
+// x-website keeps <strong>, <em>, <ul>, <ol> and <li> and drops the rest
+// (links included), so the editor offers exactly those: bold, italic,
+// bulleted and numbered lists.
 //
 // The rule that matters most: text the editor didn't change is sent back as
 // it was loaded. The editor never rewrites a text on load; and a text this
-// format can't write back character for character (an <a>, a <p>, an <ol>)
+// format can't write back character for character (an <a>, a <p>, a <br>)
 // isn't put in the rich editor at all (`toRichDoc` returns null), so an edit
 // to one word can never rewrite the rest of it.
 
@@ -31,14 +32,16 @@ export interface RichListItem {
   type: 'listItem'
   content: RichParagraph[]
 }
-export interface RichBulletList {
-  type: 'bulletList'
+export interface RichList {
+  type: 'bulletList' | 'orderedList'
   content: RichListItem[]
 }
 export interface RichDoc {
   type: 'doc'
-  content: (RichParagraph | RichBulletList)[]
+  content: (RichParagraph | RichList)[]
 }
+
+const LIST_TAG: Record<RichList['type'], string> = { bulletList: 'ul', orderedList: 'ol' }
 
 const TAG_OF: Record<RichMark['type'], string> = { bold: 'strong', italic: 'em' }
 // Marks open in this order, so bold-italic text is written
@@ -53,14 +56,18 @@ const decodeText = (text: string) => text.replace(/&lt;/g, '<').replace(/&gt;/g,
 /** The editor's document as the stored string. An empty document is "". */
 export function fromRichDoc(doc: RichDoc): string {
   const blocks = doc.content
-    .map((block) =>
-      block.type === 'bulletList'
-        ? `<ul>${block.content.map((item) => `<li>${item.content.map(inline).join(' ')}</li>`).join('')}</ul>`
-        : inline(block),
-    )
+    .map((block) => (block.type === 'paragraph' ? inline(block) : list(block)))
     // An empty paragraph (an Enter left behind) isn't a paragraph on the site.
     .filter((html) => html.trim() !== '')
   return blocks.join(PARAGRAPH_BREAK)
+}
+
+// A numbered list's `start` (TipTap sets one when "3. " starts a list) isn't
+// written: x-website numbers every list from 1.
+function list(block: RichList): string {
+  const tag = LIST_TAG[block.type]
+  const items = block.content.map((item) => `<li>${item.content.map(inline).join(' ')}</li>`)
+  return `<${tag}>${items.join('')}</${tag}>`
 }
 
 function inline(paragraph: RichParagraph): string {
@@ -96,7 +103,7 @@ const TOKEN = /<(\/?)(strong|em|ul|li)>|<[^>]*>|[^<]+/g
 function parse(html: string): RichDoc | null {
   const content: RichDoc['content'] = []
   for (const chunk of html.split(PARAGRAPH_BREAK)) {
-    if (chunk.startsWith('<ul>')) {
+    if (chunk.startsWith('<ul>') || chunk.startsWith('<ol>')) {
       const list = parseList(chunk)
       if (!list) return null
       content.push(list)
@@ -109,16 +116,16 @@ function parse(html: string): RichDoc | null {
   return { type: 'doc', content: content.length ? content : [{ type: 'paragraph' }] }
 }
 
-function parseList(chunk: string): RichBulletList | null {
-  const match = /^<ul>((?:<li>.*?<\/li>)+)<\/ul>$/s.exec(chunk)
+function parseList(chunk: string): RichList | null {
+  const match = /^<(ul|ol)>((?:<li>.*?<\/li>)+)<\/\1>$/s.exec(chunk)
   if (!match) return null
   const items: RichListItem[] = []
-  for (const [, body] of match[1].matchAll(/<li>(.*?)<\/li>/gs)) {
+  for (const [, body] of match[2].matchAll(/<li>(.*?)<\/li>/gs)) {
     const paragraph = parseInline(body)
     if (!paragraph) return null
     items.push({ type: 'listItem', content: [paragraph] })
   }
-  return { type: 'bulletList', content: items }
+  return { type: match[1] === 'ol' ? 'orderedList' : 'bulletList', content: items }
 }
 
 function parseInline(chunk: string): RichParagraph | null {

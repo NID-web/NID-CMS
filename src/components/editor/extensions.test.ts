@@ -17,6 +17,7 @@ describe('the editor schema', () => {
     'One.\n\nTwo with <em>italic</em>.',
     '<ul><li><strong>Student Exchange:</strong> a semester.</li><li>Faculty exchange</li></ul>',
     'Intro.\n\n<ul><li>One</li></ul>\n\nOutro.',
+    '<ol><li>First</li><li><em>Second</em></li></ol>',
     '',
   ])('takes %j and gives it back unchanged', (html) => {
     const doc = toRichDoc(html) as RichDoc
@@ -25,12 +26,13 @@ describe('the editor schema', () => {
     expect(fromRichDoc(node.toJSON() as RichDoc)).toBe(html)
   })
 
-  it('offers only paragraphs, bulleted lists, bold and italic', () => {
+  it('offers only what x-website renders: paragraphs, both kinds of list, bold and italic', () => {
     expect(Object.keys(schema.marks).sort()).toEqual(['bold', 'italic'])
     expect(Object.keys(schema.nodes).sort()).toEqual([
       'bulletList',
       'doc',
       'listItem',
+      'orderedList',
       'paragraph',
       'text',
     ])

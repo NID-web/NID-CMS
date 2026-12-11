@@ -27,7 +27,7 @@ Node 24 on this Mac is keg-only Homebrew: prefix commands with `PATH=/opt/homebr
 
 These come from what x-website renders, not from Payload, so they bind the Phase 2 content editor (details and reasons in `docs/archive/payload-knowledge.md`):
 
-- **TEXT blocks are inline HTML: `<strong>` and `<em>` only, no `<p>`, paragraphs split by a blank line.** x-website strips every other tag. An editor that offers links, lists or headings lets people write formatting that vanishes from the site without a word.
+- **TEXT blocks and long-text fields are HTML with `<strong>`, `<em>`, `<ul>`, `<ol>` and `<li>` only, no `<p>`, paragraphs split by a blank line.** x-website keeps exactly those tags and drops every other one, links included. An editor that offers links, headings or anything else lets people write formatting that vanishes from the site without a word. (This replaces the archive's "`<strong>` and `<em>` only": the real content and x-website both use lists. The format is in `docs/PHASE2-NOTES.md` §7.)
 - **Editor rules:** every section needs a title, no arrows in link labels, at most 3 featured news items, alt text required at upload.
 - **Some pages read blocks by position** (`campuses` About: 5 blocks, `directors-message` Message: 8, the first TEXT block is the standfirst). Changing the count makes the site fall back to built-in copy, silently.
 

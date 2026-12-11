@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { cms, unwrap } from '@/lib/api/client'
-import { CONTENT_ITEMS_KEY, CONTENT_TYPES_KEY } from '@/lib/api/query-keys'
+import { CONTENT_ITEMS_KEY, CONTENT_TYPES_KEY, TAGS_KEY } from '@/lib/api/query-keys'
 import { toListQuery, type ContentListState } from '@/lib/content-list'
 
 /**
@@ -59,7 +59,7 @@ export function useContentForm(type: string) {
 /** Tag groups with their tags, for the tag picker (§7.1). */
 export function useTagGroups() {
   return useQuery({
-    queryKey: ['cms', 'tags'],
+    queryKey: TAGS_KEY,
     queryFn: () => unwrap(cms.GET('/cms/tags')),
     staleTime: 5 * 60_000,
   })

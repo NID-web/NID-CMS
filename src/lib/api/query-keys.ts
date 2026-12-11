@@ -19,3 +19,10 @@ export const MEDIA_KEY = ['cms', 'media'] as const
 export const APPROVALS_KEY = ['cms', 'approvals'] as const
 // The approval switch (§9.3), read by every editor's button labels via `can`.
 export const APPROVAL_SETTING_KEY = ['cms', 'settings', 'approval'] as const
+// cms-guide.md §10: menus, site settings (settings, contacts, themes) and
+// the managed tag groups. The page form's tag picker reads TAGS_KEY (GET
+// /cms/tags), so a change to tags invalidates both.
+export const MENUS_KEY = ['cms', 'menus'] as const
+export const SITE_KEY = ['cms', 'site'] as const
+export const TAG_GROUPS_KEY = ['cms', 'tag-groups'] as const
+export const TAGS_KEY = ['cms', 'tags'] as const

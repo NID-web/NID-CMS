@@ -70,10 +70,22 @@ describe('navItemsFor', () => {
       'Dashboard',
       'Media',
       'Approvals',
+      'Menus',
+      'Site',
+      'Tags',
       'Users',
       'Roles',
       'Departments',
       'Approval setting',
     ])
+  })
+
+  it('shows Menus, Site and Tags each with its own permission (cms-guide.md §10)', () => {
+    const admin = (permissions: string[]) =>
+      labels(me({ permissions })).filter((l) => ['Menus', 'Site', 'Tags'].includes(l))
+    expect(admin(['navigation.manage'])).toEqual(['Menus'])
+    expect(admin(['site.manage'])).toEqual(['Site'])
+    expect(admin(['taxonomies.manage'])).toEqual(['Tags'])
+    expect(admin(['content.news.edit'])).toEqual([])
   })
 })

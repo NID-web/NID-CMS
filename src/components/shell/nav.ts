@@ -1,10 +1,13 @@
+import AccountTreeOutlined from '@mui/icons-material/AccountTreeOutlined'
 import ApartmentOutlined from '@mui/icons-material/ApartmentOutlined'
 import FactCheckOutlined from '@mui/icons-material/FactCheckOutlined'
 import ToggleOnOutlined from '@mui/icons-material/ToggleOnOutlined'
 import DashboardOutlined from '@mui/icons-material/DashboardOutlined'
 import GroupOutlined from '@mui/icons-material/GroupOutlined'
+import LocalOfferOutlined from '@mui/icons-material/LocalOfferOutlined'
 import PhotoLibraryOutlined from '@mui/icons-material/PhotoLibraryOutlined'
 import ShieldOutlined from '@mui/icons-material/ShieldOutlined'
+import TuneOutlined from '@mui/icons-material/TuneOutlined'
 import type SvgIcon from '@mui/material/SvgIcon'
 import type { Me } from '@/lib/api/client'
 import { can, type AnyPermission } from '@/lib/access'
@@ -38,6 +41,23 @@ export const NAV_ITEMS: readonly NavItem[] = [
     icon: FactCheckOutlined,
     group: 'main',
     approvalBadges: true,
+  },
+  // cms-guide.md §10: the screens for what isn't a page, each behind its own
+  // permission (today only Web Admin and Super Admin have them).
+  {
+    label: 'Menus',
+    href: '/menus',
+    icon: AccountTreeOutlined,
+    permission: 'navigation.manage',
+    group: 'admin',
+  },
+  { label: 'Site', href: '/site', icon: TuneOutlined, permission: 'site.manage', group: 'admin' },
+  {
+    label: 'Tags',
+    href: '/tags',
+    icon: LocalOfferOutlined,
+    permission: 'taxonomies.manage',
+    group: 'admin',
   },
   {
     label: 'Users',

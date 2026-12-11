@@ -274,16 +274,17 @@ No email yet; when email is added it sends the same events.
 
 ---
 
-## 6. Hindi and other languages (Planned)
+## 6. Hindi (Built)
 
-- Every content item can have Hindi text, **stored in the database**.
-- **English stays where it is** (existing columns). Other languages are stored in one `translations` table (table + row + field + language → text).
+- **English and Hindi only** (decided 2026-12-10); no other language will be added.
+- Every content item can have Hindi text, **stored in the database**: a **Hindi column next to each English text column** (e.g. `title` / `title_hi`). Design and the full column list: [`cms-guide.md`](./cms-guide.md), section 11.
 - Shared, not translated: slug, dates, status, images/files, links between items, tags, featured, order.
-- Translated: titles, summaries, section text, link labels, alt text, SEO, type-specific text fields, menu labels, tag names, site settings.
-- **Website:** asks with a language option (e.g. `?lang=hi`); an empty Hindi field **falls back to English**.
-- **CMS:** each form has **English | हिन्दी** tabs.
-- If English changes after Hindi was last updated, the CMS flags **"Hindi may be out of date"**.
-- Designed for **many languages**: adding one (e.g. Gujarati) is a data row, not a schema change.
+- Translated: titles, summaries, section text, link labels, alt text, SEO, type-specific text fields, tag names, text site settings. Menu items show the page title, so they show the Hindi title.
+- **Website:** asks with `?lang=hi`; an empty Hindi text **falls back to English**.
+- **CMS:** the edit form shows a Hindi box under each English text; each person changes only the language their role allows.
+- If English changes after Hindi was last updated, the CMS flags the page **"Hindi may be out of date"**; the page list can filter on "Hindi missing" and "Hindi out of date".
+- **Approval:** a change waits for an approver of every language it changes (a Hindi-only change: a Hindi approver).
+- NID's Hindi documents are imported with `prisma/import-hindi.ts` (one file per page in `prisma/content/hi/`).
 
 ---
 

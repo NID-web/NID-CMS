@@ -55,17 +55,17 @@ Every content permission works **only for the departments and languages of the s
 | Type key | Name | Type key | Name |
 |---|---|---|---|
 | `academic_faculty` | Faculty | `news` | News |
-| `campus` | Campus | `notification` | Notification |
-| `collaboration` | Collaboration | `partner` | Partner |
-| `convocation` | Convocation | `person` | Person |
-| `discipline` | Discipline | `programme` | Programme |
-| `event` | Event | `regulatory_document` | Regulatory Document |
-| `event_theme` | Event Theme | `research_center` | Research Center |
-| `faq` | FAQ | `service_centre` | Service & Centre |
-| `job` | Job | `static` | Static Page (Home, About, RTI…) |
-| `lab_and_facilities` | Workshop, Lab & Facility | `student_award` | Student Award |
-| `library_resource` | Library Resource | `student_work` | Student Work |
-| | | `workshop` | Workshop |
+| `book` | Book | `notification` | Notification |
+| `campus` | Campus | `partner` | Partner |
+| `collaboration` | Collaboration | `person` | Person |
+| `convocation` | Convocation | `programme` | Programme |
+| `discipline` | Discipline | `regulatory_document` | Regulatory Document |
+| `event` | Event | `research_center` | Research Center |
+| `event_theme` | Event Theme | `service_centre` | Service & Centre |
+| `faq` | FAQ | `static` | Static Page (Home, About, RTI…) |
+| `job` | Job | `student_award` | Student Award |
+| `lab_and_facilities` | Workshop, Lab & Facility | `student_work` | Student Work |
+| `library_resource` | Library Resource | `workshop` | Workshop |
 
 ---
 
@@ -93,12 +93,12 @@ These ignore departments and languages. A role either has them or not.
 
 ## 5. Code rules: what `edit` covers (agreed 2026-12-09)
 
-These are decided in code, so NID can't change them from the CMS. Rules 1–3 are built (Phase B); rule 4 comes with Hindi (Phase F).
+These are decided in code, so NID can't change them from the CMS. Rules 1–3 are built (Phase B); rule 4 is built (Phase F).
 
 1. **One `edit` permission covers the whole page.** That includes text, hero, thumbnail, the type's own fields, facts, contacts, SEO, tags, **adding, reordering, switching off and removing sections**, **links to other pages** (programme → disciplines, person → faculty…), featured, order, and publish and expiry dates. It is not split into "text only" and "structure". Approval (Phase D) is the safety net for bigger changes.
 2. **Moving a page to another department** needs `edit` for that type with **"All departments"** (in practice: Web Content Admin and Super Admin). Department editors can't give a page away or pull one into their own department.
 3. **Pickers for linking:** any logged-in CMS user can search page **titles** of any type to pick them as links (read-only, like browsing the media library). The link is saved on the page the user is allowed to edit. Opening the full page still needs that type's permission.
-4. **Language editors:** a user whose `edit` covers only Hindi (not English) can change only the Hindi text, not the structure (sections, links, featured, dates, department). Phase F.
+4. **Language editors:** `edit` for English covers the page itself (English text and the structure: sections, links, images, featured, dates, tags, department); `edit` for Hindi covers its Hindi text. The backend compares each save with the page as it is now: changing a part the user's languages don't cover gives 403. So a Hindi-only editor changes only Hindi text, and an English-only editor can't change Hindi. Approving works the same way: a waiting change needs `approve` for every language it touches. Built (Phase F, [`cms-guide.md`](./cms-guide.md) section 11).
 5. **Slug (URL) changes:** not allowed for anyone yet. Still to decide (redirect or warning).
 
 ---

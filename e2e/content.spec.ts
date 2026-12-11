@@ -10,8 +10,10 @@ type Item = Schemas['CmsContentListItemDto']
 const can = (overrides: Partial<Schemas['ContentCanDto']> = {}): Schemas['ContentCanDto'] => ({
   create: true,
   edit: true,
+  editHindi: true,
   delete: true,
   approve: true,
+  approveHindi: true,
   publishDirectly: true,
   ...overrides,
 })
@@ -39,6 +41,8 @@ const NEWS: Item[] = Array.from({ length: 30 }, (_, i) => ({
   updatedBy: { id: 1, name: 'Asha Rao' },
   canEdit: true,
   canDelete: true,
+  hasHindi: false,
+  hindiOutOfDate: false,
 }))
 
 const DELETED: Item[] = [

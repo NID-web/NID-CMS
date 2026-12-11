@@ -1271,9 +1271,9 @@ export interface components {
             id: string;
             /** @description Resolved, servable URL for this media file. */
             url: string;
-            altText?: Record<string, never> | null;
-            title?: Record<string, never> | null;
-            caption?: Record<string, never> | null;
+            altText?: string | null;
+            title?: string | null;
+            caption?: string | null;
             mimeType: string;
             /**
              * @description Images only: width in pixels. Null for videos, PDFs and images not measured yet.
@@ -1293,12 +1293,12 @@ export interface components {
             name: string;
         };
         SeoMetaDto: {
-            metaTitle?: Record<string, never> | null;
-            metaDescription?: Record<string, never> | null;
-            keywords?: Record<string, never> | null;
-            canonicalUrl?: Record<string, never> | null;
-            ogTitle?: Record<string, never> | null;
-            ogDescription?: Record<string, never> | null;
+            metaTitle?: string | null;
+            metaDescription?: string | null;
+            keywords?: string | null;
+            canonicalUrl?: string | null;
+            ogTitle?: string | null;
+            ogDescription?: string | null;
             ogImage?: components["schemas"]["MediaRefDto"] | null;
             isIndexed: boolean;
             isFollowed: boolean;
@@ -1309,7 +1309,7 @@ export interface components {
             type: "EMAIL" | "PHONE";
             value: string;
             /** @description Who this email/phone belongs to (e.g. "Jitendra Singh Rajput, Dean") - free text, not a Person link. */
-            personName?: Record<string, never> | null;
+            personName?: string | null;
         };
         FactDto: {
             /** @example Established */
@@ -1320,8 +1320,9 @@ export interface components {
         CardEventDateDto: {
             /** Format: date-time */
             startDate: string;
-            endDate?: Record<string, never> | null;
-            venue?: Record<string, never> | null;
+            /** Format: date-time */
+            endDate?: string | null;
+            venue?: string | null;
         };
         PersonPositionDto: {
             /** @example Director */
@@ -1357,14 +1358,21 @@ export interface components {
             /** @example Italy */
             country?: string | null;
         };
+        BookCardDetailDto: {
+            /** @example Susannah Shaw */
+            author?: string | null;
+            /** @example Animation & Film */
+            discipline?: string | null;
+        };
         CardRefDto: {
             id: number;
             slug: string;
             title: string;
-            heroText?: Record<string, never> | null;
+            heroText?: string | null;
             thumbnail?: components["schemas"]["MediaRefDto"] | null;
             contentType: components["schemas"]["ContentTypeRefDto"];
-            publishedAt?: Record<string, never> | null;
+            /** Format: date-time */
+            publishedAt?: string | null;
             /** @description Event cards only: when the event runs, earliest first (several entries if it runs on several dates). Null for every other content type. */
             eventDates?: components["schemas"]["CardEventDateDto"][] | null;
             /** @description Person cards only: formal positions with their dates, earliest first (e.g. a past director's tenure). Null for every other content type. */
@@ -1380,22 +1388,24 @@ export interface components {
             campuses?: components["schemas"]["CardLinkDto"][] | null;
             /** @description Partner cards only: region, city and country, for grouping the partner directory by region. Null for every other content type. */
             location?: components["schemas"]["PartnerLocationDto"] | null;
+            /** @description Book cards only: author and discipline (the title is `title`). Null for every other content type. */
+            book?: components["schemas"]["BookCardDetailDto"] | null;
         };
         SectionContentBlockDto: {
             id: number;
             /** @enum {string} */
             blockType: "TEXT" | "IMAGE" | "VIDEO" | "CONTENT_REFERENCE" | "LINK";
             orderIndex: number;
-            text?: Record<string, never> | null;
+            text?: string | null;
             media?: components["schemas"]["MediaRefDto"] | null;
             /** @description Populated for CONTENT_REFERENCE blocks, and for LINK blocks that target a page (contentItemId set). Null when the referenced item is no longer publicly visible. */
             referencedItem?: components["schemas"]["CardRefDto"] | null;
             /** @description LINK blocks only, targetType "external" - an absolute URL. A LINK targeting a page or a document uses referencedItem / media instead; the link label is `text` in every case. */
-            url?: Record<string, never> | null;
+            url?: string | null;
         };
         SectionDto: {
             id: number;
-            title?: Record<string, never> | null;
+            title?: string | null;
             orderIndex: number;
             /** @enum {string} */
             type: "SPECIFIC" | "STRUCTURED";
@@ -1426,16 +1436,26 @@ export interface components {
         ContentDetailResponseDto: {
             id: number;
             slug: string;
+            /**
+             * @description The language asked for (?lang=). With hi, texts without a Hindi version stay English.
+             * @enum {string}
+             */
+            language: "en" | "hi";
+            /** @description Whether the page has any Hindi text. False = ?lang=hi shows it all in English. */
+            hasTranslation: boolean;
             title: string;
-            heroText?: Record<string, never> | null;
+            heroText?: string | null;
             contentType: components["schemas"]["ContentTypeRefDto"];
             thumbnail?: components["schemas"]["MediaRefDto"] | null;
             /** @description The page's hero images, distinct from thumbnail - 0 renders nothing, 1 renders static, >1 renders as a slider (per design/tokens/content-model.ts in x-website). Sourced from hero_section_configs/hero_section_media when set (ordered by sequence_order), else falls back to the single content_item_media row tagged BANNER. */
             hero: components["schemas"]["MediaRefDto"][];
-            publishedAt?: Record<string, never> | null;
+            /** Format: date-time */
+            publishedAt?: string | null;
             template?: components["schemas"]["TemplateRefDto"] | null;
             /** @description Type-specific fields from this content type's own detail table (e.g. campus.address, programme.duration). Shape depends on contentType.key and is intentionally left as a free-form object here - the per-type detail tables are still evolving (see docs/database-schema.md); a strongly-typed DTO per content type can replace this once they settle. Null for content types with no detail table (e.g. 'static'). */
-            detail?: Record<string, never> | null;
+            detail?: {
+                [key: string]: unknown;
+            } | null;
             seo?: components["schemas"]["SeoMetaDto"] | null;
             /** @description Contact details specific to this content item (e.g. a campus's office email/phone) - distinct from sitewide contact_details. */
             contacts: components["schemas"]["ContactRefDto"][];
@@ -1475,7 +1495,7 @@ export interface components {
             /** @description Partner name - also the logo alt text. */
             name: string;
             logo?: components["schemas"]["MediaRefDto"] | null;
-            websiteUrl?: Record<string, never> | null;
+            websiteUrl?: string | null;
         };
         ContactDetailDto: {
             id: number;
@@ -1487,11 +1507,13 @@ export interface components {
         };
         SiteSettingDto: {
             key: string;
-            group?: Record<string, never> | null;
+            group?: string | null;
             /** @enum {string} */
             valueType: "STRING" | "NUMBER" | "BOOLEAN" | "JSON";
             /** @description The setting value coerced to its declared valueType (string/number/boolean/parsed JSON). */
-            value: Record<string, never>;
+            value: string | number | boolean | {
+                [key: string]: unknown;
+            } | unknown[];
         };
         ThemeMotifDto: {
             /**
@@ -1507,7 +1529,7 @@ export interface components {
             name: string;
             /** @description On = sent to the website. The public APIs only return themes that are on; how the website uses them is its own choice. */
             isActive: boolean;
-            description?: Record<string, never> | null;
+            description?: string | null;
             colour1: string;
             colour2: string;
             colour3: string;
@@ -1522,6 +1544,14 @@ export interface components {
             settings: components["schemas"]["SiteSettingDto"][];
             /** @description The themes that are on (same list as GET /public/themes). How the website uses them is its own choice. */
             themes: components["schemas"]["ThemeDto"][];
+            /**
+             * @description The site's languages, for a language switch. Ask any website API for Hindi with ?lang=hi.
+             * @example [
+             *       "en",
+             *       "hi"
+             *     ]
+             */
+            languages: string[];
         };
         LoginDto: {
             /** @example editor@nid.edu */
@@ -1769,12 +1799,16 @@ export interface components {
              * @example Students at work in the ceramics studio
              */
             altText?: string;
+            /** @description Hindi alt text (docs/cms-guide.md, 11). Left out = unchanged; null or "" = no Hindi. */
+            altTextHi?: string | null;
             /**
              * @description Required for PDFs (the link text the website shows). Optional for images and videos.
              * @example Tender notice: Hostel renovation 2026
              */
             title?: string;
             caption?: string;
+            /** @description Hindi caption. Left out = unchanged; null or "" = no Hindi. */
+            captionHi?: string | null;
             /** @example Photo: NID Photography Lab */
             credit?: string;
             /**
@@ -1823,6 +1857,10 @@ export interface components {
             title?: string | null;
             altText?: string | null;
             caption?: string | null;
+            /** @description Hindi. */
+            altTextHi?: string | null;
+            /** @description Hindi. */
+            captionHi?: string | null;
             credit?: string | null;
             /** @description Null = not set (centre). */
             focal?: components["schemas"]["FocalPointDto"] | null;
@@ -1874,6 +1912,10 @@ export interface components {
             title?: string | null;
             altText?: string | null;
             caption?: string | null;
+            /** @description Hindi. */
+            altTextHi?: string | null;
+            /** @description Hindi. */
+            captionHi?: string | null;
             credit?: string | null;
             /** @description Null = not set (centre). */
             focal?: components["schemas"]["FocalPointDto"] | null;
@@ -1893,12 +1935,16 @@ export interface components {
              * @example Students at work in the ceramics studio
              */
             altText?: string;
+            /** @description Hindi alt text (docs/cms-guide.md, 11). Left out = unchanged; null or "" = no Hindi. */
+            altTextHi?: string | null;
             /**
              * @description Required for PDFs (the link text the website shows). Optional for images and videos.
              * @example Tender notice: Hostel renovation 2026
              */
             title?: string;
             caption?: string;
+            /** @description Hindi caption. Left out = unchanged; null or "" = no Hindi. */
+            captionHi?: string | null;
             /** @example Photo: NID Photography Lab */
             credit?: string;
             /**
@@ -1915,11 +1961,15 @@ export interface components {
         ContentCanDto: {
             /** @description Create new items (types only). */
             create: boolean;
-            /** @description Edit the English content. */
+            /** @description Edit the English content (and the page itself: sections, images, links, dates). */
             edit: boolean;
+            /** @description Edit the Hindi text (the `…Hi` values). A user with only this sees the English read-only. */
+            editHindi: boolean;
             delete: boolean;
             /** @description Publish without approval when the approval switch is on (section 5 of cms-access-and-workflow.md). */
             approve: boolean;
+            /** @description Approve changes to the Hindi text. */
+            approveHindi: boolean;
             /** @description Changes to a live page go live straight away (approval switch off, or the user may approve). False = they are sent for approval: label the button "Send for approval" instead of "Publish". */
             publishDirectly: boolean;
         };
@@ -1948,6 +1998,8 @@ export interface components {
             required: boolean;
             /** @description For enum fields. */
             options?: string[];
+            /** @description True = the field has a Hindi partner `<name>Hi` in `fields` (optional text, same kind). */
+            hindi?: boolean;
         };
         LinkDefinitionDto: {
             /**
@@ -2027,8 +2079,12 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
             updatedBy?: components["schemas"]["UserRefDto"] | null;
-            /** @description The user may edit this item. */
+            /** @description The user may edit this item (English, Hindi or both). */
             canEdit: boolean;
+            /** @description The page has some Hindi text. */
+            hasHindi: boolean;
+            /** @description "Hindi may be out of date": the English text changed after the Hindi was last saved. */
+            hindiOutOfDate: boolean;
             /** @description The user may unpublish, delete or restore this item (and publish it again). */
             canDelete: boolean;
             /**
@@ -2058,6 +2114,8 @@ export interface components {
             orderIndex: number;
             /** @description TEXT: the text (HTML). LINK: the label. */
             text?: string | null;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            textHi?: string | null;
             /** @description IMAGE / VIDEO, or a LINK to a document. */
             media?: components["schemas"]["MediaRefDto"] | null;
             /** @description CONTENT_REFERENCE, or a LINK to a page. */
@@ -2072,7 +2130,9 @@ export interface components {
             /** @description CURATED: the hand-picked items, in order. */
             items: components["schemas"]["ContentItemRefDto"][];
             /** @description DYNAMIC: e.g. { isFeatured: true } or { taxonomyTermSlug }. */
-            filter?: Record<string, never> | null;
+            filter?: {
+                [key: string]: unknown;
+            } | null;
             sort?: string | null;
             resultLimit?: number | null;
         };
@@ -2081,6 +2141,8 @@ export interface components {
             /** @enum {string} */
             sectionType: "SPECIFIC" | "STRUCTURED";
             title?: string | null;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            titleHi?: string | null;
             orderIndex: number;
             /** @description Switched-off sections are included. */
             isEnabled: boolean;
@@ -2095,6 +2157,10 @@ export interface components {
             label: string;
             /** @example 4 years */
             value: string;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            labelHi?: string | null;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            valueHi?: string | null;
         };
         CmsContactDto: {
             id: number;
@@ -2103,6 +2169,10 @@ export interface components {
             type: "EMAIL" | "PHONE";
             value: string;
             personName?: string | null;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            labelHi?: string | null;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            personNameHi?: string | null;
         };
         CmsTagDto: {
             id: number;
@@ -2114,6 +2184,37 @@ export interface components {
             taxonomyKey: string;
             /** @example Person Recognition */
             taxonomyName: string;
+        };
+        CmsSeoDto: {
+            metaTitle?: string | null;
+            metaDescription?: string | null;
+            keywords?: string | null;
+            canonicalUrl?: string | null;
+            ogTitle?: string | null;
+            ogDescription?: string | null;
+            ogImage?: components["schemas"]["MediaRefDto"] | null;
+            isIndexed: boolean;
+            isFollowed: boolean;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            metaTitleHi?: string | null;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            metaDescriptionHi?: string | null;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            keywordsHi?: string | null;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            ogTitleHi?: string | null;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            ogDescriptionHi?: string | null;
+        };
+        CmsHindiStatusDto: {
+            /** @description The page has some Hindi text. */
+            hasTranslation: boolean;
+            /** Format: date-time */
+            englishTextUpdatedAt?: string | null;
+            /** Format: date-time */
+            hindiTextUpdatedAt?: string | null;
+            /** @description "Hindi may be out of date": the English text changed after the Hindi was last saved. Compare with the versions to see which texts. */
+            outOfDate: boolean;
         };
         CmsPendingChangeDto: {
             id: number;
@@ -2144,9 +2245,13 @@ export interface components {
             id: number;
             contentType: components["schemas"]["ContentTypeRefDto"];
             title: string;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            titleHi?: string | null;
             /** @description Shown, not editable (for now). */
             slug: string;
             summary?: string | null;
+            /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
+            summaryHi?: string | null;
             /** @enum {string} */
             status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
             /** Format: date-time */
@@ -2159,15 +2264,20 @@ export interface components {
             thumbnail?: components["schemas"]["MediaRefDto"] | null;
             /** @description Null = no hero. */
             hero?: components["schemas"]["CmsHeroDto"] | null;
-            /** @description The type's own fields (e.g. event: registrationLink; person: designation, bio). Null for types without any (static pages). */
-            fields?: Record<string, never> | null;
-            /** @description Links to other items, by type: e.g. programme { disciplines, campuses, people }, person { positions, disciplines, programmes }, event { schedules }. Every linked item is a ContentItemRef (any status). Empty for types without links. */
-            links: Record<string, never>;
+            /** @description The type's own fields (e.g. event: registrationLink; person: designation, bio), with the Hindi partner (`bioHi`) of each field the form marks `hindi`. Null for types without any (static pages). */
+            fields?: {
+                [key: string]: unknown;
+            } | null;
+            /** @description Links to other items, by type: e.g. programme { disciplines, campuses, people }, person { positions, disciplines, programmes }, event { schedules }. Every linked item is a ContentItemRef (any status). Empty for types without links. Programme people have `roleLabelHi`, person positions `titleHi` (Hindi; a position title is shared by everyone who holds it). */
+            links: {
+                [key: string]: unknown;
+            };
             sections: components["schemas"]["CmsSectionDto"][];
             facts: components["schemas"]["CmsFactDto"][];
             contacts: components["schemas"]["CmsContactDto"][];
             tags: components["schemas"]["CmsTagDto"][];
-            seo?: components["schemas"]["SeoMetaDto"] | null;
+            seo?: components["schemas"]["CmsSeoDto"] | null;
+            hindi: components["schemas"]["CmsHindiStatusDto"];
             /** Format: date-time */
             createdAt: string;
             createdBy?: components["schemas"]["UserRefDto"] | null;
@@ -2186,19 +2296,21 @@ export interface components {
         SaveHeroDto: {
             /** @description Images and/or videos in order (1-20). One = a single banner; more = a slider. */
             mediaIds: string[];
-            rotationIntervalMs?: Record<string, never> | null;
+            rotationIntervalMs?: number | null;
         };
         SaveBlockDto: {
             /** @enum {string} */
             blockType: "TEXT" | "IMAGE" | "VIDEO" | "CONTENT_REFERENCE" | "LINK";
             /** @description TEXT: the text (simple HTML allowed). LINK: the label. */
-            text?: Record<string, never> | null;
+            text?: string | null;
+            /** @description TEXT and LINK blocks: Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            textHi?: string | null;
             /** @description IMAGE: an image. VIDEO: a video. LINK: a document. */
-            mediaId?: Record<string, never> | null;
+            mediaId?: string | null;
             /** @description CONTENT_REFERENCE or LINK: an item. */
-            itemId?: Record<string, never> | null;
+            itemId?: number | null;
             /** @description LINK only: https://…, http://… or mailto:… */
-            url?: Record<string, never> | null;
+            url?: string | null;
         };
         SaveStructuredDto: {
             /** @example news */
@@ -2208,15 +2320,19 @@ export interface components {
             /** @description CURATED: 1-100 items of `contentTypeKey`, in order. */
             itemIds?: number[];
             /** @description DYNAMIC: `{ "isFeatured": true }` and/or `{ "taxonomyTermSlug": "…" }`. */
-            filter?: Record<string, never> | null;
+            filter?: {
+                [key: string]: unknown;
+            } | null;
             /** @enum {string|null} */
-            sort?: "publishedAt:asc" | "publishedAt:desc" | "title:asc" | "title:desc" | "orderIndex:asc" | "orderIndex:desc" | null;
-            resultLimit?: Record<string, never> | null;
+            sort?: "publishedAt:asc" | "publishedAt:desc" | "title:asc" | "title:desc" | "orderIndex:asc" | "orderIndex:desc" | "random" | null;
+            resultLimit?: number | null;
         };
         SaveSectionDto: {
             /** @enum {string} */
             sectionType: "SPECIFIC" | "STRUCTURED";
-            title?: Record<string, never> | null;
+            title?: string | null;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            titleHi: string | null;
             isEnabled: boolean;
             /** @description SPECIFIC: 1-100 blocks. */
             blocks?: components["schemas"]["SaveBlockDto"][];
@@ -2228,6 +2344,10 @@ export interface components {
             label: string;
             /** @example 4 years */
             value: string;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            labelHi: string | null;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            valueHi: string | null;
         };
         SaveContactDto: {
             /** @example Admissions */
@@ -2236,17 +2356,31 @@ export interface components {
             type: "EMAIL" | "PHONE";
             /** @example admissions@nid.edu */
             value: string;
-            personName?: Record<string, never> | null;
+            personName?: string | null;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            labelHi: string | null;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            personNameHi: string | null;
         };
         SaveSeoDto: {
-            metaTitle?: Record<string, never> | null;
-            metaDescription?: Record<string, never> | null;
-            keywords?: Record<string, never> | null;
-            canonicalUrl?: Record<string, never> | null;
-            ogTitle?: Record<string, never> | null;
-            ogDescription?: Record<string, never> | null;
+            metaTitle?: string | null;
+            metaDescription?: string | null;
+            keywords?: string | null;
+            canonicalUrl?: string | null;
+            ogTitle?: string | null;
+            ogDescription?: string | null;
             /** @description An image. */
-            ogImageMediaId?: Record<string, never> | null;
+            ogImageMediaId?: string | null;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            metaTitleHi: string | null;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            metaDescriptionHi: string | null;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            keywordsHi: string | null;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            ogTitleHi: string | null;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            ogDescriptionHi: string | null;
             isIndexed: boolean;
             isFollowed: boolean;
         };
@@ -2254,7 +2388,11 @@ export interface components {
             /** @description The `updatedAt` the page was loaded with. If someone saved in between, the save is refused (409, reason CONTENT_CHANGED). */
             expectedUpdatedAt: string;
             title: string;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            titleHi: string | null;
             summary: string | null;
+            /** @description Hindi (docs/cms-guide.md, section 11). Required like the other parts: send it back as loaded unless the user changed it; null = no Hindi. */
+            summaryHi: string | null;
             publishedAt: string | null;
             expiryAt: string | null;
             isFeatured: boolean;
@@ -2265,10 +2403,14 @@ export interface components {
             thumbnailMediaId: string | null;
             /** @description null = no hero. */
             hero: components["schemas"]["SaveHeroDto"] | null;
-            /** @description The type's own fields, exactly as listed by GET /cms/content-types/{key}/form. null for types without fields. */
-            fields: Record<string, never> | null;
-            /** @description The editable links of the type (see the form). `{}` for types without editable links. */
-            links: Record<string, never>;
+            /** @description The type's own fields, exactly as listed by GET /cms/content-types/{key}/form, plus `<name>Hi` for each field marked `hindi`. null for types without fields. */
+            fields: {
+                [key: string]: unknown;
+            } | null;
+            /** @description The editable links of the type (see the form). `{}` for types without editable links. Programme `people` entries also take `roleLabelHi`, person `positions` entries `titleHi`. */
+            links: {
+                [key: string]: unknown;
+            };
             sections: components["schemas"]["SaveSectionDto"][];
             facts: components["schemas"]["SaveFactDto"][];
             contacts: components["schemas"]["SaveContactDto"][];
@@ -2283,6 +2425,14 @@ export interface components {
              * @enum {string}
              */
             action: "EDIT" | "PUBLISH" | "UNPUBLISH" | "DELETE";
+            /**
+             * @description The languages whose text it changes: approving needs approve permission for each. Publish, unpublish and delete requests are ["en"].
+             * @example [
+             *       "en",
+             *       "hi"
+             *     ]
+             */
+            languages: string[];
             /** @enum {string} */
             status: "PENDING" | "APPROVED" | "REJECTED" | "WITHDRAWN" | "CANCELLED";
             /** @description The page. */
@@ -2346,7 +2496,9 @@ export interface components {
              */
             changedFromNow: string[];
             /** @description The page in that version, in the same shape as GET /cms/content-items/{id} (without `can`, `pendingChange`, `lastRejection`). */
-            item: Record<string, never>;
+            item: {
+                [key: string]: unknown;
+            };
         };
         RestoreVersionDto: {
             /** @description The `updatedAt` of the page as loaded (like a save): 409 if it changed since. */
@@ -2425,6 +2577,14 @@ export interface components {
              * @enum {string}
              */
             action: "EDIT" | "PUBLISH" | "UNPUBLISH" | "DELETE";
+            /**
+             * @description The languages whose text it changes: approving needs approve permission for each. Publish, unpublish and delete requests are ["en"].
+             * @example [
+             *       "en",
+             *       "hi"
+             *     ]
+             */
+            languages: string[];
             /** @enum {string} */
             status: "PENDING" | "APPROVED" | "REJECTED" | "WITHDRAWN" | "CANCELLED";
             /** @description The page. */
@@ -2445,7 +2605,9 @@ export interface components {
             /** @description For the sender: the result was already seen (false = counted in myUnseenResults). */
             seen: boolean;
             /** @description The page as it is now (live), in the GET /cms/content-items/{id} shape. */
-            live: Record<string, never>;
+            live: {
+                [key: string]: unknown;
+            };
             /** @description EDIT only: the proposed page as a save body (ids; titles in `refs`). The sender loads it into the edit screen to update the change. */
             proposed?: components["schemas"]["SaveCmsContentItemDto"] | null;
             /**
@@ -2518,19 +2680,39 @@ export interface components {
             /** @example default_seo_title_suffix */
             key: string;
             /** @example seo */
-            group?: Record<string, never> | null;
+            group?: string | null;
             /** @enum {string} */
             valueType: "STRING" | "NUMBER" | "BOOLEAN" | "JSON";
             /** @description The value as its type: text, number, true/false, or JSON (object/array). */
-            value: Record<string, never>;
+            value: string | number | boolean | {
+                [key: string]: unknown;
+            } | unknown[];
+            /** @description Hindi value. Text settings only; null = no Hindi. */
+            valueHi?: string | null;
         };
         UpdateSiteSettingDto: {
             /** @description The new value, matching the setting's type (text, number, true/false, JSON). */
-            value: Record<string, never>;
+            value: string | number | boolean | {
+                [key: string]: unknown;
+            } | unknown[];
+            /** @description Hindi value, for text settings only (docs/cms-guide.md, 11). Left out = unchanged; null or "" = no Hindi. */
+            valueHi?: string | null;
+        };
+        CmsContactDetailDto: {
+            id: number;
+            label: string;
+            /** @enum {string} */
+            type: "EMAIL" | "PHONE";
+            value: string;
+            orderIndex: number;
+            /** @description Hindi. */
+            labelHi?: string | null;
         };
         SaveContactDetailDto: {
             /** @example General Enquiries */
             label: string;
+            /** @description Hindi label. null or "" = no Hindi. */
+            labelHi?: string | null;
             /** @enum {string} */
             type: "EMAIL" | "PHONE";
             /**
@@ -2555,7 +2737,7 @@ export interface components {
         SaveThemeDto: {
             /** @example Peacock */
             name: string;
-            description?: Record<string, never> | null;
+            description?: string | null;
             /** @description On = sent to the website. */
             isActive: boolean;
             /** @example #005A61 */
@@ -2576,6 +2758,8 @@ export interface components {
             id: number;
             /** @example Notable Alumni */
             name: string;
+            /** @description Hindi. */
+            nameHi?: string | null;
             /**
              * @description Used by the website and dynamic lists. Cannot be changed.
              * @example notable-alumni
@@ -2593,6 +2777,8 @@ export interface components {
             key: string;
             /** @example Person Recognition */
             name: string;
+            /** @description Hindi. */
+            nameHi?: string | null;
             /** @description In order. */
             tags: components["schemas"]["CmsManagedTagDto"][];
         };
@@ -2607,9 +2793,13 @@ export interface components {
         };
         RenameDto: {
             name: string;
+            /** @description Hindi name (docs/cms-guide.md, 11). Left out = unchanged; null or "" = no Hindi. */
+            nameHi?: string | null;
         };
         CreateTagDto: {
             name: string;
+            /** @description Hindi name (docs/cms-guide.md, 11). Left out = unchanged; null or "" = no Hindi. */
+            nameHi?: string | null;
             /**
              * @description Lowercase letters, digits and hyphens; unique across all tags. Cannot be changed later.
              * @example notable-alumni
@@ -2638,7 +2828,7 @@ export interface components {
             /** @example person */
             contentTypeKey: string;
             /** @description The section that lists pages with this tag. */
-            sectionTitle?: Record<string, never> | null;
+            sectionTitle?: string | null;
         };
         TagUsageDto: {
             /** @description Pages (not deleted) that have the tag. */
@@ -2674,7 +2864,10 @@ export interface operations {
     };
     PublicPageController_getBySlug: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description 'hi' = Hindi: every text that has a Hindi version comes in Hindi, the rest stays English (so nothing is ever blank). Default 'en'. */
+                lang?: "en" | "hi";
+            };
             header?: never;
             path: {
                 slug: string;
@@ -2703,14 +2896,16 @@ export interface operations {
     ContentListingController_list: {
         parameters: {
             query: {
+                /** @description 'hi' = Hindi: every text that has a Hindi version comes in Hindi, the rest stays English (so nothing is ever blank). Default 'en'. */
+                lang?: "en" | "hi";
                 /** @description content_types.key to list, e.g. 'news', 'event', 'person', 'notification'. Valid values come from GET /public/content-types. */
                 contentType: string;
                 /** @description Page number (1-based), used with `limit`. */
                 page?: number;
                 /** @description How many items to return per page (e.g. 3 for a "top 3" home tile). Capped at 50 to keep public listing responses bounded. */
                 limit?: number;
-                /** @description 'publishedAt:desc' = latest first; 'orderIndex:asc' = the order editors set (e.g. the academic calendar). */
-                sort?: "publishedAt:asc" | "publishedAt:desc" | "title:asc" | "title:desc" | "orderIndex:asc" | "orderIndex:desc";
+                /** @description 'publishedAt:desc' = latest first; 'orderIndex:asc' = the order editors set (e.g. the academic calendar); 'random' = `limit` items picked at random on every request (`page` is ignored). */
+                sort?: "publishedAt:asc" | "publishedAt:desc" | "title:asc" | "title:desc" | "orderIndex:asc" | "orderIndex:desc" | "random";
                 /** @description true = only items marked featured (e.g. featured news for the home page). Leave out to get all items. */
                 isFeatured?: boolean;
                 /** @description Only items tagged with this tag, e.g. pride-of-nid, notable-alumni, academic-calendar. Valid values come from GET /public/taxonomies (each term's `slug`); an unknown tag returns 404. */
@@ -2760,7 +2955,10 @@ export interface operations {
     };
     TaxonomiesController_list: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description 'hi' = Hindi: every text that has a Hindi version comes in Hindi, the rest stays English (so nothing is ever blank). Default 'en'. */
+                lang?: "en" | "hi";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2779,7 +2977,10 @@ export interface operations {
     };
     CollaboratorsController_list: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description 'hi' = Hindi: every text that has a Hindi version comes in Hindi, the rest stays English (so nothing is ever blank). Default 'en'. */
+                lang?: "en" | "hi";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2798,7 +2999,10 @@ export interface operations {
     };
     NavigationController_getMenu: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description 'hi' = Hindi: every text that has a Hindi version comes in Hindi, the rest stays English (so nothing is ever blank). Default 'en'. */
+                lang?: "en" | "hi";
+            };
             header?: never;
             path: {
                 menuKey: string;
@@ -2826,7 +3030,10 @@ export interface operations {
     };
     ContactDetailsController_list: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description 'hi' = Hindi: every text that has a Hindi version comes in Hindi, the rest stays English (so nothing is ever blank). Default 'en'. */
+                lang?: "en" | "hi";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2845,7 +3052,10 @@ export interface operations {
     };
     SiteConfigController_get: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description 'hi' = Hindi: every text that has a Hindi version comes in Hindi, the rest stays English (so nothing is ever blank). Default 'en'. */
+                lang?: "en" | "hi";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -4273,6 +4483,8 @@ export interface operations {
                 isFeatured?: boolean;
                 /** @description true = the Deleted list (to restore from): only deleted items of departments where the user has delete permission. */
                 deleted?: boolean;
+                /** @description The Hindi editor's work list: missing = pages with no Hindi text; outOfDate = the English text changed after the Hindi was last saved. */
+                hindi?: "missing" | "outOfDate";
                 /** @description 'updatedAt:desc' = recently changed first. */
                 sort?: "updatedAt:desc" | "title:asc" | "publishedAt:desc" | "orderIndex:asc";
                 page?: number;
@@ -5523,7 +5735,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ContactDetailDto"][];
+                    "application/json": components["schemas"]["CmsContactDetailDto"][];
                 };
             };
             /** @description Missing/expired access token, or the user is not active. */
@@ -5560,7 +5772,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ContactDetailDto"][];
+                    "application/json": components["schemas"]["CmsContactDetailDto"][];
                 };
             };
             /** @description The list of problems. */

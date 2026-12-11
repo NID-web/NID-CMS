@@ -5,7 +5,7 @@ This guide is for frontend developers building the NID website. It explains **wh
 - Every endpoint listed here is public: no login, read-only.
 - Full request/response details, with a "Try it out" button, are in Swagger at **`/api/docs`** (local: http://localhost:3001/api/docs), under the **public-content** and **public-site** groups.
 - The database behind all this is described in [`database-schema.md`](./database-schema.md). You don't need it to use the APIs.
-- **Coming later:** Hindi. The public APIs will accept a language option (e.g. `?lang=hi`) and fall back to English when a Hindi field is empty. Not available yet. See [`cms-access-and-workflow.md`](./cms-access-and-workflow.md), section 6.
+- **Hindi:** add `?lang=hi` to any call. See section 2.10.
 
 ---
 
@@ -137,6 +137,7 @@ Two ways to order a list, chosen with `sort`:
 | `publishedAt:desc` (default) | Newest first | News, notifications, "latest" tiles |
 | `orderIndex:asc` | The order **editors** set by number (1, 2, 3…) | Lists with a fixed order, e.g. the academic calendar |
 | `title:asc` | A–Z | Directories, e.g. people or campuses |
+| `random` | A different random pick of `limit` items on every request (`page` is ignored) | "Recommended books" cards |
 
 Event lists can't be sorted by the event's own start date yet. Use `orderIndex:asc` (editors number calendar rows in calendar order), or sort `eventDates` on the frontend.
 
@@ -174,6 +175,24 @@ A STRUCTURED section also has a `structuredMode`, which is **CURATED** (editor h
 | A full listing page with pages | `page` + `limit`, read `pagination` |
 | Cards inside one specific page's body | Nothing extra: they come in that page's `sections` |
 
+### 2.10 Language: English and Hindi (`?lang=hi`)
+
+The site has two languages, English and Hindi. Add **`lang=hi`** to a call to get Hindi:
+
+```
+GET /public/content/history?lang=hi
+GET /public/content-items?contentType=news&limit=3&lang=hi
+GET /public/navigation/header?lang=hi
+```
+
+- **Works on:** `/public/content/{slug}`, `/public/content-items`, `/public/navigation/{menuKey}`, `/public/taxonomies`, `/public/site-config`, `/public/contact-details`, `/public/collaborators`. `lang` is optional: no `lang` (or `lang=en`) is English. Any other value gives **400**.
+- **The response looks exactly the same in both languages.** Only the text changes: `title`, `heroText`, section titles, block text and link labels, `detail` fields (e.g. a person's `bio`), facts, contact labels, SEO text, image alt text, card titles, tag names and menu labels.
+- **Text without a Hindi version comes in English,** so nothing is ever blank. Hindi is added page by page, so expect a mix while it's being translated.
+- **The same in both languages:** slugs, links, emails, phone numbers, numbers, dates, images, and theme names. Use the same slug for the Hindi page; how the website puts the language in its own URLs (e.g. `/hi/history`) is your choice.
+- A page response has **`language`** (`"en"` or `"hi"`, what you asked for) and **`hasTranslation`** (`true` when the page has any Hindi text). With `lang=hi` and `hasTranslation: false`, the whole page is English: you could show "This page is not yet available in Hindi".
+- `GET /public/site-config` has **`languages`**: `["en", "hi"]`, for building a language switch.
+- **Ask for every call in the same language:** the menus inside a page response already come in the page's language.
+
 ---
 
 ## 3. Getting a page — `GET /public/content/{slug}`
@@ -192,6 +211,7 @@ GET /public/content/ahmedabad-campus       ← a campus's own page
 | Field | What it is |
 |---|---|
 | `id`, `slug`, `title` | Basic identity |
+| `language`, `hasTranslation` | The language asked for (`en` / `hi`), and whether the page has any Hindi text (section 2.10) |
 | `heroText` | The short intro/summary text shown with the hero |
 | `hero` | Array of hero images. **0** = show nothing, **1** = a static hero, **more than 1** = a slider |
 | `thumbnail` | Small image used when this page is shown as a card elsewhere |
@@ -214,6 +234,7 @@ Each content type has its own extra fields, returned in `detail`:
 - **campus**: `address`, `mapEmbedUrl`, … plus linked `disciplines`, `serviceCentres`, `labAndFacilities`, `researchCentres` (the facts beside a campus page are in the page's top-level `facts`)
 - **research_center**: plus linked `campuses` (e.g. ICNF → Gandhinagar Campus)
 - **programme**: plus linked `campuses`
+- **book**: `author`, `discipline`. The book's title is the page `title`
 - **partner**: `region` (`ASIA`, `AFRICA`, `AUSTRALIA`, `EUROPE`, `AMERICA`; `AUSTRALIA` includes New Zealand), `city`, `country`, `websiteUrl`. The institution name is the page `title`
 - **person**, **news**, **notification**, … : their own columns (designation, etc.)
 
@@ -260,9 +281,10 @@ Returns a **list of cards** of one content type, with filtering, sorting and pag
 | `contentType` | **yes** | Which type to list: `news`, `event`, `person`, `notification`, … Valid values: `GET /public/content-types` |
 | `isFeatured` | no | `true` = only items an editor marked **featured** |
 | `taxonomyTermSlug` | no | Only items with this **tag**, e.g. `pride-of-nid`. Valid values: `GET /public/taxonomies` |
-| `sort` | no | `publishedAt:desc` (default, latest first), `publishedAt:asc`, `title:asc`/`desc`, `orderIndex:asc`/`desc` (order set by editors) |
+| `sort` | no | `publishedAt:desc` (default, latest first), `publishedAt:asc`, `title:asc`/`desc`, `orderIndex:asc`/`desc` (order set by editors), `random` (`limit` random items, new on every request; `page` is ignored) |
 | `limit` | no | Items per page. Default 12, max 50 |
 | `page` | no | Page number, starting at 1. Default 1 |
+| `lang` | no | `en` (default) or `hi`: the cards' language (section 2.10) |
 
 ### Response
 
@@ -317,8 +339,9 @@ Wherever an item appears **inside** something else (list results, a section's `i
 - **`positions`**: only on **person** cards: formal positions with their dates, earliest first, e.g. `[{ "title": "Director", "startDate": "1970-10-01", "endDate": "1972-07-31" }]` (a past director's tenure; show it as "October 1970 – July 1972"). `startDate`/`endDate` can be `null`. `null` for every other type. A person's own page has the same list in `detail.positions`.
 - **`seats`**, **`faculty`** and **`campuses`**: only on **discipline** cards: the number of seats (text, e.g. `"19"`), its faculty, e.g. `{ "slug": "communication-design-faculty", "title": "Communication Design" }` (to group cards by faculty, as on the B.Des/M.Des pages), and the campus(es) it's offered at, e.g. `[{ "slug": "ahmedabad-campus", "title": "Ahmedabad Campus" }]`, for cards like "Ahmedabad / 19 seats". `null` for every other type.
 - **`location`**: only on **partner** cards: `{ "region": "EUROPE", "city": "Milan", "country": "Italy" }` (`city`/`country` can be `null`). Use `region` for the directory tabs (Asia, Africa, Australia, Europe, America) on the International & Collaborative Programmes page; its "Partner Directory" section already returns every partner, in the order NID lists them. `null` for every other type.
+- **`book`**: only on **book** cards: `{ "author": "Susannah Shaw", "discipline": "Animation & Film" }` (either can be `null`). The book's title is the card's `title`.
 - `thumbnail` and `heroText` can be `null`, so handle missing values.
-- Apart from `eventDates`, `positions`, `seats`, `faculty`, `campuses` and `location`, a card does **not** carry type-specific fields (e.g. a person's designation). If a design needs them, raise it with the backend team rather than calling every item's page.
+- Apart from `eventDates`, `positions`, `seats`, `faculty`, `campuses`, `location` and `book`, a card does **not** carry type-specific fields (e.g. a person's designation). If a design needs them, raise it with the backend team rather than calling every item's page.
 
 ---
 
@@ -327,7 +350,7 @@ Wherever an item appears **inside** something else (list results, a section's `i
 | Call | Use |
 |---|---|
 | `GET /public/navigation/{menuKey}` | A menu as a tree (`header`, `footer`). Already included in every page response, so only needed outside a page |
-| `GET /public/site-config` | Sitewide settings + `themes`: the themes that are switched on (the same list as `GET /public/themes`) |
+| `GET /public/site-config` | Sitewide settings + `themes`: the themes that are switched on (the same list as `GET /public/themes`) + `languages` (`["en", "hi"]`) |
 | `GET /public/themes` | The themes that are switched on in the CMS (any number; e.g. for the "Our Themes" page). Which one to use where is the website's choice |
 | `GET /public/contact-details` | Sitewide contact emails/phones (header/footer) |
 | `GET /public/collaborators` | Partner logos for the footer strip (name, logo, website link) |
@@ -386,6 +409,37 @@ GET /public/content/history
 
 Same as any page. `detail` is `null`; the content is in `sections`.
 
+### KMC books: the full list and the random "Recommended Books" cards
+
+Each book is a `book` item. Its card carries the title in `title`, plus `book: { "author": "…", "discipline": "…" }` (either can be `null`).
+
+**Option 1 (recommended): use the KMC page's own sections.**
+
+```
+GET /public/content/knowledge-management-centre
+```
+
+Two sections in `sections` list books in their `items`:
+
+| Section title | `items` |
+|---|---|
+| **Recommended Books** | Books picked at random, a different set on every call. How many (10 now) is set in the CMS: the section's result limit, e.g. change 10 to 8. |
+| **Books List** | All books, in the KMC's list order (up to 200). |
+
+With this option the CMS controls the number of cards, and the website never needs to change.
+
+**Option 2: call the listing API directly.**
+
+```
+Full list:  GET /public/content-items?contentType=book&sort=orderIndex:asc&limit=50&page=1
+            (then page=2, and so on, until page = pagination.totalPages; at most 50 per call)
+10 random:  GET /public/content-items?contentType=book&sort=random&limit=10
+```
+
+Here the website sets the number itself (`limit=10`), so the CMS can't change it. That's why option 1 is the better choice.
+
+**Caching:** if the website caches the response, the random books only change when the cache refreshes, not on every visit.
+
 ---
 
 ## 8. Rules to remember
@@ -395,3 +449,4 @@ Same as any page. `detail` is `null`; the content is in `sections`.
 3. **Don't hardcode type keys or tag slugs you haven't checked.** Take them from `/public/content-types` and `/public/taxonomies`.
 4. **Dates are ISO strings in UTC.** Format them on the frontend.
 5. **Image/video URLs are ready to use** (`media.url`).
+6. **For Hindi, add `lang=hi` to every call** (section 2.10). Text without Hindi comes in English.

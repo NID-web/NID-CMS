@@ -80,6 +80,7 @@ Below the common fields, the form shows the fields for the item's content type. 
 | programme | Campuses, disciplines, people |
 | person | Positions, disciplines |
 | student award | Recipient (a person) |
+| book | Author, discipline. No pickers. The KMC's recommended books; the title is the book's title. The KMC page shows them in two sections: "Recommended Books" (random picks; change the section's result limit to show more or fewer) and "Books List" (all, in `orderIndex` order) |
 | partner | Region (Asia / Africa / Australia / Europe / America), city, country, website. No pickers. Partners are the International partner directory; sponsors and footer logos are `collaboration` items instead |
 
 These links show up automatically on the item's public page. No sections are needed for them.
@@ -188,7 +189,7 @@ Also: `content_items.created_by` / `updated_by` are set on every save, and `chan
 - [x] Setup script + first Super Admin (no seeded users)
 - [x] Admin login (JWT), invite/reset links
 - [x] Roles, departments, languages + permission guard
-- [ ] Hindi (translations) in the CMS and public APIs
+- [x] Hindi in the CMS and public APIs (section 11)
 - [x] Versions: last 5 per item, view and restore (section 9)
 - [x] Approval flow with pending changes + site-wide switch (off at launch), approval lists and badges (section 9)
 - [ ] Activity log screen (last)
@@ -619,3 +620,116 @@ A **Menus** screen (tree with move up/down, indent/outdent, show/hide, add a pag
 ### 10.5 Not in Phase E
 
 Separate menu labels and links to outside websites (point 2–3), adding new site settings from the CMS, linking tag groups to content types (open decision 1), Hindi (Phase F), the activity log (Phase G).
+
+---
+
+## 11. Hindi: CMS and website APIs (Built)
+
+Phase F. The rules agreed earlier are in [`cms-access-and-workflow.md`](./cms-access-and-workflow.md), section 6: Hindi is stored in the database, the website asks with `?lang=hi`, an empty Hindi text falls back to English, the CMS flags Hindi that may be out of date, and Hindi has its own approvers. This section turns them into columns and APIs.
+
+**Decided 2026-12-10: the site supports English and Hindi only**, and no other language will be added. So each English text column gets a **Hindi column next to it** (e.g. `title` and `title_hi`, `bio` and `bio_hi`), instead of a separate translations table.
+
+### 11.1 Rules (confirmed 2026-12-10)
+
+| # | Proposal | Why |
+|---|---|---|
+| 1 | **A `_hi` column next to every English text column the website shows** (list in 11.4). Empty (`null`) = no Hindi yet. | Easy to see and query. A section's or block's Hindi is on the same row as its English, so it stays with it when the page is saved and the rows are rebuilt (section 7.2). |
+| 2 | **What is translated:** text shown to visitors as words, names included: title, summary, the type's text fields (e.g. `bio`, `eligibility`, `answer`), section titles, `TEXT` block text, `LINK` labels, fact labels and values, contact labels and person names, SEO text, image alt text and captions, tag and tag group names, position titles (e.g. "Director"), programme role labels, text site settings, sitewide contact labels. **Not translated:** slugs, URLs, emails, phone numbers, numbers, dates, options, codes (e.g. short names, reference numbers, theme motif names), theme names, department and role names. | The website shows the first group; the second is the same in both languages, or only the CMS shows it. |
+| 3 | **The page save carries both languages.** `GET /cms/content-items/{id}` returns each text with its Hindi beside it (`title` and `titleHi`, block `text` and `textHi`, `fields.bio` and `fields.bioHi`…); the save (PUT) sends both back. The `Hi` parts are **required** like every other part (send `null` for "no Hindi"), so a CMS bug can't wipe the Hindi. | One form, one save, one version. Nothing has to be matched up afterwards. |
+| 4 | **Each person changes only the language they may edit.** The backend compares the save with the page as it is now: someone without `edit` for English who changes English text gets **403**, and the same for Hindi. A Hindi editor can't change the structure, images, links, dates or tags either: those belong to English. | Hindi editors translate only (agreed in `cms-permissions.md` §5); English editors don't overwrite Hindi by accident. |
+| 5 | **Hindi goes live when saved**, with the same approval rules as English. With the approval switch on and the page live, a change waits unless the user can approve **every language it changes**: a Hindi-only change needs a Hindi approver, an English-only one an English approver, a change to both needs both. **One waiting change per page** (not one per language). No separate "Hindi ready" switch: text without Hindi shows English. | Both languages are in one save, so two waiting changes for the same page couldn't be applied separately. The switch is off at launch, so this rarely matters. |
+| 6 | **"Hindi may be out of date" is per page.** The page remembers when its English text and its Hindi text last changed; if English changed after Hindi, the page is flagged. The CMS shows *which* English texts changed by comparing with the saved versions. | A flag per text would need a second extra column for every text. |
+| 7 | **Page-wide actions stay English-side:** creating, publishing, unpublishing, deleting, restoring, slug, department. Versions hold both languages (the last 5 saves of the page). | Hindi editors only change Hindi text. |
+| 8 | **Importing NID's Hindi:** a separate Hindi file per page, `prisma/content/hi/<slug>.json`, with the same layout as the English file but only the text. A new script fills in the `_hi` columns only and never touches English, so it also works on pages edited in the CMS. It matches sections and blocks by position against the page as it is now, and refuses if they don't line up. | NID's 19 Hindi documents follow the English ones. If one doesn't line up with our page, I tell you instead of guessing. |
+
+### 11.2 Website APIs
+
+- Every public API that returns text takes **`?lang=hi`**: `GET /public/content/{slug}`, `/public/content-items`, `/public/navigation/{menuKey}`, `/public/taxonomies`, `/public/site-config`, `/public/contact-details`, `/public/collaborators`. `lang` is optional (`en` is the default); anything other than `en` or `hi` gives 400. Themes and content types don't change.
+- **Same response shape in both languages.** With `lang=hi`, each text is the Hindi when there is one, otherwise the English. This covers the page, its sections, its cards (`title`, `heroText`), linked pages in `detail`, alt text, tag names and menu items (a menu item shows its page's title).
+- The page response adds **`language`** (`"en"` or `"hi"`) and **`hasTranslation`** (true when the page has any Hindi text), so the website can, for example, show "This page is not yet available in Hindi". `GET /public/site-config` adds **`languages`** (`["en", "hi"]`) for a language switch.
+- **No `…Hi` key ever appears in a website response**, in either language.
+- **Slugs are the same in both languages.** How the website shows the language in its own URLs (e.g. `/hi/...`) is the website's choice.
+
+### 11.3 CMS APIs
+
+No new page APIs: the existing ones carry Hindi (point 3).
+
+| API | Change |
+|---|---|
+| `GET /cms/content-items/{id}` | Every translatable text has its `Hi` partner. New: `hindi` = `{ hasTranslation, englishTextUpdatedAt, hindiTextUpdatedAt, outOfDate }`. `can.edit` and `can.approve` are for English; new `can.editHindi` and `can.approveHindi` are for Hindi. The form (`GET /cms/content-types/{key}/form`) marks each field that has Hindi with `hindi: true`; its partner is `fields.<name>Hi`. |
+| `PUT /cms/content-items/{id}` | Sends the `Hi` partners too (required, `null` = none). 403 when the user changed a language they can't edit (point 4). 202 when it waits for approval (point 5). |
+| `POST /cms/content-items` (create) | An empty page has no Hindi. Copying a page copies its Hindi too. |
+| `GET /cms/content-items` (list) | New filters `hindi=missing` and `hindi=outOfDate`: the Hindi editor's work list. Each row has `hasHindi` and `hindiOutOfDate`. |
+| Versions, approvals | Unchanged APIs. Versions and waiting changes include both languages; each change has `languages` (e.g. `["hi"]`), the languages it touches. Restoring a version from before Phase F clears the page's Hindi (those versions have none), so it needs Hindi edit too. |
+| `PATCH /cms/tags/{id}`, `PATCH /cms/tag-groups/{id}` | Also `nameHi` (left out = unchanged, `null` or `""` = none). The lists return `nameHi`. |
+| `PATCH /cms/media/{id}` (and upload) | Also `altTextHi`, `captionHi`. |
+| `PUT /cms/site-settings/{key}` | Also `valueHi` (text settings only). |
+| `PUT /cms/contact-details` | Each item also `labelHi`. `GET /cms/contact-details` returns it. |
+
+**Who can do what:** changing Hindi text needs `content.<type>.edit` for the page's department **and Hindi**; changing English text needs it for English, as now. So a Hindi Editor role (edit, all departments, Hindi only) can't change English, and an English editor can't change Hindi unless their role includes it. Tags, media, settings and contacts keep their own permissions (`taxonomies.manage`, `media.upload`, `site.manage`).
+
+**Links:** programme `people` entries take `roleLabelHi`, person `positions` entries `titleHi` (both required in the save, `null` = none). A position (e.g. "Director") is one row shared by everyone who holds it, so its Hindi is set when a page sends one and is never cleared by one person's page.
+
+**Errors:** a missing Hindi part gives 400 (`titleHi is required (send null for no Hindi)`). Changing English without English edit gives 403 "You can only change the Hindi text of this page…"; changing Hindi without Hindi edit gives 403 "You can't change the Hindi text of this page…".
+
+### 11.4 Database (one migration)
+
+New nullable `_hi` columns, next to their English column:
+
+| Table | Hindi columns |
+|---|---|
+| `content_items` | `title_hi`, `summary_hi`; plus `english_text_updated_at`, `hindi_text_updated_at` (point 6) |
+| `sections` | `title_hi` |
+| `section_content_blocks` | `text_value_hi` (`TEXT` text and `LINK` label) |
+| `content_item_facts` | `label_hi`, `value_hi` |
+| `content_item_contacts` | `label_hi`, `person_name_hi` |
+| `seo_meta` | `meta_title_hi`, `meta_description_hi`, `keywords_hi`, `og_title_hi`, `og_description_hi` |
+| `media_assets` | `alt_text_hi`, `caption_hi` |
+| `content_item_media` | `alt_text_override_hi` |
+| `taxonomies`, `taxonomy_terms` | `name_hi` |
+| `positions` | `title_hi` |
+| `programme_people` | `role_label_hi` |
+| `site_settings` | `value_hi` |
+| `contact_details` | `label_hi` |
+| Type tables | `campuses`: `address_hi`, `campus_size_hi`. `disciplines`: `student_work_description_hi`. `people`: `designation_hi`, `department_hi`, `bio_hi`, `current_role_hi`. `programmes`: `duration_hi`, `eligibility_hi`, `curriculum_overview_hi`, `partner_institution_hi`, `collaboration_country_hi`. `news`: `body_hi`. `notifications`: `notification_type_hi`. `student_works`: `student_name_hi`. `convocations`: `message_hi`. `event_themes`: `description_hi`. `research_centers`: `about_hi`. `student_awards`: `award_name_hi`. `library_resources`: `publisher_hi`. `jobs`: `position_title_hi`, `department_hi`. `regulatory_documents`: `document_category_hi`, `issuing_authority_hi`. `faqs`: `question_hi`, `answer_hi`. `collaborations`: `partner_name_hi`, `country_hi`, `collaboration_type_hi`, `description_hi`. `partners`: `city_hi`, `country_hi`. `books`: `author_hi`, `discipline_hi`. |
+
+`content_changes`: the one-waiting-change rule becomes per page, and the change records which languages it touches. No English data changes. The `languages` table stays: roles use it to say English, Hindi or both.
+
+**Rule for later:** a new text column the website shows gets its `_hi` partner in the same migration.
+
+### 11.5 Test screen (`/admin`, local and testing only)
+
+The edit screen is the save body as JSON, so each `…Hi` key is the Hindi box beside its English; a note says which language the user may change. The page list has a "Hindi" column and the "Hindi missing / out of date" filter; the page view shows the Hindi title, summary and status. Tags (rename asks for the Hindi name), settings and sitewide contacts have Hindi inputs. Media Hindi is set through the API (the test screen has no media edit form).
+
+### 11.6 After the build: NID's Hindi documents
+
+NID's 19 Hindi documents go into `prisma/content/hi/` and are imported with the new script (point 8). I check each one against its English page first and list any that don't line up, or any Hindi text with no English page yet (for example "President of India", which has no page).
+
+**The Hindi file** (`prisma/content/hi/<slug>.json`): the English file's layout, text only. Every part is optional; a part left out keeps its Hindi.
+
+```json
+{
+  "slug": "nid-press",
+  "title": "एनआईडी प्रेस",
+  "summary": "…",
+  "sections": [
+    { "title": "परिचय", "blocks": [{ "type": "text", "text": "<p>…</p>" }, { "type": "image" }] },
+    {},
+    { "title": "सूची", "blocks": [{ "type": "link", "label": "कैटलॉग" }] }
+  ],
+  "facts": [{ "label": "…", "value": "…" }],
+  "contacts": [{ "label": "…", "personName": "…" }],
+  "seo": { "title": "…", "description": "…" },
+  "detail": { "bio": "…" },
+  "positions": ["निदेशक"]
+}
+```
+
+- `sections`, when given, lists **every** section of the page in order (`{}` for one with nothing to translate). A section's `blocks`, when given, lists every block in order; `image`, `video` and `reference` blocks only hold their place.
+- `facts` and `contacts`, when given, list every one in order. `detail` takes the type's fields that have Hindi (e.g. a person's `bio`). `positions` is the Hindi of a person's positions in order; a position (e.g. "Director") is shared by everyone who holds it.
+- Run: `npx tsx prisma/import-hindi.ts prisma/content/hi/<slug>.json` (in the app container, like `import-page.ts`). If anything doesn't line up, nothing is written and the problems are listed.
+- **Re-importing the English file** (`import-page.ts`) rebuilds sections, facts and contacts, so their Hindi is lost: the script warns, and the Hindi file must be imported again afterwards.
+
+### 11.7 Not in Phase F
+
+Hindi slugs or URLs, publishing a page in only one language, automatic translation, Hindi in search, a third language.

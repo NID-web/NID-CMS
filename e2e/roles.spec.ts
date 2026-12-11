@@ -146,9 +146,11 @@ test('create a role, and it appears in the list', async ({ page }) => {
   await page.getByLabel(/Upload files to the media library/).check()
 
   await page.getByRole('button', { name: 'Create role' }).click()
+  // The toast lasts 4 s from the moment it is raised, before the navigation that
+  // follows, which can take longer than that: so look for it first.
+  await expect(page.getByText('Role “Test Role” created.')).toBeVisible()
   await expect(page).toHaveURL(/\/roles$/)
   await expect(page.getByRole('link', { name: 'Test Role' })).toBeVisible()
-  await expect(page.getByText('Role “Test Role” created.')).toBeVisible()
 })
 
 test('a column toggle shows partly chosen columns, and a row toggle clears a row', async ({
@@ -202,6 +204,7 @@ test('a role in use can’t be deleted; an unused one can, after asking', async 
   await page.getByRole('button', { name: 'Delete Unused Role' }).click()
   const confirm = page.getByRole('dialog', { name: 'Delete the role “Unused Role”?' })
   await confirm.getByRole('button', { name: 'Cancel' }).click()
+  await expect(confirm).toHaveCount(0)
   expect(deleted).toBe(0)
 
   await page.getByRole('button', { name: 'Delete Unused Role' }).click()

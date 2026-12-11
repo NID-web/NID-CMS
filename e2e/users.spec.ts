@@ -139,6 +139,9 @@ test('deactivating asks first, and says it logs them out everywhere', async ({ p
   const confirm = page.getByRole('dialog', { name: 'Deactivate Ravi Kumar?' })
   await expect(confirm.getByText(/logged out everywhere immediately/)).toBeVisible()
   await confirm.getByRole('button', { name: 'Cancel' }).click()
+  // Wait out the closing fade: until it ends, the page behind is aria-hidden and
+  // "Deactivate" finds the dialog's own confirm button, not the page's.
+  await expect(confirm).toHaveCount(0)
   expect(deactivations).toBe(0)
 
   await page.getByRole('button', { name: 'Deactivate' }).click()

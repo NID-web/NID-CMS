@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { components } from '../src/lib/api/schema'
-import { mockApi, startSession } from './mock-api'
+import { EDITOR_NAVIGATION, mockApi, startSession } from './mock-api'
 
 // cms-guide.md §6 (content types, the item list) and §8.1 (the Deleted list).
 
@@ -184,7 +184,7 @@ test('a row opens the item', async ({ page }) => {
   await contentBackend(page)
   await page.goto('/content/news')
   await page.getByRole('row').filter({ hasText: 'News story 3' }).getByText('Unpublished').click()
-  await expect(page).toHaveURL('/content/news/102')
+  await expect(page).toHaveURL('/content/news/102', EDITOR_NAVIGATION)
 })
 
 test('the Deleted tab shows only with delete permission', async ({ page }) => {

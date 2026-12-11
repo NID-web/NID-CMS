@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { components } from '../src/lib/api/schema'
 import { editorBackend, editorUrl, fixture, type Item } from './editor-mock'
+import { EDITOR_NAVIGATION } from './mock-api'
 
 // Creating, publishing, unpublishing, deleting and restoring pages
 // (cms-guide.md §8) against a scripted backend, on a real news item from the
@@ -116,8 +117,11 @@ test('New page: the slug follows the title until typed, and a copy opens as a dr
   await dialog.getByRole('combobox', { name: 'News to copy' }).click()
   await page.getByRole('option', { name: NEWS.title }).click()
   await button(page, 'Create draft').click()
+  // The toast lasts 4 s from the moment it is raised, before the navigation that
+  // follows, which can take longer than that: so look for it first.
+  await expect(page.getByRole('alert').filter({ hasText: 'Draft created.' })).toBeVisible()
 
-  await expect(page).toHaveURL(editorUrl(created))
+  await expect(page).toHaveURL(editorUrl(created), EDITOR_NAVIGATION)
   expect(posts).toEqual([
     {
       type: 'news',
@@ -128,7 +132,6 @@ test('New page: the slug follows the title until typed, and a copy opens as a dr
     },
   ])
   await expect(page.getByRole('heading', { name: 'CMS Test admissions' })).toBeVisible()
-  await expect(page.getByText('Draft created.', { exact: false })).toBeVisible()
   await expect(page.getByText('Not published yet')).toBeVisible()
 })
 
@@ -288,11 +291,14 @@ test('Delete shows where the page is used, then goes to the Deleted tab', async 
   await expect(dialog.getByText(': Section "Latest": hand-picked list')).toBeVisible()
   await dialog.getByRole('button', { name: 'Delete' }).click()
 
+  // The toast lasts 4 s from the moment it is raised, before the navigation that
+  // follows, which can take longer than that: so look for it first. The dialog
+  // says the same, hence the alert role.
+  await expect(
+    page.getByRole('alert').filter({ hasText: 'You can restore it from the Deleted tab' }),
+  ).toBeVisible()
   expect(deleted).toBe(1)
   await expect(page).toHaveURL('/content/news?deleted=true')
-  await expect(
-    page.getByText('You can restore it from the Deleted tab', { exact: false }),
-  ).toBeVisible()
   await expect(page.getByRole('tab', { name: 'Deleted', selected: true })).toBeVisible()
 })
 

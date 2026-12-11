@@ -35,6 +35,14 @@ export const NEWS_EDITOR: Me = {
 }
 
 const ORIGIN = 'http://localhost:3001'
+
+/**
+ * For a client-side navigation into the content editor. The App Router changes
+ * the URL only once the route's payload and chunks have loaded, and the editor's
+ * (Tiptap, ProseMirror) are the heaviest the dev server sends to a fresh
+ * context: with every worker busy that took over 5 s, past expect's default.
+ */
+export const EDITOR_NAVIGATION = { timeout: 15_000 }
 const MINUTE = 60_000
 
 type Reply = { status: number; body?: unknown }

@@ -109,12 +109,14 @@ test('indent and outdent within two levels, then save the whole tree with its re
   await page.goto('/menus')
   await expect(page).toHaveURL('/menus/header')
   await expect(list(page)).toBeVisible()
-  expect(await tree(page)).toEqual([
-    ['About', ['Campuses', 'Leadership']],
-    'Programmes',
-    ['Admissions', ['Fees']],
-    'Archive',
-  ])
+  await expect
+    .poll(() => tree(page))
+    .toEqual([
+      ['About', ['Campuses', 'Leadership']],
+      'Programmes',
+      ['Admissions', ['Fees']],
+      'Archive',
+    ])
   // A page that isn't live is marked (§10.2).
   await expect(list(page).getByRole('listitem', { name: 'Archive' })).toContainText(
     'Not live · Draft',
@@ -130,30 +132,36 @@ test('indent and outdent within two levels, then save the whole tree with its re
   )
 
   await button(page, 'Indent Programmes').click()
-  expect(await tree(page)).toEqual([
-    ['About', ['Campuses', 'Leadership', 'Programmes']],
-    ['Admissions', ['Fees']],
-    'Archive',
-  ])
+  await expect
+    .poll(() => tree(page))
+    .toEqual([
+      ['About', ['Campuses', 'Leadership', 'Programmes']],
+      ['Admissions', ['Fees']],
+      'Archive',
+    ])
   await expect(under(page, 'About').getByRole('listitem', { name: 'Programmes' })).toBeVisible()
 
   // Out from under About: it becomes the next top item, and the pages below it follow it.
   await button(page, 'Outdent Leadership').click()
-  expect(await tree(page)).toEqual([
-    ['About', ['Campuses']],
-    ['Leadership', ['Programmes']],
-    ['Admissions', ['Fees']],
-    'Archive',
-  ])
+  await expect
+    .poll(() => tree(page))
+    .toEqual([
+      ['About', ['Campuses']],
+      ['Leadership', ['Programmes']],
+      ['Admissions', ['Fees']],
+      'Archive',
+    ])
   await button(page, 'Outdent Programmes').click()
   await button(page, 'Hide Archive').click()
-  expect(await tree(page)).toEqual([
-    ['About', ['Campuses']],
-    'Leadership',
-    'Programmes',
-    ['Admissions', ['Fees']],
-    'Archive',
-  ])
+  await expect
+    .poll(() => tree(page))
+    .toEqual([
+      ['About', ['Campuses']],
+      'Leadership',
+      'Programmes',
+      ['Admissions', ['Fees']],
+      'Archive',
+    ])
 
   await button(page, 'Save').click()
   await expect(page.getByText('Header saved. It’s live on the website.')).toBeVisible()
@@ -191,7 +199,9 @@ test('the footer stays flat; a deleted page is marked and the 400 names it', asy
   ).toBeVisible()
 
   await button(page, 'Move Tenders up').click()
-  expect(await tree(page, 'Footer')).toEqual(['Tenders', 'Right To Information', 'Old notice'])
+  await expect
+    .poll(() => tree(page, 'Footer'))
+    .toEqual(['Tenders', 'Right To Information', 'Old notice'])
   await button(page, 'Save').click()
   const alert = page.getByRole('alert').filter({ hasText: 'The menu wasn’t saved' })
   await expect(alert).toContainText('“Old notice”: page 22 is deleted; remove it from the menu')
@@ -233,12 +243,14 @@ test('409 MENU_CHANGED: says so in the backend’s words, and Reload shows the m
   })
   await alert.getByRole('button', { name: 'Reload' }).click()
   await expect(alert).toHaveCount(0)
-  expect(await tree(page)).toEqual([
-    'Archive',
-    ['About', ['Campuses', 'Leadership']],
-    'Programmes',
-    ['Admissions', ['Fees']],
-  ])
+  await expect
+    .poll(() => tree(page))
+    .toEqual([
+      'Archive',
+      ['About', ['Campuses', 'Leadership']],
+      'Programmes',
+      ['Admissions', ['Fees']],
+    ])
   await expect(button(page, 'Save')).toBeDisabled()
 
   // The next save carries the new revision.

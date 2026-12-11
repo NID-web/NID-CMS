@@ -200,6 +200,7 @@ test('an untitled section is asked about before saving', async ({ page }) => {
   const dialog = page.getByRole('dialog', { name: 'Save anyway?' })
   await expect(dialog).toContainText('Every section needs a title.')
   await dialog.getByRole('button', { name: 'Cancel' }).click()
+  await expect(dialog).toHaveCount(0)
   expect(b.saves).toHaveLength(0)
 
   await saveButton(page).click()

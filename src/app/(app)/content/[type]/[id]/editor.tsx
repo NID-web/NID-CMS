@@ -11,7 +11,7 @@ import Switch from '@mui/material/Switch'
 import TextField from '@mui/material/TextField'
 import { useQueryClient } from '@tanstack/react-query'
 import NextLink from 'next/link'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useMe } from '@/components/session'
 import { contentTypeHref } from '@/components/shell/nav'
 import { HindiProvider, HindiText } from '@/components/editor/hindi'
@@ -32,6 +32,7 @@ import {
   type Item,
 } from '@/lib/content-form'
 import { formatDateTime } from '@/lib/dates'
+import { publishMessages } from '@/lib/content-actions'
 import { describeError } from '@/lib/errors'
 import { notify } from '@/lib/notify'
 import {
@@ -53,6 +54,7 @@ import { HindiOutOfDate } from './hindi-notice'
 import { LinksPanel } from './links'
 import { ContactsPanel, FactsPanel } from './lists'
 import { SectionsPanel } from './sections'
+import { StatusActions, type ActionRefusal } from './status-actions'
 import { SeoPanel, TagsPanel } from './tags-seo'
 import { TypeFieldsPanel } from './type-fields'
 
@@ -79,6 +81,10 @@ export function ItemEditor({
   const [state, setState] = useState(initial)
   const [errors, setErrors] = useState<SaveErrors>(NO_ERRORS)
   const [conflict, setConflict] = useState<string | null>(null)
+  // Whether `errors` came from a refused publish (§8.3) rather than a save.
+  const [errorsFrom, setErrorsFrom] = useState<'save' | 'publish'>('save')
+  // Bumped to take the editor to the first marked field once it's on screen.
+  const [jump, setJump] = useState(0)
   const [saving, setSaving] = useState(false)
   // The editor rules' questions before a save (lib/sections.ts), while asked.
   const [asking, setAsking] = useState<string[] | null>(null)
@@ -110,8 +116,29 @@ export function ItemEditor({
     return messages?.length ? messages.map(fieldMessage).join(' ') : undefined
   }
 
+  useEffect(() => {
+    if (jump) goToFirstError()
+  }, [jump])
+
+  // §8.3: a page that isn't complete can't be published; the 400 lists what's
+  // missing, put under its fields as a save's would be.
+  function refused(refusal: ActionRefusal | null) {
+    setConflict(null)
+    setErrors(NO_ERRORS)
+    if (!refusal) return
+    if (refusal.kind === 'message') {
+      setConflict(refusal.message)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    setErrorsFrom('publish')
+    setErrors(placeErrors(publishMessages(refusal.body, form), shownPaths(state, form)))
+    setJump((n) => n + 1)
+  }
+
   async function save(confirmed = false) {
     setConflict(null)
+    setErrorsFrom('save')
     const checked = checkEditorState(state, form, initial.sections)
     setErrors(checked)
     if (hasErrors(checked)) {
@@ -185,6 +212,7 @@ export function ItemEditor({
             useFlexGap
           >
             <ContentStatusChip status={item.status} />
+            <span>{publishedLine(item)}</span>
             <span>
               {typeName} · {item.updatedBy ? `Saved by ${item.updatedBy.name}, ` : 'Saved '}
               {formatDateTime(item.updatedAt)}
@@ -200,6 +228,16 @@ export function ItemEditor({
             >
               Back to the list
             </Button>
+            <StatusActions
+              item={item}
+              typeName={typeName}
+              blockedBy={
+                changed || saving
+                  ? 'Save or undo your changes first: this acts on the page as saved.'
+                  : null
+              }
+              onRefused={refused}
+            />
             {canSave && (
               <Button
                 variant="contained"
@@ -243,7 +281,12 @@ export function ItemEditor({
         </Notice>
       )}
       {errors.general.length > 0 && (
-        <Notice severity="error" title="The page wasn’t saved">
+        <Notice
+          severity="error"
+          title={
+            errorsFrom === 'publish' ? 'The page can’t be published yet' : 'The page wasn’t saved'
+          }
+        >
           <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
             {errors.general.map((m) => (
               <li key={m}>{m}</li>
@@ -252,7 +295,11 @@ export function ItemEditor({
         </Notice>
       )}
       {Object.keys(errors.byPath).length > 0 && errors.general.length === 0 && (
-        <Notice severity="error">The page wasn’t saved. Check the fields marked below.</Notice>
+        <Notice severity="error">
+          {errorsFrom === 'publish'
+            ? 'The page can’t be published yet. Fill in the fields marked below, save, then publish.'
+            : 'The page wasn’t saved. Check the fields marked below.'}
+        </Notice>
       )}
 
       <HindiProvider readOnly={hindiReadOnly} open={readOnly && !hindiReadOnly}>
@@ -475,4 +522,29 @@ export function ItemEditor({
       </ConfirmDialog>
     </>
   )
+}
+
+/** The publish date beside the status chip (§6 `publishedAt`; §8.1 sets it on first publish). */
+function publishedLine(item: Item): string {
+  if (!item.publishedAt) return 'Not published yet'
+  const when = formatDateTime(item.publishedAt)
+  if (item.status === 'PUBLISHED') return `Published ${when}`
+  return `Publish date ${when}`
+}
+
+/**
+ * Scrolls to the first field marked with an error and puts the cursor in it;
+ * with none marked (only general messages), to the top, where they're listed.
+ */
+function goToFirstError() {
+  const marked = document.querySelector<HTMLElement>('main .Mui-error')
+  if (!marked) {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    return
+  }
+  const field = marked.closest('.MuiFormControl-root, .MuiBox-root') ?? marked
+  field.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  field
+    .querySelector<HTMLElement>('input:not([type=hidden]), textarea, [contenteditable=true]')
+    ?.focus({ preventScroll: true })
 }

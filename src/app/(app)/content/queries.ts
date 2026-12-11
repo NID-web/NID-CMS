@@ -80,3 +80,31 @@ export function useContentPicker(type: string | undefined, search: string, enabl
     placeholderData: (previous) => previous,
   })
 }
+
+/**
+ * §8.1: a free slug made from the title, for a new page. Kept for a minute:
+ * the slug is checked again on create, and a taken one comes back as a 400.
+ */
+export function useSlugSuggestion(title: string) {
+  const trimmed = title.trim()
+  return useQuery({
+    queryKey: ['cms', 'slug-suggestion', trimmed],
+    queryFn: () =>
+      unwrap(cms.GET('/cms/slug-suggestion', { params: { query: { title: trimmed } } })),
+    enabled: trimmed !== '',
+    staleTime: 60_000,
+    placeholderData: (previous) => previous,
+  })
+}
+
+/** §8.1, §8.4: where the page is used (menus, pages linking to it), for the delete step. */
+export function useContentUsage(id: number, enabled: boolean) {
+  return useQuery({
+    queryKey: [...CONTENT_ITEMS_KEY, 'usage', id],
+    queryFn: () => unwrap(cms.GET('/cms/content-items/{id}/usage', { params: { path: { id } } })),
+    enabled,
+    // Asked afresh each time the dialog opens: someone may have linked it since.
+    staleTime: 0,
+    gcTime: 0,
+  })
+}

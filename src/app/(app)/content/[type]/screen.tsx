@@ -1,5 +1,6 @@
 'use client'
 
+import AddOutlined from '@mui/icons-material/AddOutlined'
 import SearchOutlined from '@mui/icons-material/SearchOutlined'
 import StarRounded from '@mui/icons-material/StarRounded'
 import Box from '@mui/material/Box'
@@ -19,11 +20,24 @@ import TableRow from '@mui/material/TableRow'
 import Tabs from '@mui/material/Tabs'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
+import { visuallyHidden } from '@mui/utils'
+import { useQueryClient } from '@tanstack/react-query'
 import NextLink from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import { contentTypeHref } from '@/components/shell/nav'
-import { ActionBand, ErrorNotice, Loading, Notice, PageHeader, Pager } from '@/components/ui'
+import {
+  ActionBand,
+  ConfirmDialog,
+  ErrorNotice,
+  Loading,
+  Notice,
+  PageHeader,
+  Pager,
+} from '@/components/ui'
+import { ApiError, bodyMessage, cms } from '@/lib/api/client'
+import { CONTENT_ITEMS_KEY, CONTENT_TYPES_KEY } from '@/lib/api/query-keys'
+import { restoreOutcome } from '@/lib/content-actions'
 import {
   changeListState,
   isFiltered,
@@ -39,12 +53,13 @@ import {
   type ContentStatus,
 } from '@/lib/content-list'
 import { formatDate, formatDateTime, formatRelative } from '@/lib/dates'
+import { notify } from '@/lib/notify'
 import { useDepartments } from '../../departments/queries'
 import { useContentItems, useContentTypes } from '../queries'
 import { ContentStatusChip } from '../status-chip'
+import { NewPageDialog } from './new-page-dialog'
 
 const SEARCH_DELAY_MS = 300
-const COLUMNS = 6
 
 // cms-guide.md §6 (GET /cms/content-items) and §8.1 (the Deleted list).
 export function ContentListScreen({ type }: { type: string }) {
@@ -71,12 +86,23 @@ export function ContentListScreen({ type }: { type: string }) {
       key={type}
       type={type}
       name={contentType.displayName}
+      canCreate={contentType.can.create}
       canDelete={contentType.can.delete}
     />
   )
 }
 
-function ItemList({ type, name, canDelete }: { type: string; name: string; canDelete: boolean }) {
+function ItemList({
+  type,
+  name,
+  canCreate,
+  canDelete,
+}: {
+  type: string
+  name: string
+  canCreate: boolean
+  canDelete: boolean
+}) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -89,6 +115,8 @@ function ItemList({ type, name, canDelete }: { type: string; name: string; canDe
   const departments = useDepartments()
   // Read once per visit: "3 hours ago" doesn't need to tick.
   const [now] = useState(() => Date.now())
+  const [creating, setCreating] = useState(false)
+  const [restoring, setRestoring] = useState<ContentListItem | null>(null)
 
   // A new page or tab is a step Back can undo, and starts at the top; a
   // filter replaces the URL and leaves the filters where they are on screen.
@@ -128,7 +156,23 @@ function ItemList({ type, name, canDelete }: { type: string; name: string; canDe
 
   return (
     <>
-      <PageHeader title={name} />
+      <PageHeader
+        title={name}
+        actions={
+          // §6 `can.create`: for at least one department; the dialog offers which.
+          canCreate && (
+            <Button
+              variant="contained"
+              startIcon={<AddOutlined />}
+              onClick={() => setCreating(true)}
+            >
+              New page
+            </Button>
+          )
+        }
+      />
+      {creating && <NewPageDialog type={type} typeName={name} onClose={() => setCreating(false)} />}
+      {restoring && <RestoreDialog item={restoring} onClose={() => setRestoring(null)} />}
 
       {canDelete && (
         <Tabs
@@ -256,6 +300,13 @@ function ItemList({ type, name, canDelete }: { type: string; name: string; canDe
                   <TableCell>Featured</TableCell>
                   <TableCell>{state.deleted ? 'Deleted' : 'Updated'}</TableCell>
                   <TableCell>Published</TableCell>
+                  {state.deleted && (
+                    <TableCell>
+                      <Box component="span" sx={visuallyHidden}>
+                        Actions
+                      </Box>
+                    </TableCell>
+                  )}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -267,11 +318,12 @@ function ItemList({ type, name, canDelete }: { type: string; name: string; canDe
                     deleted={state.deleted}
                     now={now}
                     onOpen={(href) => router.push(href)}
+                    onRestore={() => setRestoring(item)}
                   />
                 ))}
                 {!data.items.length && (
                   <TableRow>
-                    <TableCell colSpan={COLUMNS} sx={{ py: 4, textAlign: 'center' }}>
+                    <TableCell colSpan={state.deleted ? 7 : 6} sx={{ py: 4, textAlign: 'center' }}>
                       <EmptyList
                         name={name}
                         deleted={state.deleted}
@@ -348,6 +400,7 @@ function ItemRow({
   deleted,
   now,
   onOpen,
+  onRestore,
 }: {
   item: ContentListItem
   /** Null in the Deleted list: a deleted item has no edit screen (§6: 404). */
@@ -355,6 +408,7 @@ function ItemRow({
   deleted: boolean
   now: number
   onOpen: (href: string) => void
+  onRestore: () => void
 }) {
   const when = deleted ? item.deletedAt : item.updatedAt
   return (
@@ -415,6 +469,70 @@ function ItemRow({
           </Typography>
         )}
       </TableCell>
+      {deleted && (
+        <TableCell sx={{ textAlign: 'right' }}>
+          {/* §8.1 `canDelete`: delete permission for this page's department. */}
+          {item.canDelete && (
+            <Button size="small" onClick={onRestore} aria-label={`Restore ${item.title}`}>
+              Restore
+            </Button>
+          )}
+        </TableCell>
+      )}
     </TableRow>
+  )
+}
+
+/**
+ * §8.4: Restore brings a deleted page back; a published page comes back
+ * unpublished, so someone checks it before it goes live again.
+ */
+function RestoreDialog({ item, onClose }: { item: ContentListItem; onClose: () => void }) {
+  const queryClient = useQueryClient()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<unknown>(null)
+
+  async function restore() {
+    setBusy(true)
+    setError(null)
+    try {
+      const {
+        data,
+        error: body,
+        response,
+      } = await cms.POST('/cms/content-items/{id}/restore', {
+        params: { path: { id: item.id } },
+      })
+      if (!response.ok || !data) {
+        throw new ApiError(response.status, bodyMessage(body) ?? response.statusText, body)
+      }
+      void queryClient.invalidateQueries({ queryKey: [...CONTENT_ITEMS_KEY, 'list'] })
+      void queryClient.invalidateQueries({ queryKey: CONTENT_TYPES_KEY, exact: true })
+      notify(
+        data.status === 'DRAFT'
+          ? `“${data.title}” was restored as a draft.`
+          : `“${data.title}” was restored, unpublished. Publish it once it’s checked.`,
+        'success',
+      )
+      onClose()
+    } catch (e) {
+      setError(e)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <ConfirmDialog
+      open
+      title="Restore this page?"
+      confirmLabel="Restore"
+      busy={busy}
+      onConfirm={() => void restore()}
+      onClose={onClose}
+    >
+      {error !== null && <ErrorNotice error={error} />}“{item.title}” comes back to the CMS lists.{' '}
+      {restoreOutcome(item.status)}
+    </ConfirmDialog>
   )
 }

@@ -1,0 +1,232 @@
+{
+  "id": 10,
+  "contentType": {
+    "key": "programme",
+    "displayName": "Programme"
+  },
+  "title": "Doctor of Philosophy (PhD) in Design",
+  "titleHi": "डिज़ाइन में डॉक्टर ऑफ फिलॉसफी (पीएच.डी.)",
+  "slug": "doctorate",
+  "summary": "NID's doctoral programme in Design, established in 2017, combining practice-led and theory-led research.",
+  "summaryHi": null,
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-07T19:54:08.027Z",
+  "expiryAt": null,
+  "isFeatured": false,
+  "orderIndex": null,
+  "department": {
+    "id": 1,
+    "key": "web",
+    "name": "Web"
+  },
+  "thumbnail": {
+    "id": "cmu8oqvcp0000d68hzzzadf8a",
+    "url": "http://localhost:8080/phd-hero-1.jpg",
+    "altText": "PhD in Design at NID",
+    "title": null,
+    "caption": null,
+    "mimeType": "image/jpeg",
+    "width": 1200,
+    "height": 628,
+    "focal": null
+  },
+  "hero": {
+    "mode": "STATIC",
+    "media": [
+      {
+        "id": "cmu8oqvcp0000d68hzzzadf8a",
+        "url": "http://localhost:8080/phd-hero-1.jpg",
+        "altText": "PhD in Design at NID",
+        "title": null,
+        "caption": null,
+        "mimeType": "image/jpeg",
+        "width": 1200,
+        "height": 628,
+        "focal": null
+      }
+    ]
+  },
+  "fields": {
+    "programmeType": "PHD",
+    "duration": "3-5 years",
+    "durationHi": null,
+    "eligibility": "A Master's degree in Design or a related field, subject to a written test and interview.",
+    "eligibilityHi": null,
+    "curriculumOverview": "A research-driven programme combining coursework, a qualifying review, and an original dissertation under faculty guidance.",
+    "curriculumOverviewHi": null,
+    "partnerInstitution": null,
+    "partnerInstitutionHi": null,
+    "collaborationCountry": null,
+    "collaborationCountryHi": null
+  },
+  "links": {
+    "disciplines": [],
+    "campuses": [],
+    "people": [],
+    "studentWorks": []
+  },
+  "sections": [
+    {
+      "id": 690,
+      "sectionType": "SPECIFIC",
+      "title": "About",
+      "titleHi": null,
+      "orderIndex": 1,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 1782,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "The PhD programme in Design at the National Institute of Design (NID) began in 2017, extending the Institute's commitment to research across design and allied fields. Grounded in NID's interdisciplinary approach, it brings together the sensibilities of design, the inquiry of science and the possibilities of technology. Building on the principles of Learning to Know and Learning to Do, doctoral research at NID offers educators and professionals in Design and allied creative fields an opportunity to investigate underexplored aspects of the discipline and contribute to the evolving body of knowledge in design, design education and practice.",
+          "textHi": "राष्ट्रीय डिज़ाइन संस्थान (एनआईडी) में डिज़ाइन के क्षेत्र में पीएच.डी. कार्यक्रम वर्ष 2017 में प्रारंभ किया गया, जो डिज़ाइन एवं संबद्ध क्षेत्रों में अनुसंधान के प्रति संस्थान की प्रतिबद्धता का विस्तार है। एनआईडी के अंतर्विषयक दृष्टिकोण पर आधारित यह कार्यक्रम कला की संवेदनशीलता, विज्ञान की अन्वेषण प्रवृत्ति और प्रौद्योगिकी की संभावनाओं को एक साथ जोड़ता है। जानने के लिए सीखना और करने के लिए सीखना के सिद्धांतों पर आधारित एनआईडी का डॉक्टरेट अनुसंधान, डिज़ाइन एवं संबद्ध रचनात्मक क्षेत्रों के शिक्षकों और पेशेवरों को इस विषय के अपेक्षाकृत कम अन्वेषित पहलुओं का अध्ययन करने तथा डिज़ाइन, डिज़ाइन शिक्षा एवं व्यावसायिक अभ्यास के निरंतर विकसित होते ज्ञान भंडार में योगदान देने का अवसर प्रदान करता है।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 1783,
+          "blockType": "TEXT",
+          "orderIndex": 2,
+          "text": "Design, as a field of inquiry, extends across objects, communication, services, interfaces and the systems that connect them. Understanding these requires in-depth investigation and the creative synthesis of information and ideas drawn from diverse disciplines and experiences. Research at NID engages with this breadth, encouraging scholars to examine design expressions, methods and practices, and to explore their relevance to problem-solving in different contexts. The emphasis is on sustained inquiry, critical reflection and the development of original knowledge that can advance both the understanding and application of design.",
+          "textHi": "अनुसंधान के एक क्षेत्र के रूप में डिज़ाइन का विस्तार वस्तुओं, संचार, सेवाओं, इंटरफेस तथा उन्हें परस्पर जोड़ने वाली प्रणालियों तक है। इन्हें समझने के लिए गहन अनुसंधान तथा विभिन्न विषयों और अनुभवों से प्राप्त सूचनाओं एवं विचारों के रचनात्मक समन्वय की आवश्यकता होती है। एनआईडी में अनुसंधान इस व्यापकता को ध्यान में रखते हुए शोधार्थियों को डिज़ाइन की अभिव्यक्तियों, पद्धतियों एवं प्रथाओं का अध्ययन करने तथा विभिन्न संदर्भों में समस्या-समाधान के लिए उनकी प्रासंगिकता का अन्वेषण करने हेतु प्रोत्साहित करता है। इसमें निरंतर अनुसंधान, आलोचनात्मक चिंतन तथा मौलिक ज्ञान के विकास पर विशेष बल दिया जाता है, जिससे डिज़ाइन की समझ और उसके अनुप्रयोग, दोनों को आगे बढ़ाया जा सके।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 1784,
+          "blockType": "TEXT",
+          "orderIndex": 3,
+          "text": "The PhD seeks to:",
+          "textHi": "पीएच.डी. कार्यक्रम के उद्देश्य:",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 1785,
+          "blockType": "TEXT",
+          "orderIndex": 4,
+          "text": "<ul><li>Foster original research and new knowledge about the nature and practice of design.</li><li>Deepen understanding of design expressions, methods and the role of design in problem-solving.</li><li>Advance NID's principles of Learning to Know and Learning to Do.</li><li>Encourage collaboration in research, scholarship, design development and service.</li><li>Enable engagement with design theorists and practitioners across disciplines.</li><li>Contribute to design for dignity, service to society, meaningful change and sustainability.</li></ul>",
+          "textHi": "<ul><li>डिज़ाइन की प्रकृति एवं व्यावहारिक प्रक्रियाओं से संबंधित मौलिक अनुसंधान और नवीन ज्ञान के सृजन को प्रोत्साहित करना।</li><li>डिज़ाइन की अभिव्यक्तियों, पद्धतियों तथा समस्या-समाधान में डिज़ाइन की भूमिका के संबंध में गहन समझ विकसित करना।</li><li>एनआईडी के जानने के लिए सीखना और करने के लिए सीखना के सिद्धांतों को आगे बढ़ाना।</li><li>अनुसंधान, विद्वत्तापूर्ण अध्ययन, डिज़ाइन विकास एवं सेवा के क्षेत्रों में सहयोग को प्रोत्साहित करना।</li><li>विभिन्न विषयों के डिज़ाइन सिद्धांतकारों एवं व्यावसायिक विशेषज्ञों के साथ संवाद और सहभागिता को बढ़ावा देना।</li><li>मानवीय गरिमा के लिए डिज़ाइन, समाज सेवा, सार्थक परिवर्तन एवं टिकाऊपन में योगदान देना।</li></ul>",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 1786,
+          "blockType": "TEXT",
+          "orderIndex": 5,
+          "text": "Doctoral research at NID can be undertaken through two approaches: practice-led and theory-led research. In practice-led research, creative practice forms an integral part of the investigation and serves as a means of generating new knowledge. Outcomes may take varied forms, including objects, images, films, fashion, design collections, models, samples, prototypes, digital media, performances and exhibitions. These creative outcomes must be contextualised within the doctoral submission. Theory-led research examines the nature of design practice and seeks to advance knowledge about or within practice. It may be presented entirely through a written doctoral thesis, without requiring a creative outcome. Both approaches offer distinct yet complementary ways of examining design in depth and extending the boundaries of the discipline.",
+          "textHi": "एनआईडी में डॉक्टरेट अनुसंधान दो दृष्टिकोणों के माध्यम से किया जा सकता है: अभ्यास-आधारित अनुसंधान और सिद्धांत-आधारित अनुसंधान। अभ्यास-आधारित अनुसंधान में रचनात्मक अभ्यास शोध प्रक्रिया का एक अभिन्न अंग होता है तथा नवीन ज्ञान के सृजन के माध्यम के रूप में कार्य करता है। इसके परिणाम विभिन्न स्वरूपों में हो सकते हैं, जिनमें वस्तुएँ, चित्र, फिल्में, फैशन, डिज़ाइन संग्रह, मॉडल, नमूने, प्रोटोटाइप, डिजिटल मीडिया, प्रस्तुतियाँ एवं प्रदर्शनियाँ शामिल हैं। इन रचनात्मक परिणामों को डॉक्टरेट हेतु प्रस्तुत शोधकार्य में उचित संदर्भ सहित सम्मिलित करना आवश्यक है। सिद्धांत-आधारित अनुसंधान में डिज़ाइन अभ्यास की प्रकृति का अध्ययन किया जाता है तथा डिज़ाइन अभ्यास से संबंधित अथवा उसके अंतर्गत विद्यमान ज्ञान को आगे बढ़ाने का प्रयास किया जाता है। इसे किसी रचनात्मक परिणाम की अनिवार्यता के बिना पूर्णतः लिखित डॉक्टरेट शोध-प्रबंध के रूप में प्रस्तुत किया जा सकता है। दोनों दृष्टिकोण डिज़ाइन का गहन अध्ययन करने तथा इस विषय की सीमाओं का विस्तार करने के लिए विशिष्ट, किंतु परस्पर पूरक मार्ग प्रदान करते हैं।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 1787,
+          "blockType": "TEXT",
+          "orderIndex": 6,
+          "text": "The doctoral journey encourages scholars to engage with design theorists and practitioners across a wide range of fields, creating opportunities for collaboration in research, scholarship, design development and service. Grounded in NID's philosophy of learning by doing and learning from the field, the work is expected to go beyond academic inquiry to contribute to design practice and its meaningful application. A doctoral thesis builds on this sustained investigation, extending the body of knowledge and the application of design thinking, processes and practice. Its contributions may also find expression in new design collections, objects, communication, services and strategies that respond to the needs of people, society, industry and the environment.",
+          "textHi": "डॉक्टरेट की शोध यात्रा शोधार्थियों को विभिन्न क्षेत्रों के डिज़ाइन सिद्धांतकारों एवं व्यावसायिक विशेषज्ञों के साथ संवाद और सहभागिता करने के लिए प्रोत्साहित करती है, जिससे अनुसंधान, विद्वत्तापूर्ण अध्ययन, डिज़ाइन विकास एवं सेवा के क्षेत्रों में सहयोग के अवसर सृजित होते हैं। एनआईडी के करके सीखना और क्षेत्रीय अनुभवों से सीखना के दर्शन पर आधारित इस शोधकार्य से अपेक्षा की जाती है कि वह शैक्षणिक अनुसंधान से आगे बढ़कर डिज़ाइन अभ्यास और उसके सार्थक अनुप्रयोग में योगदान दे। डॉक्टरेट शोध-प्रबंध इस निरंतर अनुसंधान पर आधारित होता है, जो डिज़ाइन संबंधी ज्ञान भंडार तथा डिज़ाइन चिंतन, प्रक्रियाओं और अभ्यास के अनुप्रयोग का विस्तार करता है। इसके योगदान नवीन डिज़ाइन संग्रहों, वस्तुओं, संचार माध्यमों, सेवाओं एवं रणनीतियों के रूप में भी अभिव्यक्त हो सकते हैं, जो लोगों, समाज, उद्योग और पर्यावरण की आवश्यकताओं के अनुरूप हों।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 1788,
+          "blockType": "TEXT",
+          "orderIndex": 7,
+          "text": "The PhD is offered in both full-time and part-time modes. Full-time scholars are required to be present on campus throughout their doctoral study, while part-time scholars attend scheduled coursework, seminars and other academic requirements in person as required by the Institute. Doctoral researchers can access facilities across NID's Ahmedabad, Gandhinagar and Bengaluru campuses, providing opportunities to engage with the wider academic and research environment of the Institute.",
+          "textHi": "पीएच.डी. कार्यक्रम पूर्णकालिक एवं अंशकालिक, दोनों स्वरूपों में उपलब्ध है। पूर्णकालिक शोधार्थियों के लिए डॉक्टरेट अध्ययन की संपूर्ण अवधि के दौरान परिसर में उपस्थित रहना अनिवार्य है, जबकि अंशकालिक शोधार्थियों को संस्थान की आवश्यकताओं के अनुसार निर्धारित पाठ्यकार्य (कोर्सवर्क), संगोष्ठियों एवं अन्य शैक्षणिक गतिविधियों में व्यक्तिगत रूप से उपस्थित होना आवश्यक है। डॉक्टरेट शोधार्थी एनआईडी के अहमदाबाद, गांधीनगर और बेंगलुरु परिसरों में उपलब्ध सुविधाओं का उपयोग कर सकते हैं, जिससे उन्हें संस्थान के व्यापक शैक्षणिक एवं अनुसंधान परिवेश से जुड़ने के अवसर प्राप्त होते हैं।",
+          "media": null,
+          "item": null,
+          "url": null
+        }
+      ],
+      "structured": null
+    },
+    {
+      "id": 691,
+      "sectionType": "SPECIFIC",
+      "title": "Apply",
+      "titleHi": null,
+      "orderIndex": 2,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 1789,
+          "blockType": "LINK",
+          "orderIndex": 1,
+          "text": "Apply via NID Admissions",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": "https://admissions.nid.edu/"
+        }
+      ],
+      "structured": null
+    }
+  ],
+  "facts": [
+    {
+      "id": 42,
+      "label": "Duration",
+      "labelHi": null,
+      "value": "5 years",
+      "valueHi": null
+    },
+    {
+      "id": 43,
+      "label": "Campus",
+      "labelHi": null,
+      "value": "Ahmedabad",
+      "valueHi": null
+    },
+    {
+      "id": 44,
+      "label": "Mode",
+      "labelHi": null,
+      "value": "Full-time and part-time",
+      "valueHi": null
+    }
+  ],
+  "contacts": [],
+  "tags": [],
+  "seo": {
+    "metaTitle": "Doctor of Philosophy (PhD) in Design | National Institute of Design",
+    "metaDescription": "NID's doctoral programme in Design, established in 2017, combining practice-led and theory-led research.",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "ogImage": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null
+  },
+  "hindi": {
+    "hasTranslation": true,
+    "hindiTextUpdatedAt": "2026-12-10T17:56:12.150Z"
+  },
+  "createdAt": "2026-09-04T07:56:58.607Z",
+  "createdBy": null,
+  "updatedAt": "2026-12-10T17:56:12.176Z",
+  "updatedBy": null,
+  "pendingChange": null,
+  "lastRejection": null,
+  "can": {
+    "create": true,
+    "edit": true,
+    "editHindi": true,
+    "delete": true,
+    "approve": true,
+    "approveHindi": true,
+    "publishDirectly": true
+  }
+}

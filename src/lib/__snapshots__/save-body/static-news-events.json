@@ -1,0 +1,92 @@
+{
+  "expectedUpdatedAt": "2026-12-05T17:46:14.804Z",
+  "title": "News & Events",
+  "titleHi": null,
+  "summary": "The latest news, announcements, and events from the National Institute of Design.",
+  "summaryHi": null,
+  "publishedAt": "2026-12-05T17:46:14.736Z",
+  "expiryAt": null,
+  "isFeatured": false,
+  "orderIndex": null,
+  "departmentId": 1,
+  "thumbnailMediaId": null,
+  "hero": null,
+  "fields": null,
+  "links": {},
+  "sections": [
+    {
+      "sectionType": "STRUCTURED",
+      "title": "Featured",
+      "titleHi": null,
+      "isEnabled": true,
+      "structured": {
+        "contentTypeKey": "news",
+        "mode": "DYNAMIC",
+        "filter": {
+          "isFeatured": true
+        },
+        "sort": "publishedAt:desc",
+        "resultLimit": 6
+      }
+    },
+    {
+      "sectionType": "STRUCTURED",
+      "title": "Latest News",
+      "titleHi": null,
+      "isEnabled": true,
+      "structured": {
+        "contentTypeKey": "news",
+        "mode": "DYNAMIC",
+        "filter": null,
+        "sort": "publishedAt:desc",
+        "resultLimit": 12
+      }
+    },
+    {
+      "sectionType": "STRUCTURED",
+      "title": "Events",
+      "titleHi": null,
+      "isEnabled": true,
+      "structured": {
+        "contentTypeKey": "event",
+        "mode": "CURATED",
+        "itemIds": [
+          1219
+        ],
+        "resultLimit": null
+      }
+    },
+    {
+      "sectionType": "STRUCTURED",
+      "title": "Workshops",
+      "titleHi": null,
+      "isEnabled": true,
+      "structured": {
+        "contentTypeKey": "workshop",
+        "mode": "DYNAMIC",
+        "filter": null,
+        "sort": "publishedAt:desc",
+        "resultLimit": 12
+      }
+    }
+  ],
+  "facts": [],
+  "contacts": [],
+  "tagIds": [],
+  "seo": {
+    "metaTitle": "News & Events | National Institute of Design",
+    "metaDescription": "The latest news, announcements, and events from the National Institute of Design.",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null,
+    "ogImageMediaId": null
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "expectedUpdatedAt": "2026-12-11T06:28:02.742Z",
+  "title": "Bachelor of Design (B.Des.)",
+  "titleHi": null,
+  "summary": "A four-year programme at the Ahmedabad campus, across Industrial, Communication, Textile/Apparel/Lifestyle & Accessory, and Ceramic & Glass Design.",
+  "summaryHi": null,
+  "publishedAt": "2026-12-07T18:34:14.947Z",
+  "expiryAt": null,
+  "isFeatured": false,
+  "orderIndex": null,
+  "departmentId": 1,
+  "thumbnailMediaId": "cmu8oqlvv0000b68h1od8v50s",
+  "hero": {
+    "mediaIds": [
+      "cmu8oqlvv0000b68h1od8v50s"
+    ]
+  },
+  "fields": {
+    "programmeType": "BDES",
+    "duration": "4 years",
+    "durationHi": null,
+    "eligibility": "10+2 in any stream, subject to qualifying the Design Aptitude Test (DAT).",
+    "eligibilityHi": null,
+    "curriculumOverview": "A foundation year of design fundamentals followed by three years of specialised studio practice, live projects, and a graduation project.",
+    "curriculumOverviewHi": null,
+    "partnerInstitution": null,
+    "partnerInstitutionHi": null,
+    "collaborationCountry": null,
+    "collaborationCountryHi": null
+  },
+  "links": {
+    "disciplines": [
+      13,
+      874,
+      860,
+      862,
+      864,
+      866,
+      868,
+      870,
+      852,
+      872
+    ],
+    "campuses": [
+      5
+    ],
+    "people": []
+  },
+  "sections": [
+    {
+      "sectionType": "SPECIFIC",
+      "title": "About",
+      "titleHi": null,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "blockType": "TEXT",
+          "text": "NID's four-year B.Des. programme operates exclusively at the Ahmedabad campus, across four faculty areas: Industrial Design, Communication Design, Textile/Apparel/Lifestyle & Accessory Design, and Ceramic & Glass Design. The curriculum emphasises creative innovation and quality through experiential learning, student-centred approaches, and interdisciplinary knowledge. Students develop problem-solving capabilities while understanding a user-based and culture-centric approach to design, balancing technical fundamentals with real-world application to benefit users, society, and industry.",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "Admissions occur via the Design Aptitude Test (DAT), across two stages, at <strong>admissions.nid.edu</strong>.",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "IMAGE",
+          "text": null,
+          "mediaId": "cmu8oqlxv0001b68hmkehl014",
+          "itemId": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sectionType": "STRUCTURED",
+      "title": "Faculties & Disciplines",
+      "titleHi": null,
+      "isEnabled": true,
+      "structured": {
+        "contentTypeKey": "discipline",
+        "mode": "CURATED",
+        "itemIds": [
+          860,
+          862,
+          864,
+          866,
+          868,
+          870,
+          852,
+          872,
+          874
+        ],
+        "resultLimit": null
+      }
+    },
+    {
+      "sectionType": "SPECIFIC",
+      "title": "Apply",
+      "titleHi": "आवेदन कैसे करें",
+      "isEnabled": true,
+      "blocks": [
+        {
+          "blockType": "TEXT",
+          "text": "Admission to all programmes at NID is on the basis of the candidates' performance in two stages of the Design Aptitude Test (DAT). The objective of these exams is to assess the knowledge, skills and behavioural qualities of candidates. Please access admissions.nid.edu to apply online.",
+          "textHi": "एनआईडी के सभी कार्यक्रमों में प्रवेश उम्मीदवारों के डिज़ाइन अभिरुचि परीक्षा (डीएटी) के दो चरणों में निष्पादन के आधार पर होता है। इन परीक्षाओं का उद्देश्य उम्मीदवारों के ज्ञान, कौशल एवं व्यवहारगत गुणों का आकलन करना है। ऑनलाइन आवेदन करने के लिए admissions.nid.edu वेबसाइट देखें।",
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "LINK",
+          "text": "Apply",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": "https://admissions.nid.edu"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "label": "Duration",
+      "value": "Content need to be provided or added by NID",
+      "labelHi": null,
+      "valueHi": null
+    },
+    {
+      "label": "Campus",
+      "value": "Ahmedabad",
+      "labelHi": null,
+      "valueHi": null
+    }
+  ],
+  "contacts": [],
+  "tagIds": [],
+  "seo": {
+    "metaTitle": "Bachelor of Design (B.Des.) | National Institute of Design",
+    "metaDescription": "A four-year programme at the Ahmedabad campus, across Industrial, Communication, Textile/Apparel/Lifestyle & Accessory, and Ceramic & Glass Design.",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null,
+    "ogImageMediaId": null
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "id": 8,
+  "contentType": {
+    "key": "programme",
+    "displayName": "Programme"
+  },
+  "title": "Bachelor of Design (B.Des.)",
+  "titleHi": null,
+  "slug": "bachelor-of-design",
+  "summary": "A four-year programme at the Ahmedabad campus, across Industrial, Communication, Textile/Apparel/Lifestyle & Accessory, and Ceramic & Glass Design.",
+  "summaryHi": null,
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-07T18:34:14.947Z",
+  "expiryAt": null,
+  "isFeatured": false,
+  "orderIndex": null,
+  "department": {
+    "id": 1,
+    "key": "web",
+    "name": "Web"
+  },
+  "thumbnail": {
+    "id": "cmu8oqlvv0000b68h1od8v50s",
+    "url": "http://localhost:8080/bdes-hero-1.jpg",
+    "altText": "Bachelor of Design at NID",
+    "title": null,
+    "caption": null,
+    "mimeType": "image/jpeg",
+    "width": 1200,
+    "height": 628,
+    "focal": null
+  },
+  "hero": {
+    "mode": "STATIC",
+    "media": [
+      {
+        "id": "cmu8oqlvv0000b68h1od8v50s",
+        "url": "http://localhost:8080/bdes-hero-1.jpg",
+        "altText": "Bachelor of Design at NID",
+        "title": null,
+        "caption": null,
+        "mimeType": "image/jpeg",
+        "width": 1200,
+        "height": 628,
+        "focal": null
+      }
+    ]
+  },
+  "fields": {
+    "programmeType": "BDES",
+    "duration": "4 years",
+    "durationHi": null,
+    "eligibility": "10+2 in any stream, subject to qualifying the Design Aptitude Test (DAT).",
+    "eligibilityHi": null,
+    "curriculumOverview": "A foundation year of design fundamentals followed by three years of specialised studio practice, live projects, and a graduation project.",
+    "curriculumOverviewHi": null,
+    "partnerInstitution": null,
+    "partnerInstitutionHi": null,
+    "collaborationCountry": null,
+    "collaborationCountryHi": null
+  },
+  "links": {
+    "disciplines": [
+      {
+        "id": 13,
+        "slug": "film-and-video-communication",
+        "title": "Film and Video Communication",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      },
+      {
+        "id": 874,
+        "slug": "foundation-programme-bdes",
+        "title": "Foundation Programme",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      },
+      {
+        "id": 860,
+        "slug": "film-and-video-communication-bdes",
+        "title": "Film and Video Communication (B.Des.)",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      },
+      {
+        "id": 862,
+        "slug": "exhibition-design-bdes",
+        "title": "Exhibition Design (B.Des.)",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      },
+      {
+        "id": 864,
+        "slug": "animation-film-design-bdes",
+        "title": "Animation Film Design (B.Des.)",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      },
+      {
+        "id": 866,
+        "slug": "graphic-design-bdes",
+        "title": "Graphic Design (B.Des.)",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      },
+      {
+        "id": 868,
+        "slug": "ceramic-glass-design-bdes",
+        "title": "Ceramic & Glass Design (B.Des.)",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      },
+      {
+        "id": 870,
+        "slug": "furniture-and-interior-design-bdes",
+        "title": "Furniture and Interior Design (B.Des.)",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      },
+      {
+        "id": 852,
+        "slug": "product-design-bdes",
+        "title": "Product Design (B.Des.)",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      },
+      {
+        "id": 872,
+        "slug": "textile-design-bdes",
+        "title": "Textile Design (B.Des.)",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      }
+    ],
+    "campuses": [
+      {
+        "id": 5,
+        "slug": "ahmedabad-campus",
+        "title": "Ahmedabad Campus",
+        "contentTypeKey": "campus",
+        "status": "PUBLISHED",
+        "deleted": false
+      }
+    ],
+    "people": [],
+    "studentWorks": [
+      {
+        "id": 15,
+        "slug": "ar-application-for-hearing-impaired",
+        "title": "AR Application for Hearing Impaired",
+        "contentTypeKey": "student_work",
+        "status": "PUBLISHED",
+        "deleted": false
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": 1141,
+      "sectionType": "SPECIFIC",
+      "title": "About",
+      "titleHi": null,
+      "orderIndex": 1,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 3141,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "NID's four-year B.Des. programme operates exclusively at the Ahmedabad campus, across four faculty areas: Industrial Design, Communication Design, Textile/Apparel/Lifestyle & Accessory Design, and Ceramic & Glass Design. The curriculum emphasises creative innovation and quality through experiential learning, student-centred approaches, and interdisciplinary knowledge. Students develop problem-solving capabilities while understanding a user-based and culture-centric approach to design, balancing technical fundamentals with real-world application to benefit users, society, and industry.",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 3142,
+          "blockType": "TEXT",
+          "orderIndex": 2,
+          "text": "Admissions occur via the Design Aptitude Test (DAT), across two stages, at <strong>admissions.nid.edu</strong>.",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 3143,
+          "blockType": "IMAGE",
+          "orderIndex": 3,
+          "text": null,
+          "textHi": null,
+          "media": {
+            "id": "cmu8oqlxv0001b68hmkehl014",
+            "url": "http://localhost:8080/bdes-hero-2.jpg",
+            "altText": "Bachelor of Design at NID",
+            "title": null,
+            "caption": null,
+            "mimeType": "image/jpeg",
+            "width": 1200,
+            "height": 628,
+            "focal": null
+          },
+          "item": null,
+          "url": null
+        }
+      ],
+      "structured": null
+    },
+    {
+      "id": 1142,
+      "sectionType": "STRUCTURED",
+      "title": "Faculties & Disciplines",
+      "titleHi": null,
+      "orderIndex": 2,
+      "isEnabled": true,
+      "blocks": [],
+      "structured": {
+        "contentType": {
+          "key": "discipline",
+          "displayName": "Discipline"
+        },
+        "mode": "CURATED",
+        "items": [
+          {
+            "id": 860,
+            "slug": "film-and-video-communication-bdes",
+            "title": "Film and Video Communication (B.Des.)",
+            "contentTypeKey": "discipline",
+            "status": "PUBLISHED",
+            "deleted": false
+          },
+          {
+            "id": 862,
+            "slug": "exhibition-design-bdes",
+            "title": "Exhibition Design (B.Des.)",
+            "contentTypeKey": "discipline",
+            "status": "PUBLISHED",
+            "deleted": false
+          },
+          {
+            "id": 864,
+            "slug": "animation-film-design-bdes",
+            "title": "Animation Film Design (B.Des.)",
+            "contentTypeKey": "discipline",
+            "status": "PUBLISHED",
+            "deleted": false
+          },
+          {
+            "id": 866,
+            "slug": "graphic-design-bdes",
+            "title": "Graphic Design (B.Des.)",
+            "contentTypeKey": "discipline",
+            "status": "PUBLISHED",
+            "deleted": false
+          },
+          {
+            "id": 868,
+            "slug": "ceramic-glass-design-bdes",
+            "title": "Ceramic & Glass Design (B.Des.)",
+            "contentTypeKey": "discipline",
+            "status": "PUBLISHED",
+            "deleted": false
+          },
+          {
+            "id": 870,
+            "slug": "furniture-and-interior-design-bdes",
+            "title": "Furniture and Interior Design (B.Des.)",
+            "contentTypeKey": "discipline",
+            "status": "PUBLISHED",
+            "deleted": false
+          },
+          {
+            "id": 852,
+            "slug": "product-design-bdes",
+            "title": "Product Design (B.Des.)",
+            "contentTypeKey": "discipline",
+            "status": "PUBLISHED",
+            "deleted": false
+          },
+          {
+            "id": 872,
+            "slug": "textile-design-bdes",
+            "title": "Textile Design (B.Des.)",
+            "contentTypeKey": "discipline",
+            "status": "PUBLISHED",
+            "deleted": false
+          },
+          {
+            "id": 874,
+            "slug": "foundation-programme-bdes",
+            "title": "Foundation Programme",
+            "contentTypeKey": "discipline",
+            "status": "PUBLISHED",
+            "deleted": false
+          }
+        ],
+        "filter": null,
+        "sort": null,
+        "resultLimit": null
+      }
+    },
+    {
+      "id": 1143,
+      "sectionType": "SPECIFIC",
+      "title": "Apply",
+      "titleHi": "आवेदन कैसे करें",
+      "orderIndex": 3,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 3144,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "Admission to all programmes at NID is on the basis of the candidates' performance in two stages of the Design Aptitude Test (DAT). The objective of these exams is to assess the knowledge, skills and behavioural qualities of candidates. Please access admissions.nid.edu to apply online.",
+          "textHi": "एनआईडी के सभी कार्यक्रमों में प्रवेश उम्मीदवारों के डिज़ाइन अभिरुचि परीक्षा (डीएटी) के दो चरणों में निष्पादन के आधार पर होता है। इन परीक्षाओं का उद्देश्य उम्मीदवारों के ज्ञान, कौशल एवं व्यवहारगत गुणों का आकलन करना है। ऑनलाइन आवेदन करने के लिए admissions.nid.edu वेबसाइट देखें।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 3145,
+          "blockType": "LINK",
+          "orderIndex": 2,
+          "text": "Apply",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": "https://admissions.nid.edu"
+        }
+      ],
+      "structured": null
+    }
+  ],
+  "facts": [
+    {
+      "id": 220,
+      "label": "Duration",
+      "labelHi": null,
+      "value": "Content need to be provided or added by NID",
+      "valueHi": null
+    },
+    {
+      "id": 221,
+      "label": "Campus",
+      "labelHi": null,
+      "value": "Ahmedabad",
+      "valueHi": null
+    }
+  ],
+  "contacts": [],
+  "tags": [],
+  "seo": {
+    "metaTitle": "Bachelor of Design (B.Des.) | National Institute of Design",
+    "metaDescription": "A four-year programme at the Ahmedabad campus, across Industrial, Communication, Textile/Apparel/Lifestyle & Accessory, and Ceramic & Glass Design.",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "ogImage": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null
+  },
+  "hindi": {
+    "hasTranslation": true,
+    "hindiTextUpdatedAt": "2026-12-11T06:28:02.742Z"
+  },
+  "createdAt": "2026-09-04T07:56:58.580Z",
+  "createdBy": null,
+  "updatedAt": "2026-12-11T06:28:02.742Z",
+  "updatedBy": {
+    "id": 400,
+    "name": "Hindi Test"
+  },
+  "pendingChange": null,
+  "lastRejection": null,
+  "can": {
+    "create": true,
+    "edit": true,
+    "editHindi": true,
+    "delete": true,
+    "approve": true,
+    "approveHindi": true,
+    "publishDirectly": true
+  }
+}

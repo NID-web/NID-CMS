@@ -1,0 +1,26 @@
+{
+  "contentType": {
+    "key": "research_center",
+    "displayName": "Research Center"
+  },
+  "hasFields": true,
+  "fields": [
+    {
+      "name": "about",
+      "label": "About",
+      "kind": "longText",
+      "required": false,
+      "hindi": true
+    }
+  ],
+  "links": [
+    {
+      "name": "campuses",
+      "label": "Campuses",
+      "kind": "items",
+      "targetType": "campus",
+      "required": false,
+      "editable": true
+    }
+  ]
+}

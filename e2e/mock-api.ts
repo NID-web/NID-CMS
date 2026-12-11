@@ -35,10 +35,23 @@ export const NEWS_EDITOR: Me = {
 }
 
 const ORIGIN = 'http://localhost:3001'
+
+/**
+ * For a client-side navigation into the content editor. The App Router changes
+ * the URL only once the route's payload and chunks have loaded, and the editor's
+ * (Tiptap, ProseMirror) are the heaviest the dev server sends to a fresh
+ * context: with every worker busy that took over 5 s, past expect's default.
+ */
+export const EDITOR_NAVIGATION = { timeout: 15_000 }
 const MINUTE = 60_000
 
 type Reply = { status: number; body?: unknown }
-type Handler = (request: { body: unknown }) => Reply | Promise<Reply>
+type Handler = (request: {
+  body: unknown
+  /** The raw body, e.g. a multipart upload's. */
+  raw: string | null
+  query: URLSearchParams
+}) => Reply | Promise<Reply>
 
 /**
  * Stands in for this app's /api routes at the network level, so the screens
@@ -79,16 +92,21 @@ export async function mockApi(page: Page, options: { me?: Me } = {}) {
     }
     if (state.accessExpired) return { status: 401, body: { message: 'Unauthorized' } }
     if (method === 'GET' && path === '/api/auth/me') return { status: 200, body: state.me }
+    // Every screen's menu asks for these; specs about content mock them.
+    if (method === 'GET' && path === '/api/backend/cms/content-types') {
+      return { status: 200, body: [] }
+    }
     return { status: 404, body: { message: `No mock for ${method} ${path}` } }
   }
 
   await page.route('**/api/**', async (route: Route) => {
     const request = route.request()
     const method = request.method()
-    const path = new URL(request.url()).pathname
+    const url = new URL(request.url())
+    const path = url.pathname
     const handler = state.handlers.get(`${method} ${path}`)
     const reply = handler
-      ? await handler({ body: request.postDataJSON() })
+      ? await handler({ body: jsonBody(request), raw: request.postData(), query: url.searchParams })
       : await defaultReply(method, path)
     state.calls.push({ method, path, status: reply.status })
     await route.fulfill({
@@ -110,4 +128,13 @@ export async function mockApi(page: Page, options: { me?: Me } = {}) {
 /** What the real handlers leave behind after a login or refresh. */
 export function startSession(context: BrowserContext, expiresAt = Date.now() + 15 * MINUTE) {
   return context.addCookies([{ name: 'nid_at_exp', value: String(expiresAt), url: ORIGIN }])
+}
+
+/** The JSON body, or null for anything else (a multipart upload). */
+function jsonBody(request: { postDataJSON(): unknown }): unknown {
+  try {
+    return request.postDataJSON()
+  } catch {
+    return null
+  }
 }

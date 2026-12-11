@@ -1,4 +1,6 @@
-# Spec check: Phase 1 against the backend's rules
+# Spec check: the CMS against the backend's rules
+
+Phase 1 (login, accounts, roles) is first; Phase 2 (content) is [below](#phase-2-content-against-cms-guide-510).
 
 Checked on 7 Dec 2026 against `docs/backend/cms-access-and-workflow.md` §3 and §4 (backend commit in `docs/backend/README.md`), at the end of BUILD-PROMPTS.md prompt 6. Updated on 9 Dec 2026 for the backend's auth fixes in `e136da3`: the refresh grace, the 403 `reason`, a wrong current password as 400, `#token=` links and the per-user rate limit.
 
@@ -65,9 +67,9 @@ The CMS's checks are for display only. The backend checks every call, and when i
 | Departments: the key is fixed once created; the name can change                                                             | ✅     | `departments/department-dialog.tsx` (key only when creating)                                                                                                                                                                                                                                                                                                                                                    |
 | A department that owns items can't be deleted; "web" never                                                                  | ✅     | `src/lib/departments.ts` `departmentDeleteBlockedReason`                                                                                                                                                                                                                                                                                                                                                        |
 | Inactive departments are hidden from pickers                                                                                | ✅     | `role-editor.tsx` lists active ones, plus any inactive one the role already has, marked "(inactive)"                                                                                                                                                                                                                                                                                                            |
-| Every content item has exactly one owner department; Web Content Admin and Super Admin edit every department's content      | ⚠️     | Phase 2: no content screens yet                                                                                                                                                                                                                                                                                                                                                                                 |
+| Every content item has exactly one owner department; Web Content Admin and Super Admin edit every department's content      | ✅     | Phase 2: the editor's Department select (moving a page needs `edit` with All departments, §7.4) and the New page dialog's department; see the Phase 2 part                                                                                                                                                                                                                                                      |
 | Departments are only for access                                                                                             | ✅     | Nothing else uses them                                                                                                                                                                                                                                                                                                                                                                                          |
-| Hindi officer = language, not department                                                                                    | ✅     | Roles pick languages separately (`role-editor.tsx`). Editing the Hindi version is Phase 2                                                                                                                                                                                                                                                                                                                       |
+| Hindi officer = language, not department                                                                                    | ✅     | Roles pick languages separately (`role-editor.tsx`). Hindi boxes in the editor follow `can.editHindi` (Phase 2, cms-guide §11)                                                                                                                                                                                                                                                                                  |
 | APIs and who may call them                                                                                                  | ✅     | Every call goes through this app's server: `/auth` through its own handlers, `/cms` through the proxy, which forwards only `/cms/*` (`src/server/backend-path.ts`). The screens ask only for what the user may read (e.g. `GET /cms/permissions` only with `roles.manage`)                                                                                                                                      |
 
 ## Security review (prompt 6, step 2)
@@ -107,3 +109,157 @@ The CMS's checks are for display only. The backend checks every call, and when i
 5. As the test user, a new role shows `users.manage` and `roles.manage` disabled with "Only a Super Admin can change this, until NID confirms who manages users."; the other system permissions can be ticked ✅
 6. As the test user, `GET /cms/users` → 403 `{ "message": "Requires permission: users.manage" }` with no `reason`. The CMS treats it as "not allowed" without asking `/auth/me` (the fallback for a missing `reason` was dropped after this test) ✅
 7. Cleanup: the test user moved to News Editor and was deactivated; the test role was deleted. Roles are back to Super Admin and News Editor
+
+## Phase 2: content, against cms-guide §5–10
+
+Checked on 11 Dec 2026 against `docs/backend/cms-guide.md` §5–10 and every point of `docs/PHASE2-NOTES.md`, at the end of BUILD-PROMPTS.md prompt 14 (local backend `9cead7d`). Paths are under `src/`. 🛠 marks what prompt 14 added or fixed.
+
+### §5 Build checklist
+
+| Item                                                      | Status | Where                                                                                                                                        |
+| --------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Setup, login, invite/reset, roles, departments, languages | ✅     | Phase 1, above                                                                                                                               |
+| Hindi in the CMS (§11)                                    | ✅     | `components/editor/hindi.tsx`; Hindi boxes follow `can.editHindi`, English ones `can.edit` (PHASE2-NOTES §8)                                 |
+| Versions: last 5, view and restore (§9)                   | ✅     | `content/[type]/[id]/versions.tsx`, `components/content/PageComparison.tsx`                                                                  |
+| Approval flow, site-wide switch, lists, badges (§9)       | ✅     | `approvals/`, `settings/approval/`, `components/shell/ApprovalBadges.tsx`, `content/[type]/[id]/approval-banners.tsx`                        |
+| Activity log screen                                       | ➖     | Not built by the backend yet (Phase G)                                                                                                       |
+| Media upload and library                                  | ✅     | `media/`, `components/media/` (PHASE2-NOTES §6)                                                                                              |
+| Item list per type: all statuses, search, filters         | ✅     | `content/[type]/screen.tsx`: search, status, department, featured, sort, page size, in the URL. 🛠 A row the user can't edit says "View only" |
+| Item edit: common fields, featured, order, dates          | ✅     | `content/[type]/[id]/editor.tsx`. 🛠 The subtitle shows "Created by X, date" as well as the last save                                         |
+| Create (empty or copy), publish, unpublish (§8)           | ✅     | `content/[type]/new-page-dialog.tsx`, `status-actions.tsx`                                                                                   |
+| Type-specific fields and relationship pickers             | ✅     | `type-fields.tsx` and `links.tsx`, both built from `/form`                                                                                   |
+| Tag picker                                                | ✅     | `tags-seo.tsx` (`GET /cms/tags`)                                                                                                             |
+| Manage tag groups and tags (§10)                          | ✅     | `tags/`                                                                                                                                      |
+| Sections editor (SPECIFIC; STRUCTURED curated/dynamic)    | ✅     | `sections.tsx`, `lists.tsx`, `lib/sections.ts`                                                                                               |
+| Hero (single / slider)                                    | ✅     | `hero.tsx`                                                                                                                                   |
+| SEO panel                                                 | ✅     | `tags-seo.tsx`. 🛠 "Fill in from the title and summary" fills an empty meta title and description                                             |
+| Page contacts                                             | ✅     | `editor.tsx` (facts and contacts lists)                                                                                                      |
+| Menus editor (§10)                                        | ✅     | `menus/[key]/screen.tsx`, `lib/menus.ts`                                                                                                     |
+| Site settings, themes, sitewide contacts (§10)            | ✅     | `site/`                                                                                                                                      |
+| Soft delete and restore, `created_by` / `updated_by`      | ✅     | Delete with usage first, Deleted tab, Restore (`content/[type]/screen.tsx`)                                                                  |
+| Change log, preview of drafts                             | ➖     | Not in the backend yet                                                                                                                       |
+
+### §6 Reading
+
+| API or rule                                                                  | Status | Where                                                                      |
+| ---------------------------------------------------------------------------- | ------ | -------------------------------------------------------------------------- |
+| `GET /cms/content-types` for the menu, counts and `can`                      | ✅     | `components/shell/ContentNav.tsx`; "New page" shows only with `can.create` |
+| `GET /cms/content-items` with every filter and sort, `canEdit` per row       | ✅     | `content/[type]/screen.tsx`, `lib/content-list.ts`                         |
+| `GET /cms/content-items/{id}`; 403 and 404 shown as such                     | ✅     | `content/[type]/[id]/screen.tsx`                                           |
+| Linked items of any status: warn about links to unpublished or deleted pages | ✅     | `links.tsx` marks them                                                     |
+| Keep `updatedAt` and send it back                                            | ✅     | `lib/content-form.ts` `toSaveBody` (`expectedUpdatedAt`)                   |
+| `can` per item: `edit`, `delete`, `approve`                                  | ✅     | `lib/content-actions.ts` `statusActions`, editor read-only mode            |
+
+### §7 Saving
+
+| API or rule                                                                                    | Status | Where                                                                                                                                                                                     |
+| ---------------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The form comes from `GET /cms/content-types/{key}/form`                                        | ✅     | `type-fields.tsx`, `links.tsx`; no field list in the CMS                                                                                                                                  |
+| Pickers use `GET /cms/content-picker`                                                          | ✅     | `components/content/ContentPicker.tsx`, `AnyPagePicker.tsx`                                                                                                                               |
+| One PUT sends every part (§7.2)                                                                | ✅     | `toSaveBody` builds every top-level part, typed against the generated DTO, so a missing part is a type error. Tested on 8 real pages (`content-form.test.ts`, `__snapshots__/save-body/`) |
+| Order is array order; media and pages sent as ids                                              | ✅     | `toSaveBody`, `sectionBody`, `heroBody`                                                                                                                                                   |
+| 409 `CONTENT_CHANGED`: "changed by X at Y"                                                     | ✅     | `lib/save-errors.ts` `contentChangedMessage`                                                                                                                                              |
+| Section and block ids never kept                                                               | ✅     | `lib/keys.ts`: the form's own keys                                                                                                                                                        |
+| §7.4 limits: title 300, expiry after publish, order a whole number                             | ✅     | `lib/save-errors.ts` `checkEditorState`                                                                                                                                                   |
+| Department change needs "All departments"                                                      | ⚠️     | `editor.tsx` `canMove` from `/auth/me` over all roles: the backend gives no per-type answer (`FOR-SHARMILA.md` item 5). The backend still refuses with 403                                |
+| Hero 1–20, sections ≤ 50, blocks 1–100, one LINK target, curated 1–100, limit 1–200, tags ≤ 50 | ✅     | `lib/sections.ts` `checkSections`; the tag picker stops at 50                                                                                                                             |
+| Facts and contacts ≤ 50 per page                                                               | ➖     | Left to the backend: its 400 is shown with the save's other messages                                                                                                                      |
+| TEXT and long text: only what x-website keeps                                                  | ✅ 🛠   | See "Security and data safety" below                                                                                                                                                      |
+| §7.5: only editable links sent, shown-only ones shown with where they're edited                | ✅     | `links.tsx` from `/form`'s `editable`                                                                                                                                                     |
+| 400 messages put under their fields                                                            | ✅     | `lib/save-errors.ts` `placeErrors`                                                                                                                                                        |
+
+### §8 Create, publish, unpublish, delete, restore
+
+| API or rule                                                          | Status | Where                                                                                        |
+| -------------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------- |
+| `GET /cms/slug-suggestion` as the title is typed                     | ✅     | `new-page-dialog.tsx`                                                                        |
+| `POST /cms/content-items` (empty or a copy)                          | ✅     | `new-page-dialog.tsx`; departments from `createDepartments` (⚠️ same approximation as above) |
+| Publish / Unpublish / Delete with the right permission, asking first | ✅     | `status-actions.tsx`, `lib/content-actions.ts`                                               |
+| `GET /usage` before a delete                                         | ✅     | `status-actions.tsx` (checked by hand: it listed the footer)                                 |
+| Deleted tab and Restore, "comes back unpublished"                    | ✅     | `content/[type]/screen.tsx`, `restoreOutcome`                                                |
+| 202 (waiting for approval) and 409 `CHANGE_PENDING`                  | ✅     | `status-actions.tsx`, `approval-banners.tsx`                                                 |
+
+### §9 Versions and approval
+
+| API or rule                                                                        | Status | Where                                          |
+| ---------------------------------------------------------------------------------- | ------ | ---------------------------------------------- |
+| Versions list, one version with what differs, restore with `expectedUpdatedAt`     | ✅     | `versions.tsx`                                 |
+| Approval switch (Super Admin)                                                      | ✅     | `settings/approval/screen.tsx`                 |
+| To approve, mine, counts, one change, approve, reject (comment required), withdraw | ✅     | `approvals/`, `ApprovalBadges.tsx`             |
+| `pendingChange` and `lastRejection` banners; the sender edits the proposed page    | ✅     | `approval-banners.tsx`, `editor.tsx`           |
+| A re-checked change that fails on approve (400)                                    | ✅     | `approvals/[id]/screen.tsx` lists the messages |
+
+### §10 Menus, site settings, tags
+
+| API or rule                                                                           | Status | Where                                                                                                              |
+| ------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------ |
+| Menus: whole tree, hidden and not-live items marked, `revision`, 409 `MENU_CHANGED`   | ✅     | `menus/[key]/screen.tsx`, `lib/menus.ts`                                                                           |
+| At most two levels, footer flat                                                       | ✅     | `indentBlocked`, `isFlatMenu`                                                                                      |
+| A page with children only once in a menu                                              | ✅ 🛠   | `lib/menus.ts` `menuProblems`, checked before the PUT. e2e "a page with pages under it can be in a menu only once" |
+| Menu items show the page title (no labels)                                            | ✅     | The screen says so                                                                                                 |
+| Site settings: edit values only, checked by type                                      | ✅     | `site/settings.tsx`, `lib/site-settings.ts`                                                                        |
+| Themes: add, edit, delete, on/off, `#RRGGBB`, motif name or image                     | ✅     | `site/themes.tsx`, `theme-dialog.tsx`, `lib/themes.ts`                                                             |
+| Sitewide contacts: whole list, emails checked                                         | ✅     | `site/contacts.tsx`                                                                                                |
+| Tags: groups, tags, rename, order, usage, delete only when unused; slug and key fixed | ✅     | `tags/`, `lib/tags.ts`                                                                                             |
+
+### PHASE2-NOTES points
+
+| Point                                                                                      | Status                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| §1–3 the edit screen, `/form` kinds, GET → PUT                                             | ✅ as described there                                                                                                                                                                                                                                                                                                               |
+| §4 items 1–5, 8, 15–19, 21, 24                                                             | Resolved by the backend or the CMS (each says how)                                                                                                                                                                                                                                                                                  |
+| §4 items 6, 7, 9–14, 20, 22, 23                                                            | Open: on the list for Sharmila (`docs/FOR-SHARMILA.md`)                                                                                                                                                                                                                                                                             |
+| §6 media, §7 rich text, §8 Hindi, §9 sections and hero, §10 create to restore              | ✅ as described there                                                                                                                                                                                                                                                                                                               |
+| Editor rules (CLAUDE.md): section titles, no arrows, ≤ 3 featured news, alt text at upload | ✅. 🛠 Featured: `lib/featured.ts`; saving Featured on a published news item, or publishing a featured one, when 3 others are live asks to unfeature one first ("3 news items are already featured. Unfeature one first.", archive `payload-knowledge.md` §2). It counts only the items this user can see (`FOR-SHARMILA.md` item 2) |
+| Pages read by position (campuses 5, directors-message 8, the standfirst)                   | ✅ `lib/sections.ts` `POSITION_GUARDS`: a save that changes the count asks first                                                                                                                                                                                                                                                    |
+
+### Nothing drifts from the backend
+
+- **Forms:** every type's own fields and links come from `/form`. The CMS has no field list per type.
+- **Types:** the menu, the menu picker's type list and the section type lists come from `GET /cms/content-types`. No type key appears in logic as a list of types.
+- **Labels, statuses, sorts** are the backend's enums from the generated `schema.d.ts`.
+- **What the CMS knows that the API doesn't describe** (each is x-website's rule, with its reason in the code):
+  - `POSITION_GUARDS`: campuses About 5 blocks, directors-message Message 8.
+  - Home has no "Add a list section" (cms-guide §3.5).
+  - The footer is flat (§10.1 point 3).
+  - `FEATURED_LIMITS`: news at most 3.
+  - The menu's "Add a page" starts on Static Page, which only saves a click.
+
+  The first four are on Sharmila's list: if `/form` or site settings served them, they would live in one place.
+
+### Security and data safety
+
+| Check                                                     | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Every save sends every part                               | ✅ The top-level body is typed against the backend's DTO, where every part is required. The optional nested parts (section title, block text and Hindi, SEO texts) are sent explicitly, as loaded. Settings, contacts and themes send whole objects, Hindi included. A save with nothing changed sends back what was loaded (tested on 8 real pages)                                                                                                                                  |
+| Unsaved-changes warnings                                  | ✅ 🛠 `components/editor/useLeaveGuard.tsx` asks before a link click or a tab close. On: the page editor, menus, sitewide contacts, and (🛠) roles, a user's details and roles, site settings. 🛠 Dialogs with typed input (new page, add user, department, theme, tag group, tag, rename) close only with Cancel while they hold changes, not with Escape or a click outside. ⚠️ The browser's Back and Forward buttons aren't caught: the App Router has no cancellable event for them |
+| The rich-text editor can't produce tags the website drops | ✅ 🛠 The editor's schema has only bold, italic and lists (checked by hand: a paste with a heading, a link, `<u>` and `<p>` stored only text, `<em>` and a list). 🛠 A stored text the editor can't open shows as HTML in a plain box. A save now refuses any tag there that x-website drops unless the text had it when loaded (`lib/rich-text.ts` `newDroppedTags`), for TEXT blocks and long-text fields, English and Hindi                                                          |
+| Uploads go through our server                             | ✅ `POST /api/backend/cms/media` (XHR, for progress). In the hand test every request went to `localhost:3001`, and only images loaded from the backend's storage (`localhost:8080`)                                                                                                                                                                                                                                                                                                   |
+| No token in the browser                                   | ✅ As in Phase 1. In the hand test `localStorage` and `sessionStorage` were empty. Nothing in `src` uses a `NEXT_PUBLIC_` variable, `localStorage`, or a cookie other than `nid_at_exp`                                                                                                                                                                                                                                                                                               |
+| Alt text at upload                                        | ✅ The upload refuses an empty alt text before sending ("Describe what the image shows.")                                                                                                                                                                                                                                                                                                                                                                                             |
+
+### Hand test (prompt 14)
+
+11 Dec 2026, local backend `9cead7d`, Chrome, as Super Admin. A snapshot was taken before starting: the footer (11 items), news (6, of which 17 and 1215 featured), media (497), and the public footer in English and Hindi.
+
+1. News → New page: title "CMS Test run-through 14" gave the slug `cms-test-run-through-14`. Escape and a click outside kept the dialog open ✅. Created draft #2718; the subtitle showed "Created by …" ✅.
+2. Typed a summary and a body with bold. Publish and Delete waited while there were unsaved changes ✅. Pasted HTML with `<h2>`, `<a>`, `<u>` and `<p>`: only the text, `<em>` and the list were kept ✅.
+3. Thumbnail: uploaded a test PNG. With the alt text empty it was refused before sending ✅. With alt text it uploaded through `/api/backend/cms/media` and became the thumbnail ✅. Hero: that image plus `rdc-building.jpg` ✅.
+4. A section "Hand test section" with a TEXT block (marked Standfirst) and a LINK block. "Every section needs a title" showed until it had one ✅. A label with "→" was refused, with the message under the label ✅.
+5. SEO: "Fill in from the title and summary" filled the meta title and description, then went away ✅. Saved. The CMS GET held every part as typed, and the body was stored as `…<strong>…</strong>\n\n…<ul><li>one</li></ul>` ✅.
+6. Published. `GET /public/content/cms-test-run-through-14` showed the title, the summary as `heroText`, the two-image hero in order, and the section ✅.
+7. Footer: added the page (type News). Leaving by a sidebar link asked "Leave without saving?" ✅. Saved, and the public footer ended with the page ✅.
+8. The page's Delete listed "Footer Navigation menu"; cancelled ✅. Unpublished: the public page gave 404, and the public footer left the page out ✅. The CMS menu marked it "Not live · Unpublished" ✅.
+9. Removed it from the footer and saved. The public footer, in English and Hindi, is byte-for-byte as before ✅.
+10. Delete now said "It isn't used in any menu or on any other page", and the list opened on the Deleted tab ✅. The test image showed "Not used on any page" (deleted pages don't count) and was deleted ✅.
+11. Afterwards: 6 news items with the same two featured, media 497, the footer's items as before. **#2718 stays in News → Deleted**, beside #2717 from prompt 11: the backend has no hard delete.
+
+### Known gaps
+
+- Browser Back and Forward with unsaved changes (above).
+- The departments offered for "New page" and the department field come from all the user's roles together, so they may offer one the backend refuses (`FOR-SHARMILA.md` item 5).
+- The untitled-section and block-count rules ask "Save anyway?" rather than blocking, by design: content already stored is exempt, as in the old CMS.
+- The featured-news count only sees items the user can see.
+- The hero and list limits are the CMS's; the backend checks them too.
+- `hindi=missing` and `hasHindi` aren't used yet: there's no "missing Hindi" filter.
+- Not covered by e2e tests: department gating on "New page", Home having no list sections, the directors-message guard, the editor's tag picker, deleting a theme or setting a motif image, the contacts leave guard. Each was covered by hand in an earlier prompt.

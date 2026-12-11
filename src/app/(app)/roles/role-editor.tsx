@@ -29,6 +29,7 @@ import {
   type RoleForm,
   type RoleFormErrors,
 } from '@/lib/roles'
+import { useLeaveGuard } from '@/components/editor/useLeaveGuard'
 import { useDepartments } from '../departments/queries'
 import { ContentPermissionMatrix, SystemPermissionList } from './permission-matrix'
 import { useLanguages, usePermissions } from './queries'
@@ -76,6 +77,7 @@ export function RoleEditor({
     [permissions.data, mayEdit, role],
   )
   const changed = JSON.stringify(roleBody(form)) !== JSON.stringify(roleBody(initial))
+  const leaveDialog = useLeaveGuard(changed && !saving && !readOnly)
 
   const loadError =
     (!departments.data && departments.error) ||
@@ -105,6 +107,7 @@ export function RoleEditor({
 
   return (
     <Box component="form" onSubmit={submit} noValidate>
+      {leaveDialog}
       <Panel title="Details">
         <Stack spacing={2}>
           <TextField

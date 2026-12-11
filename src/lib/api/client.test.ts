@@ -3,6 +3,7 @@ import {
   ApiError,
   createApiClient,
   ForbiddenError,
+  NetworkError,
   PasswordChangeRequiredError,
   SessionExpiredError,
   type ApiClient,
@@ -349,5 +350,34 @@ describe('api client: leaving while a refresh is in flight', () => {
 
     expect(results[1]).toMatchObject({ status: 'rejected' })
     expect(refreshedWhenLeaving).toBe(true)
+  })
+})
+
+describe('api client: send() for requests fetch cannot make', () => {
+  it('refreshes on 401 and calls the sender again for the retry', async () => {
+    const browser = fakeBrowser()
+    const { client } = browser.tab()
+    const attempt = vi.fn(() => browser.fetch('/api/backend/cms/media', { method: 'POST' }))
+
+    const res = await client.send(attempt)
+
+    expect(res.status).toBe(200)
+    expect(attempt).toHaveBeenCalledTimes(2)
+    expect(browser.state.refreshCalls).toBe(1)
+  })
+
+  it('lets a cancel through as an AbortError, not a network failure', async () => {
+    const { client } = fakeBrowser({ accessValid: true }).tab()
+    const cancelled = client.send(() =>
+      Promise.reject(new DOMException('The upload was cancelled.', 'AbortError')),
+    )
+    await expect(cancelled).rejects.toMatchObject({ name: 'AbortError' })
+  })
+
+  it('turns a failed send into a NetworkError', async () => {
+    const { client } = fakeBrowser({ accessValid: true }).tab()
+    await expect(
+      client.send(() => Promise.reject(new TypeError('offline'))),
+    ).rejects.toBeInstanceOf(NetworkError)
   })
 })

@@ -1,0 +1,60 @@
+{
+  "expectedUpdatedAt": "2026-09-20T17:35:19.506Z",
+  "title": "Admissions for PhD in Design 2027",
+  "titleHi": null,
+  "summary": "Applications are invited from eligible candidates for the PhD Programme in Design, commencing in January 2027. The last date of submitting online applications is 01 October 2026. For further information, please visit https://admissions.nid.edu.",
+  "summaryHi": null,
+  "publishedAt": "2026-08-20T09:00:00.000Z",
+  "expiryAt": null,
+  "isFeatured": false,
+  "orderIndex": null,
+  "departmentId": 1,
+  "thumbnailMediaId": "cmua3k4ap0000epcvt3x9l5q0",
+  "hero": {
+    "mediaIds": [
+      "cmua3k4ap0000epcvt3x9l5q0"
+    ]
+  },
+  "fields": {
+    "body": "Applications are invited from eligible candidates for the PhD Programme in Design, commencing in January 2027. The last date of submitting online applications is 01 October 2026. For further information, please visit https://admissions.nid.edu.",
+    "bodyHi": null
+  },
+  "links": {},
+  "sections": [
+    {
+      "sectionType": "SPECIFIC",
+      "title": "Apply",
+      "titleHi": null,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "blockType": "LINK",
+          "text": "NID Admissions Portal",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": "https://admissions.nid.edu"
+        }
+      ]
+    }
+  ],
+  "facts": [],
+  "contacts": [],
+  "tagIds": [],
+  "seo": {
+    "metaTitle": "Admissions for PhD in Design 2027 | National Institute of Design",
+    "metaDescription": "Applications are invited from eligible candidates for the PhD Programme in Design, commencing in January 2027. The last date of submitting online",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null,
+    "ogImageMediaId": null
+  }
+}

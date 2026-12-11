@@ -1,0 +1,157 @@
+{
+  "id": 821,
+  "contentType": {
+    "key": "static",
+    "displayName": "Static Page"
+  },
+  "title": "News & Events",
+  "titleHi": null,
+  "slug": "news-events",
+  "summary": "The latest news, announcements, and events from the National Institute of Design.",
+  "summaryHi": null,
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-05T17:46:14.736Z",
+  "expiryAt": null,
+  "isFeatured": false,
+  "orderIndex": null,
+  "department": {
+    "id": 1,
+    "key": "web",
+    "name": "Web"
+  },
+  "thumbnail": null,
+  "hero": null,
+  "fields": null,
+  "links": {},
+  "sections": [
+    {
+      "id": 432,
+      "sectionType": "STRUCTURED",
+      "title": "Featured",
+      "titleHi": null,
+      "orderIndex": 1,
+      "isEnabled": true,
+      "blocks": [],
+      "structured": {
+        "contentType": {
+          "key": "news",
+          "displayName": "News"
+        },
+        "mode": "DYNAMIC",
+        "items": [],
+        "filter": {
+          "isFeatured": true
+        },
+        "sort": "publishedAt:desc",
+        "resultLimit": 6
+      }
+    },
+    {
+      "id": 433,
+      "sectionType": "STRUCTURED",
+      "title": "Latest News",
+      "titleHi": null,
+      "orderIndex": 2,
+      "isEnabled": true,
+      "blocks": [],
+      "structured": {
+        "contentType": {
+          "key": "news",
+          "displayName": "News"
+        },
+        "mode": "DYNAMIC",
+        "items": [],
+        "filter": null,
+        "sort": "publishedAt:desc",
+        "resultLimit": 12
+      }
+    },
+    {
+      "id": 434,
+      "sectionType": "STRUCTURED",
+      "title": "Events",
+      "titleHi": null,
+      "orderIndex": 3,
+      "isEnabled": true,
+      "blocks": [],
+      "structured": {
+        "contentType": {
+          "key": "event",
+          "displayName": "Event"
+        },
+        "mode": "CURATED",
+        "items": [
+          {
+            "id": 1219,
+            "slug": "inauguration-of-the-incubation-and-innovation-centre-at-nid-gandhinagar-campus",
+            "title": "Inauguration of the Incubation and Innovation Centre at NID Gandhinagar Campus",
+            "contentTypeKey": "event",
+            "status": "PUBLISHED",
+            "deleted": false
+          }
+        ],
+        "filter": null,
+        "sort": null,
+        "resultLimit": null
+      }
+    },
+    {
+      "id": 435,
+      "sectionType": "STRUCTURED",
+      "title": "Workshops",
+      "titleHi": null,
+      "orderIndex": 4,
+      "isEnabled": true,
+      "blocks": [],
+      "structured": {
+        "contentType": {
+          "key": "workshop",
+          "displayName": "Workshop"
+        },
+        "mode": "DYNAMIC",
+        "items": [],
+        "filter": null,
+        "sort": "publishedAt:desc",
+        "resultLimit": 12
+      }
+    }
+  ],
+  "facts": [],
+  "contacts": [],
+  "tags": [],
+  "seo": {
+    "metaTitle": "News & Events | National Institute of Design",
+    "metaDescription": "The latest news, announcements, and events from the National Institute of Design.",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "ogImage": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null
+  },
+  "hindi": {
+    "hasTranslation": false,
+    "hindiTextUpdatedAt": null
+  },
+  "createdAt": "2026-09-19T06:26:34.235Z",
+  "createdBy": null,
+  "updatedAt": "2026-12-05T17:46:14.804Z",
+  "updatedBy": null,
+  "pendingChange": null,
+  "lastRejection": null,
+  "can": {
+    "create": true,
+    "edit": true,
+    "editHindi": true,
+    "delete": true,
+    "approve": true,
+    "approveHindi": true,
+    "publishDirectly": true
+  }
+}

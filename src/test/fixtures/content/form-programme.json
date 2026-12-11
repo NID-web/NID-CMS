@@ -1,0 +1,93 @@
+{
+  "contentType": {
+    "key": "programme",
+    "displayName": "Programme"
+  },
+  "hasFields": true,
+  "fields": [
+    {
+      "name": "programmeType",
+      "label": "Programme type",
+      "kind": "enum",
+      "required": true,
+      "options": [
+        "BDES",
+        "MDES",
+        "PHD",
+        "FDP",
+        "INDUSTRY",
+        "INTERNATIONAL"
+      ]
+    },
+    {
+      "name": "duration",
+      "label": "Duration",
+      "kind": "text",
+      "required": false,
+      "hindi": true
+    },
+    {
+      "name": "eligibility",
+      "label": "Eligibility",
+      "kind": "longText",
+      "required": false,
+      "hindi": true
+    },
+    {
+      "name": "curriculumOverview",
+      "label": "Curriculum overview",
+      "kind": "longText",
+      "required": false,
+      "hindi": true
+    },
+    {
+      "name": "partnerInstitution",
+      "label": "Partner institution",
+      "kind": "text",
+      "required": false,
+      "hindi": true
+    },
+    {
+      "name": "collaborationCountry",
+      "label": "Collaboration country",
+      "kind": "text",
+      "required": false,
+      "hindi": true
+    }
+  ],
+  "links": [
+    {
+      "name": "disciplines",
+      "label": "Disciplines",
+      "kind": "items",
+      "targetType": "discipline",
+      "required": false,
+      "editable": true
+    },
+    {
+      "name": "campuses",
+      "label": "Campuses",
+      "kind": "items",
+      "targetType": "campus",
+      "required": false,
+      "editable": true
+    },
+    {
+      "name": "people",
+      "label": "People",
+      "kind": "people",
+      "targetType": "person",
+      "required": false,
+      "editable": true
+    },
+    {
+      "name": "studentWorks",
+      "label": "Student works",
+      "kind": "items",
+      "targetType": "student_work",
+      "required": false,
+      "editable": false,
+      "editedOn": "student_work"
+    }
+  ]
+}

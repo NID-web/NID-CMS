@@ -1,0 +1,185 @@
+{
+  "id": 1219,
+  "contentType": {
+    "key": "event",
+    "displayName": "Event"
+  },
+  "title": "Inauguration of the Incubation and Innovation Centre at NID Gandhinagar Campus",
+  "titleHi": null,
+  "slug": "inauguration-of-the-incubation-and-innovation-centre-at-nid-gandhinagar-campus",
+  "summary": "The Inauguration of the Incubation and Innovation Centre at the National Institute of Design (NID), Gandhinagar Campus, was held on Sunday, 17 May 2026. The prestigious occasion was graced by Shri Amit Shah, Hon’ble Union Home Minister and Minister of Cooperation, Government of India, in the august presence Shri Bhupendra Patel, Hon’ble Chief Minister of Gujarat, Shri Piyush Goyal, Hon’ble Union Minister of Commerce and Industry, Government of India, Shri Harsh Sanghavi, Hon’ble Deputy Chief Minister of Gujarat and Shri Jagdish Vishwakarma, Hon’ble State President, BJP Gujarat.",
+  "summaryHi": null,
+  "status": "PUBLISHED",
+  "publishedAt": "2026-05-18T09:00:00.000Z",
+  "expiryAt": null,
+  "isFeatured": true,
+  "orderIndex": null,
+  "department": {
+    "id": 1,
+    "key": "web",
+    "name": "Web"
+  },
+  "thumbnail": {
+    "id": "cmua3k6810000fzcvaarnm4gm",
+    "url": "http://localhost:8080/news-incubation-centre-inauguration-thumb.png",
+    "altText": "Inauguration of the Incubation and Innovation Centre at NID Gandhinagar Campus",
+    "title": null,
+    "caption": null,
+    "mimeType": "image/png",
+    "width": 1112,
+    "height": 400,
+    "focal": null
+  },
+  "hero": {
+    "mode": "STATIC",
+    "media": [
+      {
+        "id": "cmua3k6810000fzcvaarnm4gm",
+        "url": "http://localhost:8080/news-incubation-centre-inauguration-thumb.png",
+        "altText": "Inauguration of the Incubation and Innovation Centre at NID Gandhinagar Campus",
+        "title": null,
+        "caption": null,
+        "mimeType": "image/png",
+        "width": 1112,
+        "height": 400,
+        "focal": null
+      }
+    ]
+  },
+  "fields": {
+    "registrationLink": null,
+    "liveStreamLink": null
+  },
+  "links": {
+    "schedules": [
+      {
+        "id": 42,
+        "campus": {
+          "id": 6,
+          "slug": "gandhinagar-campus",
+          "title": "Gandhinagar Campus",
+          "contentTypeKey": "campus",
+          "status": "PUBLISHED",
+          "deleted": false
+        },
+        "venue": "NID Gandhinagar Campus",
+        "startDate": "2026-05-17T00:00:00.000Z",
+        "endDate": null
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": 1131,
+      "sectionType": "SPECIFIC",
+      "title": "About",
+      "titleHi": null,
+      "orderIndex": 1,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 3120,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "The Inauguration of the Incubation and Innovation Centre at the National Institute of Design (NID), Gandhinagar Campus, was held on Sunday, 17 May 2026. The prestigious occasion was graced by Shri Amit Shah, Hon’ble Union Home Minister and Minister of Cooperation, Government of India, in the august presence Shri Bhupendra Patel, Hon’ble Chief Minister of Gujarat, Shri Piyush Goyal, Hon’ble Union Minister of Commerce and Industry, Government of India, Shri Harsh Sanghavi, Hon’ble Deputy Chief Minister of Gujarat and Shri Jagdish Vishwakarma, Hon’ble State President, BJP Gujarat.",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 3121,
+          "blockType": "TEXT",
+          "orderIndex": 2,
+          "text": "Gandhinagar campus of NID Ahmedabad, hosts 07 Master Disciplines and it's an important centre for various industry centric discipline. The newly established Incubation and Innovation Centre aims to strengthen the culture of innovation, entrepreneurship, and design-led enterprise development among students, alumni, and young entrepreneurs. The centre will provide a dynamic ecosystem for nurturing start-ups, supporting creative ventures, and enabling collaboration between designers, industry partners, and academic researchers.",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 3122,
+          "blockType": "TEXT",
+          "orderIndex": 3,
+          "text": "The event commenced with a warm welcome address by Shri Jaiprakash Shivahare, IAS, Chairperson, NID Governing Council, who highlighted the institute’s continued commitment to promoting design excellence, innovation, and industry engagement. In their addresses, Shri Amit Shah and Shri Piyush Goyal emphasized the critical role of design and innovation in strengthening India’s global competitiveness, encouraging entrepreneurship, and fostering sustainable economic growth.",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 3123,
+          "blockType": "TEXT",
+          "orderIndex": 4,
+          "text": "The dignitaries appreciated the initiatives taken by NID to build a robust innovation ecosystem and expressed their confidence that the new centre would serve as a catalyst for nurturing future design entrepreneurs and start-up ventures.",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 3124,
+          "blockType": "TEXT",
+          "orderIndex": 5,
+          "text": "Following the inauguration, the dignitaries visited various campus facilities and explored the institutional exhibitions showcasing student start-ups, innovative design projects, collaborative industry work, and interdisciplinary research initiatives. The exhibitions reflected the creative capabilities and problem-solving approaches of NID students and highlighted the institute’s contribution to design-led innovation.",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 3125,
+          "blockType": "TEXT",
+          "orderIndex": 6,
+          "text": "The event was attended by members of the NID Governing Council, faculty and staff members, students, institutes from the region, industry representatives, start-up founders, and invited guests. The inauguration marks an important step in further strengthening NID’s mission to promote design as a strategic tool for innovation, entrepreneurship, and nation-building.",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        }
+      ],
+      "structured": null
+    }
+  ],
+  "facts": [],
+  "contacts": [],
+  "tags": [],
+  "seo": {
+    "metaTitle": "Inauguration of the Incubation and Innovation Centre at NID Gandhinagar Campus | National Institute of Design",
+    "metaDescription": "The Inauguration of the Incubation and Innovation Centre at the National Institute of Design (NID), Gandhinagar Campus, was held on Sunday, 17 May 2026.",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "ogImage": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null
+  },
+  "hindi": {
+    "hasTranslation": false,
+    "hindiTextUpdatedAt": null
+  },
+  "createdAt": "2026-09-20T17:35:22.001Z",
+  "createdBy": null,
+  "updatedAt": "2026-12-11T05:57:25.140Z",
+  "updatedBy": {
+    "id": 399,
+    "name": "Sohrab Sheikh"
+  },
+  "pendingChange": null,
+  "lastRejection": null,
+  "can": {
+    "create": true,
+    "edit": true,
+    "editHindi": true,
+    "delete": true,
+    "approve": true,
+    "approveHindi": true,
+    "publishDirectly": true
+  }
+}

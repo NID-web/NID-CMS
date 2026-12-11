@@ -50,6 +50,11 @@ export function DepartmentDialog({
   function close() {
     if (!mutation.isPending) onClose()
   }
+  const changed =
+    key !== '' ||
+    name !== (department?.name ?? '') ||
+    order !== String(department?.orderIndex ?? '') ||
+    active !== (department?.isActive ?? true)
 
   function submit(event: React.FormEvent) {
     event.preventDefault()
@@ -87,7 +92,14 @@ export function DepartmentDialog({
 
   const title = department ? `Edit ${department.name}` : 'Add department'
   return (
-    <Dialog open={open} onClose={close} maxWidth="xs" fullWidth aria-labelledby="department-title">
+    <Dialog
+      open={open}
+      // With changes, only Cancel throws them away.
+      onClose={changed ? undefined : close}
+      maxWidth="xs"
+      fullWidth
+      aria-labelledby="department-title"
+    >
       <form onSubmit={submit} noValidate>
         <DialogTitle id="department-title">{title}</DialogTitle>
         <DialogContent>

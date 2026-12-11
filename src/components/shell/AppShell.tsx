@@ -14,6 +14,7 @@ import List from '@mui/material/List'
 import ListItemButton from '@mui/material/ListItemButton'
 import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
+import ListSubheader from '@mui/material/ListSubheader'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import Toolbar from '@mui/material/Toolbar'
@@ -25,7 +26,9 @@ import { useState } from 'react'
 import { CHANGE_PASSWORD_PATH, useMe } from '@/components/session'
 import { api, NetworkError } from '@/lib/api/client'
 import { notify } from '@/lib/notify'
-import { isActive, navItemsFor } from './nav'
+import { ApprovalBadges } from './ApprovalBadges'
+import { ContentNav } from './ContentNav'
+import { isActive, navItemsFor, type NavItem } from './nav'
 
 const DRAWER_WIDTH = 240
 
@@ -38,25 +41,44 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   // no navigation is offered.
   const showNav = !me.mustChangePassword
 
+  const items = navItemsFor(me)
+  const closeMobile = () => setMobileOpen(false)
+  const navLinks = (group: NavItem['group']) =>
+    items
+      .filter((item) => item.group === group)
+      .map((item) => (
+        <ListItemButton
+          key={item.href}
+          component={Link}
+          href={item.href}
+          selected={isActive(item, pathname)}
+          onClick={closeMobile}
+        >
+          <ListItemIcon>
+            <item.icon />
+          </ListItemIcon>
+          <ListItemText primary={item.label} />
+          {item.approvalBadges && <ApprovalBadges />}
+        </ListItemButton>
+      ))
+
   const nav = (
     <>
       <Toolbar />
-      <List component="nav" aria-label="Main">
-        {navItemsFor(me).map((item) => (
-          <ListItemButton
-            key={item.href}
-            component={Link}
-            href={item.href}
-            selected={isActive(item, pathname)}
-            onClick={() => setMobileOpen(false)}
-          >
-            <ListItemIcon>
-              <item.icon />
-            </ListItemIcon>
-            <ListItemText primary={item.label} />
-          </ListItemButton>
-        ))}
-      </List>
+      <Box component="nav" aria-label="Main" sx={{ overflowY: 'auto', pb: 2 }}>
+        <List>{navLinks('main')}</List>
+        <ContentNav pathname={pathname} onNavigate={closeMobile} />
+        <List
+          aria-labelledby="nav-admin"
+          subheader={
+            <ListSubheader id="nav-admin" disableSticky>
+              Administration
+            </ListSubheader>
+          }
+        >
+          {navLinks('admin')}
+        </List>
+      </Box>
     </>
   )
 

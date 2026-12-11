@@ -127,7 +127,16 @@ export function NewPageDialog({
   }
 
   return (
-    <Dialog open onClose={close} maxWidth="sm" fullWidth aria-labelledby="new-page-title">
+    <Dialog
+      open
+      // Once something is filled in, only Cancel throws it away.
+      onClose={
+        title.trim() || typedSlug !== null || chosenDepartment !== '' || copy ? undefined : close
+      }
+      maxWidth="sm"
+      fullWidth
+      aria-labelledby="new-page-title"
+    >
       <form onSubmit={submit} noValidate>
         <DialogTitle id="new-page-title">New {typeName.toLowerCase()}</DialogTitle>
         <DialogContent>

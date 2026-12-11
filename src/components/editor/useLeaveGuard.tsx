@@ -30,7 +30,9 @@ export function useLeaveGuard(active: boolean) {
       if (url.origin !== window.location.origin) return
       if (url.pathname === window.location.pathname && url.search === window.location.search) return
       event.preventDefault()
-      event.stopPropagation()
+      // Several forms on one screen (a user's details and roles, each site
+      // setting) each have a guard: the first one asks, the rest stay quiet.
+      event.stopImmediatePropagation()
       setPending(`${url.pathname}${url.search}${url.hash}`)
     }
     window.addEventListener('beforeunload', onBeforeUnload)
@@ -54,7 +56,7 @@ export function useLeaveGuard(active: boolean) {
         if (to) router.push(to)
       }}
     >
-      Your changes to this page haven’t been saved. If you leave, they are lost.
+      Your changes here haven’t been saved. If you leave, they are lost.
     </ConfirmDialog>
   )
   return dialog

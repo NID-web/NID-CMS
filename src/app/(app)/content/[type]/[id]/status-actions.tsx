@@ -26,7 +26,7 @@ import type { Item } from '@/lib/content-form'
 import { describeError } from '@/lib/errors'
 import { notify } from '@/lib/notify'
 import { useAfterChange } from '../../../approvals/queries'
-import { useContentUsage } from '../../queries'
+import { featuredRefusal, useContentUsage } from '../../queries'
 
 type Action = 'publish' | 'unpublish' | 'delete'
 
@@ -75,6 +75,16 @@ export function StatusActions({
     setBusy(true)
     const path = { params: { path: { id: item.id } } }
     try {
+      // CLAUDE.md: at most 3 featured news items; publishing a featured page
+      // puts it among them (lib/featured.ts).
+      if (action === 'publish' && item.isFeatured) {
+        const refusal = await featuredRefusal(item, typeName).catch(() => null)
+        if (refusal) {
+          setAsking(null)
+          onRefused({ kind: 'message', message: refusal })
+          return
+        }
+      }
       const { data, error, response } =
         action === 'publish'
           ? await cms.POST('/cms/content-items/{id}/publish', path)

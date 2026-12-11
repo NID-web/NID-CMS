@@ -4,6 +4,7 @@ import ArrowBackOutlined from '@mui/icons-material/ArrowBackOutlined'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import FormControlLabel from '@mui/material/FormControlLabel'
+import FormHelperText from '@mui/material/FormHelperText'
 import Grid from '@mui/material/Grid'
 import MenuItem from '@mui/material/MenuItem'
 import Stack from '@mui/material/Stack'
@@ -56,7 +57,7 @@ import {
 import { sectionWarnings } from '@/lib/sections'
 import { useAfterChange } from '../../../approvals/queries'
 import { useDepartments } from '../../../departments/queries'
-import { useContentTypes, useTagGroups } from '../../queries'
+import { featuredRefusal, useContentTypes, useTagGroups } from '../../queries'
 import { ContentStatusChip } from '../../status-chip'
 import { PendingBanner, RejectionBanner } from './approval-banners'
 import { HeroPanel } from './hero'
@@ -166,11 +167,21 @@ export function ItemEditor({
   async function save(confirmed = false) {
     setConflict(null)
     setErrorsFrom('save')
-    const checked = checkEditorState(state, form, initial.sections)
+    const checked = checkEditorState(state, form, initial)
     setErrors(checked)
     if (hasErrors(checked)) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
+    }
+    // CLAUDE.md: at most 3 featured news items on the site. Checked when a
+    // live page becomes featured; a featured draft is checked at publish.
+    if (state.isFeatured && !initial.isFeatured && item.status === 'PUBLISHED') {
+      const refusal = await featuredRefusal(item, typeName).catch(() => null)
+      if (refusal) {
+        setErrors({ byPath: { isFeatured: [refusal] }, general: [] })
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
     }
     // The rules the backend doesn't check (docs/PHASE2-NOTES.md §4 item 22)
     // are asked about, not enforced: the editor may know better.
@@ -277,6 +288,11 @@ export function ItemEditor({
             <span>
               {typeName} · {item.updatedBy ? `Saved by ${item.updatedBy.name}, ` : 'Saved '}
               {formatDateTime(item.updatedAt)}
+            </span>
+            {/* §6: who and when, both ends. */}
+            <span>
+              {item.createdBy ? `Created by ${item.createdBy.name}, ` : 'Created '}
+              {formatDateTime(item.createdAt)}
             </span>
           </Stack>
         }
@@ -507,6 +523,9 @@ export function ItemEditor({
                 }
                 label="Featured"
               />
+              {errorFor('isFeatured') && (
+                <FormHelperText error>{errorFor('isFeatured')}</FormHelperText>
+              )}
             </Grid>
             <Grid size={12}>
               <MediaField
@@ -583,6 +602,7 @@ export function ItemEditor({
         />
         <SeoPanel
           seo={state.seo}
+          page={state}
           onChange={(seo) => update({ seo })}
           readOnly={readOnly}
           errorFor={errorFor}

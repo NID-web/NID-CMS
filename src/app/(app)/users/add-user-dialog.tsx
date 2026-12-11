@@ -77,7 +77,14 @@ export function AddUserDialog({
   }
 
   return (
-    <Dialog open={open} onClose={close} maxWidth="sm" fullWidth aria-labelledby="add-user-title">
+    <Dialog
+      open={open}
+      // Once something is typed, only Cancel throws it away.
+      onClose={name || email || roleIds.length ? undefined : close}
+      maxWidth="sm"
+      fullWidth
+      aria-labelledby="add-user-title"
+    >
       <form onSubmit={submit} noValidate>
         <DialogTitle id="add-user-title">Add user</DialogTitle>
         <DialogContent>

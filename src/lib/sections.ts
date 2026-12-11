@@ -8,6 +8,7 @@
 
 import type { components } from '@/lib/api/schema'
 import { keyed, newKey, type Keyed } from '@/lib/keys'
+import { droppedTagsMessage, newDroppedTags } from '@/lib/rich-text'
 
 type Schemas = components['schemas']
 type Section = Schemas['CmsSectionDto']
@@ -394,9 +395,18 @@ export function checkSections(
       )
     s.blocks.forEach((b, j) => {
       const bp = `${at}.blocks[${j}]`
+      const before = loadedLabels.get(b.key)
       switch (b.blockType) {
         case 'TEXT':
           if (!b.text?.trim()) messages.push(`${bp}.text is required`)
+          // Only the HTML box (RichTextEditor's fallback) can write these.
+          for (const [field, value, was] of [
+            ['text', b.text, before?.[0]],
+            ['textHi', b.textHi, before?.[1]],
+          ] as const) {
+            const tags = newDroppedTags(value, was ?? null)
+            if (tags.length) messages.push(`${bp}.${field} ${droppedTagsMessage(tags)}`)
+          }
           break
         case 'IMAGE':
           if (!b.media) messages.push(`${bp}.mediaId: choose an image`)
@@ -408,7 +418,6 @@ export function checkSections(
           if (!b.item) messages.push(`${bp}.itemId: choose a page`)
           break
         case 'LINK': {
-          const before = loadedLabels.get(b.key)
           if (!b.text?.trim()) messages.push(`${bp}.text is required`)
           else if (ARROWS.test(b.text) && b.text !== before?.[0])
             messages.push(`${bp}.text ${arrowMessage(b.text)}`)

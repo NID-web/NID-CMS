@@ -297,3 +297,23 @@ test('add a page from the content picker; it shows its title and whether it is l
   await page.getByRole('tab', { name: 'Footer' }).click()
   await expect(page.getByRole('dialog', { name: 'Leave without saving?' })).toBeVisible()
 })
+
+test('a page with pages under it can be in a menu only once: said before sending', async ({
+  page,
+}) => {
+  const b = await menus(page)
+  // §10.2 "Checks": the parent is stored as a page, so it must be unambiguous.
+  b.serve('header', {
+    ...HEADER,
+    items: [...HEADER.items, item(8, 'More', [item(1, 'About')])],
+  })
+  b.onSave('header', () => ({ status: 200, body: HEADER }))
+  await page.goto('/menus/header')
+  await button(page, 'Hide Programmes').click()
+  await button(page, 'Save').click()
+  const alert = page.getByRole('alert').filter({ hasText: 'The menu wasn’t saved' })
+  await expect(alert).toContainText(
+    '“About” has pages under it, so it can be in this menu only once; it is there 2 times.',
+  )
+  expect(b.saves).toHaveLength(0)
+})

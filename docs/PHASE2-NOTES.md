@@ -101,6 +101,13 @@ The mapping lives in one tested function, and a load → map → save of unchang
 23. **Which departments a user can create in isn't given.** `/auth/me` lists the departments of all the user's roles together, and `can.create` on `GET /cms/content-types` is "for at least one department". So a user whose role with `content.news.create` covers Web, and whose view-only role covers RTI, is offered both in "New page"; the backend refuses RTI with 403. A `createDepartments` per type (or `departments` on each `can`) would let the dialog offer only the right ones.
 24. **Resolved in `9cead7d`:** a copy goes through the same write as a save, which now keeps `labelHi` (item 18). Was: **Copying a page goes through the same write as a save**, so a copy of a page with Hindi contact labels would lose them too.
 
+25. **Featured news isn't limited by the backend** (found in prompt 14). The rule is at most 3 (archive `payload-knowledge.md` §2). The CMS checks on save and publish (`src/lib/featured.ts`), but it counts only the items the user can see.
+26. **Media usages leave out deleted pages** (prompt 14 hand test). A file used only by a deleted page shows "Not used on any page" and can be deleted, so restoring the page would leave its thumbnail or hero missing.
+27. **`CreateTagGroupDto` has no `nameHi`**, though `CreateTagDto` has one.
+28. **The footer is flat and Home has no list sections**, but the API doesn't say so. The CMS knows both (`isFlatMenu`, `slug === 'home'`).
+
+The short version of all the open items is `docs/FOR-SHARMILA.md`.
+
 ## 5. What the local data could and couldn't show
 
 Written for prompts 7–8 with only the seed samples (70 items). Since prompt 9 the local backend has the migrated content: 626 items (backend `fb44b71`). In them: 33 pages with list sections (CURATED and DYNAMIC, including a `random` book list on the KMC page), 22 sliders, 49 pages with contacts, 46 with tags, 243 with SEO, 49 with Hindi; blocks are TEXT 1,125, LINK 90, IMAGE 72, VIDEO 1, CONTENT_REFERENCE 1. Five research centres have `fields: null`. Every item has a department. Link shapes are as §6 says: `people` rows are `{ person, roleLabel, roleLabelHi }`, person `positions` are `{ positionId, title, titleHi, startDate, endDate }`, event `schedules` are `{ id, campus, venue, startDate, endDate }`.

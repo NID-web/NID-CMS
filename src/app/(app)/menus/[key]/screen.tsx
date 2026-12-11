@@ -35,6 +35,7 @@ import {
   addPage,
   countItems,
   describeProblems,
+  menuProblems,
   indent,
   indentBlocked,
   isFlatMenu,
@@ -136,10 +137,15 @@ function MenuEditor({
   }
 
   async function save() {
-    setSaving(true)
     setProblems([])
     setConflict(null)
     setFailure(null)
+    const local = menuProblems(rows)
+    if (local.length) {
+      setProblems(local)
+      return
+    }
+    setSaving(true)
     try {
       const { data, error, response } = await cms.PUT('/cms/menus/{key}', {
         params: { path: { key: menu.key } },

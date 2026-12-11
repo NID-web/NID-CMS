@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { cms, unwrap } from '@/lib/api/client'
 import { CONTENT_ITEMS_KEY, CONTENT_TYPES_KEY, TAGS_KEY } from '@/lib/api/query-keys'
 import { toListQuery, type ContentListState } from '@/lib/content-list'
+import { FEATURED_LIMITS, featuredLimitMessage, liveFeatured } from '@/lib/featured'
 
 /**
  * cms-guide.md §6: the types this user can work on, in the backend's order,
@@ -107,4 +108,24 @@ export function useContentUsage(id: number, enabled: boolean) {
     staleTime: 0,
     gcTime: 0,
   })
+}
+
+/**
+ * The featured-items limit (lib/featured.ts) for a page about to be live and
+ * featured: the refusal, or null. It counts the items this user can see, so
+ * the backend should check it too (docs/SPEC-CHECK.md, Phase 2).
+ */
+export async function featuredRefusal(
+  item: { id: number; contentType: { key: string } },
+  typeName: string,
+): Promise<string | null> {
+  const type = item.contentType.key
+  const limit = FEATURED_LIMITS[type]
+  if (limit === undefined) return null
+  const list = await unwrap(
+    cms.GET('/cms/content-items', {
+      params: { query: { type, isFeatured: true, status: 'PUBLISHED', limit: 100 } },
+    }),
+  )
+  return featuredLimitMessage(type, typeName, liveFeatured(list.items, item.id, Date.now()))
 }

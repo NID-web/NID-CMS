@@ -151,6 +151,27 @@ function parseInline(chunk: string): RichParagraph | null {
   return content.length ? { type: 'paragraph', content } : { type: 'paragraph' }
 }
 
+/**
+ * The tags x-website renders in a rich text; it drops every other one, links
+ * included (CLAUDE.md, docs/PHASE2-NOTES.md §7). The rich editor can only
+ * write these; the HTML box a text falls back to can write anything.
+ */
+export const SITE_TAGS: readonly string[] = ['strong', 'em', 'ul', 'ol', 'li']
+
+/**
+ * Tags in `html` that the website drops and that `before` (the text as
+ * loaded) didn't already use: a legacy text keeps its own, as the arrow rule
+ * spares labels loaded with an arrow.
+ */
+export function newDroppedTags(html: string | null, before: string | null): string[] {
+  const had = new Set(tagsIn(before ?? ''))
+  return tagsIn(html ?? '').filter((t) => !SITE_TAGS.includes(t) && !had.has(t))
+}
+
+/** Follows a path, like the backend's 400 messages. */
+export const droppedTagsMessage = (tags: readonly string[]) =>
+  `uses ${tags.map((t) => `<${t}>`).join(' ')}, which the website doesn’t show: it keeps only bold, italic and lists. Remove ${tags.length === 1 ? 'it' : 'them'}.`
+
 /** The tags a stored text uses, for saying why it opens as HTML. */
 export function tagsIn(html: string): string[] {
   return [...new Set([...html.matchAll(/<\/?([a-z][a-z0-9]*)\b/gi)].map((m) => m[1].toLowerCase()))]

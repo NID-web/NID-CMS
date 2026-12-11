@@ -278,6 +278,19 @@ export function emptySeo(): SeoState {
 }
 
 /**
+ * cms-guide.md §3.7: SEO is "good to prefill from title/summary". Only when
+ * the editor asks (docs/PHASE2-NOTES.md §1: a suggestion, never silent), and
+ * only the empty boxes. English only: the Hindi is a Hindi editor's to write.
+ */
+export function seoFromPage(seo: SeoState, page: { title: string; summary: string | null }) {
+  return {
+    ...seo,
+    metaTitle: seo.metaTitle ?? (page.title.trim() || null),
+    metaDescription: seo.metaDescription ?? (page.summary?.trim() || null),
+  }
+}
+
+/**
  * The PUT body (§7.3): every part, objects as ids, the editable links only,
  * no ids or orderIndex inside lists. `departmentId` must be set: the screen
  * checks that first (checkEditorState).

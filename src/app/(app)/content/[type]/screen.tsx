@@ -433,6 +433,8 @@ function ItemRow({
         )}
         <Typography variant="caption" color="text.secondary" component="div" noWrap>
           {item.slug}
+          {/* §6: each row has canEdit; the editor opens read-only without it. */}
+          {!deleted && !item.canEdit && ' · View only'}
         </Typography>
       </TableCell>
       <TableCell>

@@ -70,7 +70,9 @@ const FIELD = /^(name|colour[1-5]|motif[1-3])\b[:\s]*/
 /** Add or edit a theme (cms-guide.md §10.2 POST and PUT /cms/themes). Mounted afresh each time. */
 export function ThemeDialog({ theme, onClose }: { theme: Theme | null; onClose: () => void }) {
   const save = useSaveTheme()
-  const [form, setForm] = useState<ThemeForm>(() => (theme ? themeForm(theme) : emptyThemeForm()))
+  const [initial] = useState<ThemeForm>(() => (theme ? themeForm(theme) : emptyThemeForm()))
+  const [form, setForm] = useState<ThemeForm>(initial)
+  const changed = JSON.stringify(form) !== JSON.stringify(initial)
   const [errors, setErrors] = useState<ThemeErrors>({})
   const [general, setGeneral] = useState<string[]>([])
   const update = (patch: Partial<ThemeForm>) => setForm((f) => ({ ...f, ...patch }))
@@ -115,7 +117,8 @@ export function ThemeDialog({ theme, onClose }: { theme: Theme | null; onClose: 
 
   const shownError = save.error instanceof ApiError && save.error.status === 400 ? null : save.error
   return (
-    <Dialog open onClose={save.isPending ? undefined : onClose} maxWidth="md" fullWidth>
+    // With changes, a click outside or Escape doesn't throw them away: only Cancel does.
+    <Dialog open onClose={save.isPending || changed ? undefined : onClose} maxWidth="md" fullWidth>
       <form onSubmit={submit} noValidate>
         <DialogTitle>{theme ? `Edit the theme “${theme.name}”` : 'Add a theme'}</DialogTitle>
         <DialogContent>

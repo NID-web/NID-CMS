@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { chooseFile } from './media-mock'
-import { CAN, editorBackend, ITEM, URL, type Item } from './editor-mock'
+import { CAN, editorBackend, editorUrl, fixture, ITEM, URL, type Item } from './editor-mock'
 import { NEWS_EDITOR } from './mock-api'
 
 // The item editor (cms-guide.md §7) on a real programme page from the local
@@ -173,6 +173,56 @@ test('leaving with unsaved changes asks first', async ({ page }) => {
   await dialog.getByRole('button', { name: 'Cancel' }).click()
   await expect(page).toHaveURL(URL)
   await expect(page.getByLabel('Summary', { exact: true })).toHaveValue('A changed summary')
+})
+
+test('a fourth featured news item is refused, in the old CMS’s words', async ({ page }) => {
+  // CLAUDE.md editor rules: at most 3 featured news items (lib/featured.ts).
+  const news = fixture<Item>('item-news-phd-admissions-2027.json')
+  const backend = await editorBackend(page, { item: news })
+  const live = (id: number) => ({
+    id,
+    slug: `news-${id}`,
+    title: `News ${id}`,
+    status: 'PUBLISHED',
+    isFeatured: true,
+    updatedAt: '2026-12-01T00:00:00.000Z',
+    canEdit: true,
+    hasHindi: false,
+    canDelete: true,
+  })
+  let featured = [live(1), live(2), live(3)]
+  let asked: URLSearchParams | null = null
+  backend.api.on('GET', '/api/backend/cms/content-items', ({ query }) => {
+    asked = query
+    return {
+      status: 200,
+      body: {
+        items: featured,
+        pagination: { page: 1, limit: 100, total: featured.length, totalPages: 1 },
+      },
+    }
+  })
+  backend.onSave((body) => ({
+    status: 200,
+    body: { ...news, isFeatured: body.isFeatured, updatedAt: '2026-12-11T09:00:00.000Z' },
+  }))
+
+  await page.goto(editorUrl(news))
+  await page.getByLabel('Featured', { exact: true }).check()
+  await saveButton(page).click()
+  await expect(
+    page.getByText('3 news items are already featured. Unfeature one first.'),
+  ).toBeVisible()
+  expect(backend.saves).toHaveLength(0)
+  expect(asked!.get('type')).toBe('news')
+  expect(asked!.get('isFeatured')).toBe('true')
+  expect(asked!.get('status')).toBe('PUBLISHED')
+
+  // One unfeatured elsewhere: there's room.
+  featured = featured.slice(1)
+  await saveButton(page).click()
+  await expect(page.getByText('Saved.')).toBeVisible()
+  expect(backend.saves.map((b) => b.isFeatured)).toEqual([true])
 })
 
 test('a linked page that isn’t published is marked, not refused', async ({ page }) => {

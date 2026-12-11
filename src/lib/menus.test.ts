@@ -5,6 +5,7 @@ import {
   indent,
   indentBlocked,
   isLive,
+  menuProblems,
   menuRows,
   moveRow,
   outdent,
@@ -156,5 +157,16 @@ describe('describeProblems', () => {
       '“Page 5”: page 5 not found',
       'A menu can have at most 300 items',
     ])
+  })
+})
+
+describe('menuProblems', () => {
+  it('a page with pages under it may be in the menu once; a page without may repeat', () => {
+    // The header's "Shifting Paradigms" is under two headings today (§10.2).
+    expect(menuProblems(menuRows(menu([item(1, [item(9)]), item(2, [item(9)])])))).toEqual([])
+    expect(menuProblems(menuRows(menu([item(1, [item(2)]), item(3, [item(1)])])))).toEqual([
+      '“Page 1” has pages under it, so it can be in this menu only once; it is there 2 times.',
+    ])
+    expect(menuProblems(menuRows(menu([item(1, [item(2)]), item(1)])))).toHaveLength(1)
   })
 })

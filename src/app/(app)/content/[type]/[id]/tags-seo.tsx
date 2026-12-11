@@ -1,6 +1,7 @@
 'use client'
 
 import Autocomplete from '@mui/material/Autocomplete'
+import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Chip from '@mui/material/Chip'
 import FormControlLabel from '@mui/material/FormControlLabel'
@@ -13,7 +14,7 @@ import { HindiText } from '@/components/editor/hindi'
 import { OptionalText } from '@/components/editor/inputs'
 import { MediaField } from '@/components/editor/MediaField'
 import { ErrorNotice, Panel } from '@/components/ui'
-import { emptySeo, type SeoState, type Tag } from '@/lib/content-form'
+import { emptySeo, seoFromPage, type SeoState, type Tag } from '@/lib/content-form'
 import { useTagGroups } from '../../queries'
 
 // cms-guide.md §7.4: at most 50 tags.
@@ -86,11 +87,14 @@ type HindiKey = 'metaTitleHi' | 'metaDescriptionHi' | 'keywordsHi' | 'ogTitleHi'
  */
 export function SeoPanel({
   seo,
+  page,
   onChange,
   readOnly,
   errorFor,
 }: {
   seo: SeoState | null
+  /** The page's own title and summary, offered as the meta title and description. */
+  page: { title: string; summary: string | null }
   onChange: (seo: SeoState | null) => void
   readOnly: boolean
   errorFor: (path: string) => string | undefined
@@ -110,6 +114,10 @@ export function SeoPanel({
     )
   }
   const set = (patch: Partial<SeoState>) => onChange({ ...seo, ...patch })
+  const suggested = seoFromPage(seo, page)
+  const canSuggest =
+    !readOnly &&
+    (suggested.metaTitle !== seo.metaTitle || suggested.metaDescription !== seo.metaDescription)
   const text = (
     key: keyof SeoState,
     label: string,
@@ -151,6 +159,13 @@ export function SeoPanel({
     >
       <Stack spacing={2.5}>
         {errorFor('seo') && <FormHelperText error>{errorFor('seo')}</FormHelperText>}
+        {canSuggest && (
+          <Box>
+            <Button size="small" variant="outlined" onClick={() => onChange(suggested)}>
+              Fill in from the title and summary
+            </Button>
+          </Box>
+        )}
         {text('metaTitle', 'Meta title', {}, 'metaTitleHi')}
         {text('metaDescription', 'Meta description', { multiline: true }, 'metaDescriptionHi')}
         {text('keywords', 'Keywords', { helperText: 'Separated by commas.' }, 'keywordsHi')}

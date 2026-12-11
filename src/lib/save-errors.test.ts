@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { fixture } from '@/test/fixtures/content'
 import { toEditorState } from './content-form'
+import { droppedTagsMessage } from './rich-text'
 import {
   badRequestMessages,
   checkEditorState,
@@ -166,6 +167,23 @@ describe('checkEditorState', () => {
       'links.schedules[0].campusId',
       'links.schedules[0].startDate',
     ])
+  })
+
+  it('a long text can’t gain a tag the website drops, in English or Hindi', () => {
+    const state = toEditorState(news.item, news.form)
+    const body = state.fields?.body as string
+    const errors = checkEditorState(
+      {
+        ...state,
+        fields: { ...state.fields, body: `${body}\n\n<h3>More</h3>`, bodyHi: '<a href="x">और</a>' },
+      },
+      news.form,
+      state,
+    )
+    expect(errors.byPath).toEqual({
+      'fields.body': [`fields.body ${droppedTagsMessage(['h3'])}`],
+      'fields.bodyHi': [`fields.bodyHi ${droppedTagsMessage(['a'])}`],
+    })
   })
 
   it('every path it uses has a place on the screen', () => {

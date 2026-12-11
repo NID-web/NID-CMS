@@ -10,6 +10,7 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { useState } from 'react'
 import { HindiText } from '@/components/editor/hindi'
+import { useLeaveGuard } from '@/components/editor/useLeaveGuard'
 import { ErrorNotice, Loading, Panel } from '@/components/ui'
 import { notify } from '@/lib/notify'
 import { parseSetting, settingDraft, VALUE_TYPE_LABEL, type SiteSetting } from '@/lib/site-settings'
@@ -57,6 +58,7 @@ function SettingRow({ setting }: { setting: SiteSetting }) {
   const [error, setError] = useState<string | null>(null)
   const isText = setting.valueType === 'STRING'
   const changed = draft !== loaded || (isText && (valueHi ?? null) !== (setting.valueHi ?? null))
+  const leaveDialog = useLeaveGuard(changed && !save.isPending)
 
   function submit() {
     const parsed = parseSetting(setting.valueType, draft)
@@ -77,6 +79,7 @@ function SettingRow({ setting }: { setting: SiteSetting }) {
   const label = setting.key
   return (
     <Box role="listitem" aria-label={setting.key}>
+      {leaveDialog}
       <Stack
         direction="row"
         spacing={1}

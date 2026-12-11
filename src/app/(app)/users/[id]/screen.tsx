@@ -9,6 +9,7 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import NextLink from 'next/link'
 import { useState } from 'react'
+import { useLeaveGuard } from '@/components/editor/useLeaveGuard'
 import { requirePermission, useMe } from '@/components/session'
 import { ConfirmDialog, ErrorNotice, Loading, Notice, PageHeader, Panel } from '@/components/ui'
 import { ApiError, type Me } from '@/lib/api/client'
@@ -110,6 +111,7 @@ function DetailsPanel({ user, canManage }: { user: User; canManage: boolean }) {
     ...(email.trim().toLowerCase() !== user.email && { email: email.trim() }),
   }
   const changed = Object.keys(changes).length > 0
+  const leaveDialog = useLeaveGuard(changed && !update.isPending)
 
   function save(event: React.FormEvent) {
     event.preventDefault()
@@ -121,6 +123,7 @@ function DetailsPanel({ user, canManage }: { user: User; canManage: boolean }) {
 
   return (
     <Panel title="Details">
+      {leaveDialog}
       <Stack component="form" spacing={2} onSubmit={save} noValidate>
         {update.error && <ErrorNotice error={update.error} />}
         <TextField
@@ -180,6 +183,7 @@ function RolesPanel({
   const [error, setError] = useState<string>()
   const changed =
     roleIds.length !== saved.length || roleIds.some((roleId) => !saved.includes(roleId))
+  const leaveDialog = useLeaveGuard(canChange && changed && !setRoles.isPending)
 
   function save() {
     if (!roleIds.length) return setError(AT_LEAST_ONE_ROLE)
@@ -206,6 +210,7 @@ function RolesPanel({
 
   return (
     <Panel title="Roles">
+      {leaveDialog}
       <Stack spacing={2}>
         {setRoles.error && <ErrorNotice error={setRoles.error} />}
         <RoleCheckboxes

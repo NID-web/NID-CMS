@@ -5,7 +5,8 @@
 
 import { formatDateTime } from '@/lib/dates'
 import { fieldNames, type EditorState, type FormDefinition } from '@/lib/content-form'
-import { checkSections, sectionPaths, type SectionState } from '@/lib/sections'
+import { droppedTagsMessage, newDroppedTags } from '@/lib/rich-text'
+import { checkSections, sectionPaths } from '@/lib/sections'
 
 /** Messages by path ("title", "fields.body", "facts[0].label"), and the ones with no field. */
 export interface SaveErrors {
@@ -198,8 +199,11 @@ const COLOUR = /^#[0-9A-Fa-f]{6}$/
 export function checkEditorState(
   state: EditorState,
   form: FormDefinition,
-  /** The sections as loaded: the arrow rule spares labels loaded that way. */
-  loadedSections: readonly SectionState[] = [],
+  /**
+   * The page as loaded: the arrow and dropped-tag rules spare labels and
+   * texts loaded that way.
+   */
+  loaded: Pick<EditorState, 'fields' | 'sections'> = { fields: null, sections: [] },
   allPaths = shownPaths(state, form),
 ): SaveErrors {
   const messages: string[] = []
@@ -220,6 +224,20 @@ export function checkEditorState(
       messages.push(`fields.${def.name} must start with http:// or https://`)
     if (def.kind === 'colour' && !COLOUR.test(value))
       messages.push(`fields.${def.name} must be a colour like #1A2B3C`)
+  }
+  // Long texts the rich editor can't show open as HTML, where any tag can be
+  // typed; x-website drops all but its own (CLAUDE.md).
+  for (const def of form.fields) {
+    if (def.kind !== 'longText') continue
+    for (const name of def.hindi ? [def.name, `${def.name}Hi`] : [def.name]) {
+      const value = state.fields?.[name]
+      const was = loaded.fields?.[name]
+      const tags = newDroppedTags(
+        typeof value === 'string' ? value : null,
+        typeof was === 'string' ? was : null,
+      )
+      if (tags.length) messages.push(`fields.${name} ${droppedTagsMessage(tags)}`)
+    }
   }
   for (const def of form.links) {
     const link = state.links[def.name]
@@ -254,7 +272,7 @@ export function checkEditorState(
   if (state.seo?.canonicalUrl && !URL_PATTERN.test(state.seo.canonicalUrl)) {
     messages.push('seo.canonicalUrl must start with http:// or https://')
   }
-  messages.push(...checkSections(state.sections, loadedSections))
+  messages.push(...checkSections(state.sections, loaded.sections))
   return placeErrors(messages, allPaths)
 }
 

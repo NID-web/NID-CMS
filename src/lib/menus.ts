@@ -212,6 +212,23 @@ export function describeProblems(messages: readonly string[], sent: readonly Men
   })
 }
 
+/**
+ * §10.2 "Checks": "a page that has items under it appears only once in that
+ * menu" (the table stores the parent as a page). Said before sending, in the
+ * same list the backend's 400 goes to; the backend checks again.
+ */
+export function menuProblems(rows: readonly MenuRow[]): string[] {
+  const times = new Map<number, number>()
+  for (const page of rows.flatMap((r) => [r, ...r.children]))
+    times.set(page.contentItemId, (times.get(page.contentItemId) ?? 0) + 1)
+  return rows
+    .filter((r) => r.children.length > 0 && (times.get(r.contentItemId) ?? 0) > 1)
+    .map(
+      (r) =>
+        `“${r.title}” has pages under it, so it can be in this menu only once; it is there ${times.get(r.contentItemId)} times.`,
+    )
+}
+
 /** §10.2 "Two admins at once": 409 with reason MENU_CHANGED. */
 export const isMenuChanged = (body: unknown) =>
   !!body && typeof body === 'object' && (body as { reason?: unknown }).reason === 'MENU_CHANGED'

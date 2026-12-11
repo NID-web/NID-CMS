@@ -39,11 +39,16 @@ import {
   useTagUsage,
 } from './queries'
 
-/** A small form in a dialog; it can't be closed while its request runs. */
+/**
+ * A small form in a dialog. It can't be closed while its request runs, and
+ * with something typed in, a click outside or Escape doesn't throw it away:
+ * only Cancel does.
+ */
 function FormDialog({
   title,
   submitLabel,
   busy,
+  changed,
   error,
   onSubmit,
   onClose,
@@ -52,13 +57,14 @@ function FormDialog({
   title: string
   submitLabel: string
   busy: boolean
+  changed: boolean
   error: unknown
   onSubmit: () => void
   onClose: () => void
   children: ReactNode
 }) {
   return (
-    <Dialog open onClose={busy ? undefined : onClose} maxWidth="sm" fullWidth>
+    <Dialog open onClose={busy || changed ? undefined : onClose} maxWidth="sm" fullWidth>
       <form
         noValidate
         onSubmit={(e) => {
@@ -130,6 +136,7 @@ export function AddGroupDialog({ onClose }: { onClose: () => void }) {
       title="Add a tag group"
       submitLabel="Add group"
       busy={create.isPending}
+      changed={name.trim() !== '' || typedKey !== null}
       error={create.error}
       onSubmit={submit}
       onClose={onClose}
@@ -190,6 +197,7 @@ export function AddTagDialog({ group, onClose }: { group: TagGroup; onClose: () 
       title={`Add a tag to ${group.name}`}
       submitLabel="Add tag"
       busy={create.isPending}
+      changed={name.trim() !== '' || nameHi.trim() !== '' || typedSlug !== null}
       error={create.error}
       onSubmit={submit}
       onClose={onClose}
@@ -259,6 +267,7 @@ export function RenameDialog({ target, onClose }: { target: RenameTarget; onClos
       }
       submitLabel="Rename"
       busy={mutation.isPending}
+      changed={name !== current.name || nameHi !== (current.nameHi ?? '')}
       error={mutation.error}
       onSubmit={submit}
       onClose={onClose}

@@ -5,6 +5,7 @@ import {
   emptySeo,
   fieldNames,
   isChanged,
+  seoFromPage,
   toEditorState,
   toSaveBody,
   type EditorState,
@@ -365,5 +366,18 @@ describe('GET → PUT, part by part', () => {
       ogTitleHi: null,
       ogDescriptionHi: null,
     })
+  })
+})
+
+describe('seoFromPage', () => {
+  it('fills only the empty meta title and description, from the title and summary', () => {
+    const seo = emptySeo()
+    expect(seoFromPage(seo, { title: ' Doctorate ', summary: 'Four years.' })).toEqual({
+      ...seo,
+      metaTitle: 'Doctorate',
+      metaDescription: 'Four years.',
+    })
+    const typed = { ...seo, metaTitle: 'PhD | NID' }
+    expect(seoFromPage(typed, { title: 'Doctorate', summary: null })).toEqual(typed)
   })
 })

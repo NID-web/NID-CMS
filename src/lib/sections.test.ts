@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { fixture, FIXTURES } from '@/test/fixtures/content'
 import { toEditorState, toSaveBody, type ItemRef, type MediaRef } from './content-form'
+import { droppedTagsMessage } from './rich-text'
 import { checkEditorState } from './save-errors'
 import {
   arrowMessage,
@@ -233,6 +234,30 @@ describe('the CMS’s own checks', () => {
     expect(checkSections([specific('A', [block('TEXT', { text: 'Next → step' })])], [])).toEqual([])
   })
 
+  it('a TEXT block can’t gain a tag the website drops; one loaded with it keeps it', () => {
+    const typed = [
+      specific('A', [
+        block('TEXT', { text: 'See <a href="https://nid.edu">NID</a>', textHi: '<h2>शीर्षक</h2>' }),
+      ]),
+    ]
+    expect(checkSections(typed, [])).toEqual([
+      `sections[0].blocks[0].text ${droppedTagsMessage(['a'])}`,
+      `sections[0].blocks[0].textHi ${droppedTagsMessage(['h2'])}`,
+    ])
+    // Loaded with a <p> and a <br>: an edit keeps them, but can't add an <a>.
+    const legacy = [specific('A', [block('TEXT', { text: '<p>One<br>two</p>' })])]
+    expect(checkSections(legacy, legacy)).toEqual([])
+    const edited = [
+      { ...legacy[0], blocks: [{ ...legacy[0].blocks[0], text: '<p>One<br><a>two</a></p>' }] },
+    ]
+    expect(checkSections(edited, legacy)).toEqual([
+      `sections[0].blocks[0].text ${droppedTagsMessage(['a'])}`,
+    ])
+    // What the site shows is fine.
+    const site = '<strong>a</strong> <em>b</em>\n\n<ol><li>c</li></ol>'
+    expect(checkSections([specific('A', [block('TEXT', { text: site })])], [])).toEqual([])
+  })
+
   it('campuses About keeps exactly 5 blocks: a change in count is asked about', () => {
     const five = Array.from({ length: 5 }, () => block('TEXT', { text: 'x' }))
     const loaded = [specific('About', five)]
@@ -329,7 +354,7 @@ describe('the CMS’s own checks', () => {
     const state = toEditorState(item, form)
     const loaded = state.sections
     const sections = [...loaded, specific(null, [block('LINK', { text: 'Apply →' })])]
-    const errors = checkEditorState({ ...state, sections }, form, loaded)
+    const errors = checkEditorState({ ...state, sections }, form, state)
     expect(Object.keys(errors.byPath)).toEqual([
       'sections[3].blocks[0].text',
       'sections[3].blocks[0].url',

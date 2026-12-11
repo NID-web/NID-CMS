@@ -60,7 +60,6 @@ import { useContentTypes, useTagGroups } from '../../queries'
 import { ContentStatusChip } from '../../status-chip'
 import { PendingBanner, RejectionBanner } from './approval-banners'
 import { HeroPanel } from './hero'
-import { HindiOutOfDate } from './hindi-notice'
 import { LinksPanel } from './links'
 import { ContactsPanel, FactsPanel } from './lists'
 import { SectionsPanel } from './sections'
@@ -352,7 +351,6 @@ export function ItemEditor({
       {!readOnly && hindiReadOnly && item.hindi.hasTranslation && (
         <Notice>You can change the English only. The Hindi text is shown read-only.</Notice>
       )}
-      <HindiOutOfDate item={item} form={form} />
       {conflict && (
         <Notice
           severity="error"

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { chooseFile } from './media-mock'
-import { CAN, editorBackend, ITEM, ITEM_PATH, URL, type Item } from './editor-mock'
+import { CAN, editorBackend, ITEM, URL, type Item } from './editor-mock'
 import { NEWS_EDITOR } from './mock-api'
 
 // The item editor (cms-guide.md §7) on a real programme page from the local
@@ -339,84 +339,5 @@ test.describe('Hindi', () => {
     await expect(
       page.getByRole('alert').filter({ hasText: 'The page wasn’t saved' }),
     ).toContainText(message)
-  })
-
-  test('“Hindi may be out of date” lists the English texts changed since the Hindi', async ({
-    page,
-  }) => {
-    const hindiSavedAt = '2026-12-10T10:00:00.000Z'
-    const now: Item = {
-      ...withHindi,
-      title: 'Bachelor of Design',
-      hindi: {
-        hasTranslation: true,
-        hindiTextUpdatedAt: hindiSavedAt,
-        englishTextUpdatedAt: '2026-12-11T08:00:00.000Z',
-        outOfDate: true,
-      },
-    }
-    const { api } = await editorBackend(page, { item: now })
-    api.on('GET', `${ITEM_PATH}/versions`, () => ({
-      status: 200,
-      body: [
-        { number: 3, source: 'SAVE', title: now.title, createdAt: '2026-12-11T08:00:00.000Z' },
-        { number: 2, source: 'SAVE', title: ITEM.title, createdAt: '2026-12-10T10:00:00.040Z' },
-      ],
-    }))
-    api.on('GET', `${ITEM_PATH}/versions/2`, () => ({
-      status: 200,
-      body: {
-        number: 2,
-        source: 'SAVE',
-        createdAt: hindiSavedAt,
-        changedFromNow: ['title'],
-        item: ITEM,
-      },
-    }))
-    await page.goto(URL)
-    const notice = page.getByRole('alert').filter({ hasText: 'Hindi may be out of date' })
-    await expect(notice).toContainText('Changed since then: Title.')
-  })
-
-  test('English changed and changed back: the notice says the Hindi is likely current', async ({
-    page,
-  }) => {
-    // Seen on the local backend: the flag is a time, so it stays set.
-    const now: Item = {
-      ...withHindi,
-      hindi: {
-        hasTranslation: true,
-        hindiTextUpdatedAt: '2026-12-10T10:00:00.000Z',
-        englishTextUpdatedAt: '2026-12-11T08:00:00.000Z',
-        outOfDate: true,
-      },
-    }
-    const { api } = await editorBackend(page, { item: now })
-    api.on('GET', `${ITEM_PATH}/versions`, () => ({
-      status: 200,
-      body: [
-        { number: 2, source: 'SAVE', title: ITEM.title, createdAt: '2026-12-11T08:00:00.000Z' },
-        {
-          number: 1,
-          source: 'BEFORE_CMS',
-          title: ITEM.title,
-          createdAt: '2026-12-11T07:00:00.000Z',
-        },
-      ],
-    }))
-    api.on('GET', `${ITEM_PATH}/versions/1`, () => ({
-      status: 200,
-      body: {
-        number: 1,
-        source: 'BEFORE_CMS',
-        createdAt: '2026-12-11T07:00:00.000Z',
-        changedFromNow: [],
-        item: withHindi,
-      },
-    }))
-    await page.goto(URL)
-    const notice = page.getByRole('alert').filter({ hasText: 'Hindi may be out of date' })
-    await expect(notice).toContainText('so the Hindi is likely still current')
-    await expect(notice).not.toContainText('Changed since then')
   })
 })

@@ -1,5 +1,6 @@
 // Real responses from the local backend (backend 1de1b77, the migrated
-// content, re-read 11 Dec 2026): GET /cms/content-items/{id} and the type's
+// content, re-read 11 Dec 2026; `hindi` trimmed to 9cead7d's shape, which
+// dropped the out-of-date flag): GET /cms/content-items/{id} and the type's
 // GET /cms/content-types/{key}/form. Chosen to cover every part of the save:
 // two programmes (links, facts, a CURATED section, a bulleted list, Hindi), a person (positions,
 // disciplines, a bio in paragraphs), an event (a schedule), two static pages

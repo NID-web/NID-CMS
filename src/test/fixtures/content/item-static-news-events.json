@@ -137,9 +137,7 @@
   },
   "hindi": {
     "hasTranslation": false,
-    "englishTextUpdatedAt": null,
-    "hindiTextUpdatedAt": null,
-    "outOfDate": false
+    "hindiTextUpdatedAt": null
   },
   "createdAt": "2026-09-19T06:26:34.235Z",
   "createdBy": null,

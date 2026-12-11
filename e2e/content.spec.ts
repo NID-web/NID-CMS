@@ -42,7 +42,6 @@ const NEWS: Item[] = Array.from({ length: 30 }, (_, i) => ({
   canEdit: true,
   canDelete: true,
   hasHindi: false,
-  hindiOutOfDate: false,
 }))
 
 const DELETED: Item[] = [

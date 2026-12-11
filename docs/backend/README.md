@@ -8,7 +8,7 @@ Exact copies of docs from Sharmila's backend repo (NID-backend), so the CMS can 
 - `media-storage-implementation.md`: media uploads, storage and variants
 - `frontend-api-guide.md`: the public API the website reads (for reference: what the CMS's changes look like on the site)
 
-Copied from NID-backend at commit `1de1b77 2026-12-11`. **Don't edit them here.** When the backend docs change, copy them again and update this commit line. Questions and corrections go to Sharmila.
+Copied from NID-backend at commit `9cead7d 2026-12-11`. **Don't edit them here.** When the backend docs change, copy them again and update this commit line. Questions and corrections go to Sharmila.
 
 The live API is described by Swagger: https://nidapi.smartdiner.co/api/docs (JSON: /api/docs-json).
 

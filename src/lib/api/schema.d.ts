@@ -2083,8 +2083,6 @@ export interface components {
             canEdit: boolean;
             /** @description The page has some Hindi text. */
             hasHindi: boolean;
-            /** @description "Hindi may be out of date": the English text changed after the Hindi was last saved. */
-            hindiOutOfDate: boolean;
             /** @description The user may unpublish, delete or restore this item (and publish it again). */
             canDelete: boolean;
             /**
@@ -2209,12 +2207,11 @@ export interface components {
         CmsHindiStatusDto: {
             /** @description The page has some Hindi text. */
             hasTranslation: boolean;
-            /** Format: date-time */
-            englishTextUpdatedAt?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description When the Hindi text was last saved.
+             */
             hindiTextUpdatedAt?: string | null;
-            /** @description "Hindi may be out of date": the English text changed after the Hindi was last saved. Compare with the versions to see which texts. */
-            outOfDate: boolean;
         };
         CmsPendingChangeDto: {
             id: number;
@@ -4485,8 +4482,8 @@ export interface operations {
                 isFeatured?: boolean;
                 /** @description true = the Deleted list (to restore from): only deleted items of departments where the user has delete permission. */
                 deleted?: boolean;
-                /** @description The Hindi editor's work list: missing = pages with no Hindi text; outOfDate = the English text changed after the Hindi was last saved. */
-                hindi?: "missing" | "outOfDate";
+                /** @description missing = pages with no Hindi text. */
+                hindi?: "missing";
                 /** @description 'updatedAt:desc' = recently changed first. */
                 sort?: "updatedAt:desc" | "title:asc" | "publishedAt:desc" | "orderIndex:asc";
                 page?: number;

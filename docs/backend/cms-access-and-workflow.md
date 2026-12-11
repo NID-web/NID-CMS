@@ -282,7 +282,7 @@ No email yet; when email is added it sends the same events.
 - Translated: titles, summaries, section text, link labels, alt text, SEO, type-specific text fields, tag names, text site settings. Menu items show the page title, so they show the Hindi title.
 - **Website:** asks with `?lang=hi`; an empty Hindi text **falls back to English**.
 - **CMS:** the edit form shows a Hindi box under each English text; each person changes only the language their role allows.
-- If English changes after Hindi was last updated, the CMS flags the page **"Hindi may be out of date"**; the page list can filter on "Hindi missing" and "Hindi out of date".
+- There is **no "Hindi may be out of date" flag** (dropped 2026-12-11 as out of scope): saving English stores English, saving Hindi stores Hindi, and NID keeps them in step themselves, using the page versions to see what changed. The page list can filter on "Hindi missing".
 - **Approval:** a change waits for an approver of every language it changes (a Hindi-only change: a Hindi approver).
 - NID's Hindi documents are imported with `prisma/import-hindi.ts` (one file per page in `prisma/content/hi/`).
 

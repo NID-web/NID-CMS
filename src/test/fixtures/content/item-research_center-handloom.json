@@ -232,9 +232,7 @@
   },
   "hindi": {
     "hasTranslation": false,
-    "englishTextUpdatedAt": null,
-    "hindiTextUpdatedAt": null,
-    "outOfDate": false
+    "hindiTextUpdatedAt": null
   },
   "createdAt": "2026-09-19T17:25:54.902Z",
   "createdBy": null,

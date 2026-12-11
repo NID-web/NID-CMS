@@ -26,7 +26,6 @@ const row = (item: Item, over: Partial<ListItem> = {}): ListItem => ({
   canEdit: true,
   canDelete: true,
   hasHindi: false,
-  hindiOutOfDate: false,
   ...over,
 })
 

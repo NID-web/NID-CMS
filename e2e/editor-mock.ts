@@ -19,7 +19,6 @@ export const fixture = <T>(name: string): T =>
 export const ITEM = fixture<Item>('item-programme-bachelor-of-design.json')
 const TAGS = fixture<Schemas['CmsTagGroupDto'][]>('tags.json')
 export const URL = `/content/programme/${ITEM.id}`
-export const ITEM_PATH = `/api/backend/cms/content-items/${ITEM.id}`
 
 export const CAN: Schemas['ContentCanDto'] = {
   create: true,

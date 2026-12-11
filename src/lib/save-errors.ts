@@ -176,8 +176,7 @@ export function badRequestMessages(body: unknown): string[] {
 /**
  * §7.2: 409 CONTENT_CHANGED says who saved and when. The CMS's wording is
  * the doc's: "This page was changed by X at Y. Reload to see their changes."
- * Null for any other 409 (CHANGE_PENDING comes in prompt 12; its own message
- * shows meanwhile).
+ * Null for any other 409 (CHANGE_PENDING has its own: changePendingMessage).
  */
 export function contentChangedMessage(body: unknown): string | null {
   if (!body || typeof body !== 'object') return null

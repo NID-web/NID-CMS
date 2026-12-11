@@ -14,3 +14,8 @@ export const CONTENT_ITEMS_KEY = ['cms', 'content-items'] as const
 // The library, its pages and each file's detail. An upload, an edit or a
 // delete invalidates all of them, since one file shows in all.
 export const MEDIA_KEY = ['cms', 'media'] as const
+// Waiting changes, their counts (the menu badges) and each change: a save,
+// an approval or a withdrawal moves all of them (cms-guide.md §9.3).
+export const APPROVALS_KEY = ['cms', 'approvals'] as const
+// The approval switch (§9.3), read by every editor's button labels via `can`.
+export const APPROVAL_SETTING_KEY = ['cms', 'settings', 'approval'] as const

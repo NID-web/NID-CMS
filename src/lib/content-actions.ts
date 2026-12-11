@@ -6,12 +6,11 @@ import type { Me } from '@/lib/api/client'
 import type { components } from '@/lib/api/schema'
 import type { Department } from '@/lib/departments'
 import type { FormDefinition, Item } from '@/lib/content-form'
-import { badRequestMessages } from '@/lib/save-errors'
+import { badRequestMessages, contentChangedMessage } from '@/lib/save-errors'
 
 type Schemas = components['schemas']
 export type CreateBody = Schemas['CreateCmsContentItemDto']
 export type ContentUsage = Schemas['CmsContentUsageDto']
-export type ContentChange = Schemas['ContentChangeDto']
 
 /** CreateCmsContentItemDto's rules (the backend's SLUG_PATTERN and MAX_SLUG; §8.2). */
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -106,21 +105,34 @@ export interface StatusActions {
   publish: 'Publish' | 'Send for approval' | null
   unpublish: boolean
   delete: boolean
+  /** Unpublishing or deleting this page waits for approval (§9.2): the confirm says so. */
+  viaApproval: boolean
+  /** A delete now cancels the change waiting for approval (§9.1 point 4). */
+  cancelsPending: boolean
 }
 
 /**
  * Which status buttons to show (§8.3): a draft's first publish needs `edit`,
  * publishing an unpublished page again and unpublishing need `delete`;
  * delete needs `delete` (§8.1). ContentCanDto: when `publishDirectly` is
- * false the change is sent for approval, and the button says so (§9.2).
+ * false a publish is sent for approval, and so is unpublishing or deleting
+ * a live page (§9.2). While a change waits (§9.1 point 4) nothing else may
+ * be asked for; only a delete that happens now, which cancels the change.
  */
-export function statusActions(item: Pick<Item, 'status' | 'can'>): StatusActions {
+export function statusActions(
+  item: Pick<Item, 'status' | 'can'> & Partial<Pick<Item, 'pendingChange'>>,
+): StatusActions {
+  const pending = !!item.pendingChange
+  const viaApproval = item.status === 'PUBLISHED' && !item.can.publishDirectly
   const mayPublish =
     (item.status === 'DRAFT' && item.can.edit) || (item.status === 'UNPUBLISHED' && item.can.delete)
   return {
-    publish: mayPublish ? (item.can.publishDirectly ? 'Publish' : 'Send for approval') : null,
-    unpublish: item.status === 'PUBLISHED' && item.can.delete,
-    delete: item.can.delete,
+    publish:
+      mayPublish && !pending ? (item.can.publishDirectly ? 'Publish' : 'Send for approval') : null,
+    unpublish: item.status === 'PUBLISHED' && item.can.delete && !pending,
+    delete: item.can.delete && !(pending && viaApproval),
+    viaApproval,
+    cancelsPending: pending,
   }
 }
 
@@ -152,13 +164,17 @@ export function changePendingMessage(body: unknown): string | null {
     : 'A change to this page is waiting for approval.'
 }
 
-/** What a 202 means, until prompt 12 adds the approval screens (§9.2). */
-export const SENT_FOR_APPROVAL: Record<ContentChange['action'], string> = {
-  EDIT: 'Your change was sent for approval. It goes live once it is approved.',
-  PUBLISH: 'Publishing was sent for approval. The page goes live once it is approved.',
-  UNPUBLISH:
-    'Unpublishing was sent for approval. The page stays on the website until it is approved.',
-  DELETE: 'Deleting was sent for approval. The page stays on the website until it is approved.',
+/**
+ * A 409 from a save, a status change or a version restore, in the backend's
+ * words: CONTENT_CHANGED (someone saved since the page was loaded, §7.2) or
+ * CHANGE_PENDING (a change waits for approval, §9.3).
+ */
+export function conflictMessage(body: unknown): string {
+  return (
+    contentChangedMessage(body) ??
+    changePendingMessage(body) ??
+    (badRequestMessages(body).join(' ') || 'This page has changed.')
+  )
 }
 
 /** §8.4: what restoring does to this page, for the confirm step. */

@@ -24,8 +24,6 @@ export function Dashboard() {
         title={`Welcome, ${me.name}`}
         subtitle="The NID website's content, in one place."
       />
-      {/* Approval counts (GET /cms/approvals/counts, cms-guide.md §9.3) go
-          above the content once the approvals screens exist. */}
       <ContentTypeCards />
       <Panel title="Your access">
         <Stack spacing={2}>

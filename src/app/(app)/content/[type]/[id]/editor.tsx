@@ -20,8 +20,16 @@ import { MediaField } from '@/components/editor/MediaField'
 import { useLeaveGuard } from '@/components/editor/useLeaveGuard'
 import { ConfirmDialog, Notice, PageHeader, Panel } from '@/components/ui'
 import { can } from '@/lib/access'
-import { ApiError, cms } from '@/lib/api/client'
+import { ApiError, cms, unwrap } from '@/lib/api/client'
 import { CONTENT_ITEMS_KEY, CONTENT_TYPES_KEY } from '@/lib/api/query-keys'
+import {
+  changedLanguages,
+  needsApproval,
+  pendingMode,
+  proposedItem,
+  saveWaits,
+  SENT_FOR_APPROVAL,
+} from '@/lib/approvals'
 import {
   emptyFields,
   isChanged,
@@ -32,13 +40,12 @@ import {
   type Item,
 } from '@/lib/content-form'
 import { formatDateTime } from '@/lib/dates'
-import { publishMessages } from '@/lib/content-actions'
+import { conflictMessage, publishMessages } from '@/lib/content-actions'
 import { describeError } from '@/lib/errors'
 import { notify } from '@/lib/notify'
 import {
   badRequestMessages,
   checkEditorState,
-  contentChangedMessage,
   fieldMessage,
   hasErrors,
   NO_ERRORS,
@@ -47,8 +54,11 @@ import {
   type SaveErrors,
 } from '@/lib/save-errors'
 import { sectionWarnings } from '@/lib/sections'
+import { useAfterChange } from '../../../approvals/queries'
 import { useDepartments } from '../../../departments/queries'
+import { useContentTypes, useTagGroups } from '../../queries'
 import { ContentStatusChip } from '../../status-chip'
+import { PendingBanner, RejectionBanner } from './approval-banners'
 import { HeroPanel } from './hero'
 import { HindiOutOfDate } from './hindi-notice'
 import { LinksPanel } from './links'
@@ -57,27 +67,35 @@ import { SectionsPanel } from './sections'
 import { StatusActions, type ActionRefusal } from './status-actions'
 import { SeoPanel, TagsPanel } from './tags-seo'
 import { TypeFieldsPanel } from './type-fields'
+import { VersionsButton } from './versions'
 
 /**
  * The edit screen of one page (cms-guide.md §7): every part in one form, one
  * Save that sends the whole page. Mounted afresh for each version of the page
  * (the screen keys it on `updatedAt`), so after a save or a reload the form
  * starts from what the backend now has.
+ *
+ * With a change waiting for approval (cms-guide.md §9), the sender's form
+ * starts from what they sent (`proposed`), and anyone else's is read-only.
  */
 export function ItemEditor({
   item,
+  proposed,
   form,
   typeName,
   onReload,
 }: {
   item: Item
+  /** The sender's waiting change, as a page: the form starts from it. */
+  proposed?: Item
   form: FormDefinition
   typeName: string
   onReload: () => void
 }) {
   const me = useMe()
   const queryClient = useQueryClient()
-  const [initial] = useState(() => toEditorState(item, form))
+  const afterChange = useAfterChange()
+  const [initial] = useState(() => toEditorState(proposed ?? item, form))
   const [state, setState] = useState(initial)
   const [errors, setErrors] = useState<SaveErrors>(NO_ERRORS)
   const [conflict, setConflict] = useState<string | null>(null)
@@ -88,14 +106,22 @@ export function ItemEditor({
   const [saving, setSaving] = useState(false)
   // The editor rules' questions before a save (lib/sections.ts), while asked.
   const [asking, setAsking] = useState<string[] | null>(null)
+  const [loadingRejected, setLoadingRejected] = useState(false)
 
   // §6 `can`, for display only: the backend checks the save (CLAUDE.md).
   // §11.1 point 4: `edit` is the English and the page itself (structure,
   // images, links, dates, tags); `editHindi` is the Hindi text only.
-  const readOnly = !item.can.edit
-  const hindiReadOnly = !item.can.editHindi
+  // §9.1 point 4: someone else's waiting change locks the page for everyone.
+  const locked = pendingMode(item) === 'locked'
+  const readOnly = !item.can.edit || locked
+  const hindiReadOnly = !item.can.editHindi || locked
   const canSave = !readOnly || !hindiReadOnly
+
   const changed = useMemo(() => isChanged(state, initial), [state, initial])
+  // §9.2, cms-access-and-workflow.md §5.1: one button, which says what it
+  // does; §11.1 point 5: it depends on the languages the edit changes.
+  const languages = useMemo(() => changedLanguages(state, initial), [state, initial])
+  const saveLabel = saveWaits(item, languages) ? 'Send for approval' : 'Save'
   const warnings = useMemo(
     () => sectionWarnings(state.sections, initial.sections, item.slug),
     [state.sections, initial.sections, item.slug],
@@ -109,6 +135,8 @@ export function ItemEditor({
     !!me &&
     (me.isSuperAdmin || (me.allDepartments && can(me, `content.${item.contentType.key}.edit`)))
   const departments = useDepartments()
+  const tagGroups = useTagGroups()
+  const types = useContentTypes()
 
   const update = (patch: Partial<EditorState>) => setState((s) => ({ ...s, ...patch }))
   const errorFor = (path: string) => {
@@ -167,17 +195,16 @@ export function ItemEditor({
         return
       }
       if (response.status === 202) {
-        // §9.3: approval screens come in prompt 12; until then say what happened.
-        notify('Your change was sent for approval. It goes live once it is approved.', 'info')
+        // §9.2: the page is live and this user can't publish directly. The
+        // page reloads with the pending change, and the form with what was sent.
+        notify(SENT_FOR_APPROVAL.EDIT, 'success')
+        await afterChange(item.id)
         return
       }
       if (response.status === 400) {
         setErrors(placeErrors(badRequestMessages(error), shownPaths(state, form)))
       } else if (response.status === 409) {
-        setConflict(
-          contentChangedMessage(error) ??
-            (badRequestMessages(error).join(' ') || 'This page has changed.'),
-        )
+        setConflict(conflictMessage(error))
       } else {
         throw new ApiError(
           response.status,
@@ -192,6 +219,41 @@ export function ItemEditor({
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } finally {
       setSaving(false)
+    }
+  }
+
+  /**
+   * §9.3: a rejected change goes back to its sender, "who can change it and
+   * send again". Puts what they sent into the form, over the live page, so
+   * the Save sends it once they've changed what the comment asks.
+   */
+  async function startFromRejected() {
+    const rejection = item.lastRejection
+    if (!rejection) return
+    setLoadingRejected(true)
+    try {
+      const change = await unwrap(
+        cms.GET('/cms/approvals/{id}', { params: { path: { id: rejection.changeId } } }),
+      )
+      if (!change.proposed) {
+        notify('That change has no content to start from.', 'info')
+        return
+      }
+      const page = proposedItem(item, change.proposed, {
+        form,
+        refs: change.refs,
+        tagGroups: tagGroups.data,
+        departments: departments.data,
+        typeName: (key) => types.data?.find((t) => t.key === key)?.displayName,
+      })
+      setState(toEditorState(page, form))
+      setErrors(NO_ERRORS)
+      notify('What you sent is back in the form. Change it, then send it for approval.', 'info')
+    } catch (e) {
+      const message = describeError(e)
+      if (message) notify(message, 'error')
+    } finally {
+      setLoadingRejected(false)
     }
   }
 
@@ -228,6 +290,17 @@ export function ItemEditor({
             >
               Back to the list
             </Button>
+            <VersionsButton
+              item={item}
+              form={form}
+              restoreBlockedBy={
+                changed || saving
+                  ? 'Save or undo your changes first: restoring replaces the whole form.'
+                  : locked
+                    ? 'A change to this page is waiting for approval.'
+                    : null
+              }
+            />
             <StatusActions
               item={item}
               typeName={typeName}
@@ -245,14 +318,31 @@ export function ItemEditor({
                 disabled={!changed}
                 loading={saving}
               >
-                Save
+                {saveLabel}
               </Button>
             )}
           </>
         }
       />
 
-      {!canSave && <Notice>You can view this page but not change it.</Notice>}
+      {item.pendingChange && <PendingBanner item={item} />}
+      {item.lastRejection && !item.pendingChange && (
+        <RejectionBanner
+          rejection={item.lastRejection}
+          onStartFrom={canSave ? () => void startFromRejected() : undefined}
+          busy={loadingRejected}
+        />
+      )}
+      {!canSave && !locked && <Notice>You can view this page but not change it.</Notice>}
+      {needsApproval(item) && canSave && !item.pendingChange && (
+        <Notice>
+          {readOnly && item.can.approveHindi
+            ? 'This page is on the website and approval is on. You can approve Hindi, so your Hindi changes go live at once.'
+            : item.can.approveHindi
+              ? 'This page is on the website and approval is on: changes to the English or the page are sent for approval and go live once an approver approves them. Changes to the Hindi text alone go live at once, since you can approve Hindi.'
+              : 'This page is on the website and approval is on: your changes are sent for approval and go live once an approver approves them.'}
+        </Notice>
+      )}
       {readOnly && !hindiReadOnly && (
         <Notice>
           You can change this page’s Hindi text only. The English, images, links, dates and tags are
@@ -263,11 +353,6 @@ export function ItemEditor({
         <Notice>You can change the English only. The Hindi text is shown read-only.</Notice>
       )}
       <HindiOutOfDate item={item} form={form} />
-      {item.pendingChange && (
-        <Notice severity="warning">
-          {`A change sent by ${item.pendingChange.sentBy?.name ?? 'someone'} on ${formatDateTime(item.pendingChange.sentAt)} is waiting for approval.`}
-        </Notice>
-      )}
       {conflict && (
         <Notice
           severity="error"

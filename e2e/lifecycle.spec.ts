@@ -242,7 +242,7 @@ test('Publish sent for approval (202) says so', async ({ page }) => {
   await button(page, 'Send for approval').click()
   await page.getByRole('dialog').getByRole('button', { name: 'Send for approval' }).click()
   await expect(
-    page.getByText('Publishing was sent for approval. The page goes live once it is approved.'),
+    page.getByText('Sent for approval. The page goes live once an approver approves it.'),
   ).toBeVisible()
 })
 

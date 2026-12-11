@@ -139,6 +139,8 @@ describe('statusActions (cms-guide.md §8.3)', () => {
       publish: 'Publish',
       unpublish: false,
       delete: false,
+      viaApproval: false,
+      cancelsPending: false,
     })
   })
 
@@ -154,6 +156,8 @@ describe('statusActions (cms-guide.md §8.3)', () => {
       publish: null,
       unpublish: true,
       delete: true,
+      viaApproval: false,
+      cancelsPending: false,
     })
     expect(statusActions({ status: 'PUBLISHED', can: can({ delete: false }) }).unpublish).toBe(
       false,
@@ -164,6 +168,42 @@ describe('statusActions (cms-guide.md §8.3)', () => {
     expect(statusActions({ status: 'DRAFT', can: can({ publishDirectly: false }) }).publish).toBe(
       'Send for approval',
     )
+    // Unpublishing or deleting a live page waits too; a draft's delete doesn't.
+    expect(
+      statusActions({ status: 'PUBLISHED', can: can({ publishDirectly: false }) }),
+    ).toMatchObject({ unpublish: true, delete: true, viaApproval: true })
+    expect(
+      statusActions({ status: 'DRAFT', can: can({ publishDirectly: false }) }).viaApproval,
+    ).toBe(false)
+  })
+
+  it('offers only a delete that happens now while a change waits (§9.1 point 4)', () => {
+    const pendingChange = {
+      id: 3,
+      action: 'EDIT' as const,
+      sentAt: '2026-12-11T10:00:00.000Z',
+      updatedAt: '2026-12-11T10:00:00.000Z',
+      mine: false,
+    }
+    expect(statusActions({ status: 'PUBLISHED', can: can(), pendingChange })).toEqual({
+      publish: null,
+      unpublish: false,
+      delete: true,
+      viaApproval: false,
+      cancelsPending: true,
+    })
+    // Deleting would itself wait: refused while one change waits, so not offered.
+    expect(
+      statusActions({ status: 'PUBLISHED', can: can({ publishDirectly: false }), pendingChange })
+        .delete,
+    ).toBe(false)
+    // A draft with a publish request: deleting it happens now.
+    const draft = statusActions({
+      status: 'DRAFT',
+      can: can({ publishDirectly: false }),
+      pendingChange: { ...pendingChange, action: 'PUBLISH' as const },
+    })
+    expect(draft).toMatchObject({ publish: null, delete: true, cancelsPending: true })
   })
 })
 

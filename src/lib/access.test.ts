@@ -42,16 +42,18 @@ describe('can', () => {
 describe('navItemsFor', () => {
   const labels = (user: Me) => navItemsFor(user).map((item) => item.label)
 
-  it('shows Users and Roles only with their permissions; Media and Departments to everyone', () => {
+  it('shows Users and Roles only with their permissions; Media, Approvals and Departments to everyone', () => {
     expect(labels(me({ permissions: ['content.news.view'] }))).toEqual([
       'Dashboard',
       'Media',
+      'Approvals',
       'Departments',
     ])
     // users.manage may read roles, as the backend allows GET /cms/roles for it.
     expect(labels(me({ permissions: ['users.manage'] }))).toEqual([
       'Dashboard',
       'Media',
+      'Approvals',
       'Users',
       'Roles',
       'Departments',
@@ -59,15 +61,19 @@ describe('navItemsFor', () => {
     expect(labels(me({ permissions: ['roles.manage'] }))).toEqual([
       'Dashboard',
       'Media',
+      'Approvals',
       'Roles',
       'Departments',
     ])
+    // The approval switch is the Super Admin's alone (cms-access-and-workflow.md §5.3).
     expect(labels(me({ isSuperAdmin: true }))).toEqual([
       'Dashboard',
       'Media',
+      'Approvals',
       'Users',
       'Roles',
       'Departments',
+      'Approval setting',
     ])
   })
 })

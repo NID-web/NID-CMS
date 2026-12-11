@@ -14,18 +14,18 @@ import { useState } from 'react'
 import { contentTypeHref } from '@/components/shell/nav'
 import { ConfirmDialog, ErrorNotice } from '@/components/ui'
 import { ApiError, bodyMessage, cms } from '@/lib/api/client'
-import { CONTENT_ITEMS_KEY, CONTENT_TYPES_KEY } from '@/lib/api/query-keys'
+import { APPROVALS_KEY, CONTENT_ITEMS_KEY, CONTENT_TYPES_KEY } from '@/lib/api/query-keys'
+import { SENT_FOR_APPROVAL, type ContentChange } from '@/lib/approvals'
 import {
-  changePendingMessage,
-  SENT_FOR_APPROVAL,
+  conflictMessage,
   statusActions,
   usageSummary,
-  type ContentChange,
   type ContentUsage,
 } from '@/lib/content-actions'
 import type { Item } from '@/lib/content-form'
 import { describeError } from '@/lib/errors'
 import { notify } from '@/lib/notify'
+import { useAfterChange } from '../../../approvals/queries'
 import { useContentUsage } from '../../queries'
 
 type Action = 'publish' | 'unpublish' | 'delete'
@@ -59,6 +59,7 @@ export function StatusActions({
 }) {
   const router = useRouter()
   const queryClient = useQueryClient()
+  const afterChange = useAfterChange()
   const [asking, setAsking] = useState<Action | null>(null)
   const [busy, setBusy] = useState(false)
   const actions = statusActions(item)
@@ -82,18 +83,19 @@ export function StatusActions({
             : await cms.DELETE('/cms/content-items/{id}', path)
 
       if (response.status === 202) {
-        // §9.2: approval is on and this user can't publish directly. Prompt 12
-        // adds the approval screens; until then say what happened and reload
-        // the page, whose pendingChange banner then shows.
+        // §9.2: approval is on and this user can't publish directly. The
+        // page reloads with its pendingChange banner; the badges move too.
         const change = data as ContentChange | undefined
-        notify(SENT_FOR_APPROVAL[change?.action ?? CHANGE_ACTION[action]], 'info')
-        void queryClient.invalidateQueries({ queryKey: itemKey })
+        notify(SENT_FOR_APPROVAL[change?.action ?? CHANGE_ACTION[action]], 'success')
+        await afterChange(item.id)
         setAsking(null)
         return
       }
       if (response.ok) {
         setAsking(null)
         refreshLists()
+        // A delete may have cancelled a waiting change (§9.2).
+        if (actions.cancelsPending) void queryClient.invalidateQueries({ queryKey: APPROVALS_KEY })
         if (action === 'delete') {
           queryClient.removeQueries({ queryKey: itemKey })
           notify(
@@ -119,10 +121,7 @@ export function StatusActions({
         return
       }
       if (response.status === 409) {
-        onRefused({
-          kind: 'message',
-          message: changePendingMessage(error) ?? bodyMessage(error) ?? 'This page has changed.',
-        })
+        onRefused({ kind: 'message', message: conflictMessage(error) })
         return
       }
       throw new ApiError(response.status, bodyMessage(error) ?? response.statusText, error)
@@ -177,19 +176,23 @@ export function StatusActions({
 
       <ConfirmDialog
         open={asking === 'unpublish'}
-        title="Unpublish this page?"
-        confirmLabel="Unpublish"
+        title={actions.viaApproval ? 'Send unpublishing for approval?' : 'Unpublish this page?'}
+        confirmLabel={actions.viaApproval ? 'Send for approval' : 'Unpublish'}
         busy={busy}
         onConfirm={() => void run('unpublish')}
         onClose={() => setAsking(null)}
       >
-        “{item.title}” comes off the website but stays in the CMS. It can be published again later.
+        {actions.viaApproval
+          ? `“${item.title}” comes off the website once an approver approves it, and stays in the CMS. Until then it stays on the website.`
+          : `“${item.title}” comes off the website but stays in the CMS. It can be published again later.`}
       </ConfirmDialog>
 
       <DeleteDialog
         open={asking === 'delete'}
         item={item}
         typeName={typeName}
+        viaApproval={actions.viaApproval}
+        cancelsPending={actions.cancelsPending}
         busy={busy}
         onConfirm={() => void run('delete')}
         onClose={() => setAsking(null)}
@@ -206,6 +209,8 @@ function DeleteDialog({
   open,
   item,
   typeName,
+  viaApproval,
+  cancelsPending,
   busy,
   onConfirm,
   onClose,
@@ -213,6 +218,8 @@ function DeleteDialog({
   open: boolean
   item: Item
   typeName: string
+  viaApproval: boolean
+  cancelsPending: boolean
   busy: boolean
   onConfirm: () => void
   onClose: () => void
@@ -221,8 +228,8 @@ function DeleteDialog({
   return (
     <ConfirmDialog
       open={open}
-      title="Delete this page?"
-      confirmLabel="Delete"
+      title={viaApproval ? 'Send deleting for approval?' : 'Delete this page?'}
+      confirmLabel={viaApproval ? 'Send for approval' : 'Delete'}
       destructive
       busy={busy || usage.isPending}
       onConfirm={onConfirm}
@@ -230,9 +237,17 @@ function DeleteDialog({
     >
       <Stack spacing={2}>
         <Typography>
-          “{item.title}” is hidden from the website and from the CMS lists. You can restore it from
-          the Deleted tab of {typeName}.
+          {viaApproval
+            ? `Once an approver approves it, “${item.title}” is hidden from the website and from the CMS lists; until then it stays on the website.`
+            : `“${item.title}” is hidden from the website and from the CMS lists.`}{' '}
+          You can restore it from the Deleted tab of {typeName}.
         </Typography>
+        {cancelsPending && (
+          <Typography>
+            The change waiting for approval on this page is cancelled; its sender sees it as
+            cancelled.
+          </Typography>
+        )}
         {usage.isPending ? (
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <CircularProgress size={16} />

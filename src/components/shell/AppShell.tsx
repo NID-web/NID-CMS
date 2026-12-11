@@ -26,6 +26,7 @@ import { useState } from 'react'
 import { CHANGE_PASSWORD_PATH, useMe } from '@/components/session'
 import { api, NetworkError } from '@/lib/api/client'
 import { notify } from '@/lib/notify'
+import { ApprovalBadges } from './ApprovalBadges'
 import { ContentNav } from './ContentNav'
 import { isActive, navItemsFor, type NavItem } from './nav'
 
@@ -57,6 +58,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <item.icon />
           </ListItemIcon>
           <ListItemText primary={item.label} />
+          {item.approvalBadges && <ApprovalBadges />}
         </ListItemButton>
       ))
 

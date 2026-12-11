@@ -1,4 +1,6 @@
 import ApartmentOutlined from '@mui/icons-material/ApartmentOutlined'
+import FactCheckOutlined from '@mui/icons-material/FactCheckOutlined'
+import ToggleOnOutlined from '@mui/icons-material/ToggleOnOutlined'
 import DashboardOutlined from '@mui/icons-material/DashboardOutlined'
 import GroupOutlined from '@mui/icons-material/GroupOutlined'
 import PhotoLibraryOutlined from '@mui/icons-material/PhotoLibraryOutlined'
@@ -14,6 +16,10 @@ export interface NavItem {
   icon: typeof SvgIcon
   /** Needed to see the item (any one of them); none means every logged-in user. */
   permission?: AnyPermission
+  /** Only a Super Admin sees it (the backend allows only them). */
+  superAdminOnly?: boolean
+  /** Shows the approval counts beside it (cms-access-and-workflow.md §5.5). */
+  approvalBadges?: boolean
   /** Where it sits: above the Content group, or under Administration below it. */
   group: 'main' | 'admin'
 }
@@ -25,6 +31,14 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Dashboard', href: '/', icon: DashboardOutlined, group: 'main' },
   // cms-permissions.md: browsing the library needs only a CMS login.
   { label: 'Media', href: '/media', icon: PhotoLibraryOutlined, group: 'main' },
+  // cms-guide.md §9.3: everyone has "My changes"; approvers also "To approve".
+  {
+    label: 'Approvals',
+    href: '/approvals',
+    icon: FactCheckOutlined,
+    group: 'main',
+    approvalBadges: true,
+  },
   {
     label: 'Users',
     href: '/users',
@@ -42,10 +56,21 @@ export const NAV_ITEMS: readonly NavItem[] = [
   },
   // Everyone may list departments; editing needs departments.manage.
   { label: 'Departments', href: '/departments', icon: ApartmentOutlined, group: 'admin' },
+  // cms-access-and-workflow.md §5.3: only a Super Admin changes the switch.
+  {
+    label: 'Approval setting',
+    href: '/settings/approval',
+    icon: ToggleOnOutlined,
+    group: 'admin',
+    superAdminOnly: true,
+  },
 ]
 
 export function navItemsFor(me: Me): NavItem[] {
-  return NAV_ITEMS.filter((item) => !item.permission || can(me, item.permission))
+  return NAV_ITEMS.filter(
+    (item) =>
+      (!item.superAdminOnly || me.isSuperAdmin) && (!item.permission || can(me, item.permission)),
+  )
 }
 
 export function isActive(item: Pick<NavItem, 'href'>, pathname: string) {

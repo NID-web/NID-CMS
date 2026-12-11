@@ -6,3 +6,7 @@ src/lib/api/schema.d.ts
 docs/backend
 playwright-report
 test-results
+
+# Exact copies: real backend responses and the save bodies made from them.
+src/test/fixtures/
+src/**/__snapshots__/

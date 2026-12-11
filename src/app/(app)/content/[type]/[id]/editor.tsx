@@ -1,0 +1,414 @@
+'use client'
+
+import ArrowBackOutlined from '@mui/icons-material/ArrowBackOutlined'
+import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Grid from '@mui/material/Grid'
+import MenuItem from '@mui/material/MenuItem'
+import Stack from '@mui/material/Stack'
+import Switch from '@mui/material/Switch'
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
+import { useQueryClient } from '@tanstack/react-query'
+import NextLink from 'next/link'
+import { useMemo, useState } from 'react'
+import { useMe } from '@/components/session'
+import { contentTypeHref } from '@/components/shell/nav'
+import { DateTimeInput, IntegerInput, OptionalText, RequiredText } from '@/components/editor/inputs'
+import { MediaField } from '@/components/editor/MediaField'
+import { useLeaveGuard } from '@/components/editor/useLeaveGuard'
+import { Notice, PageHeader, Panel } from '@/components/ui'
+import { can } from '@/lib/access'
+import { ApiError, cms } from '@/lib/api/client'
+import { CONTENT_ITEMS_KEY, CONTENT_TYPES_KEY } from '@/lib/api/query-keys'
+import {
+  emptyFields,
+  isChanged,
+  toEditorState,
+  toSaveBody,
+  type EditorState,
+  type FormDefinition,
+  type Item,
+} from '@/lib/content-form'
+import { formatDateTime } from '@/lib/dates'
+import { describeError } from '@/lib/errors'
+import { notify } from '@/lib/notify'
+import {
+  badRequestMessages,
+  checkEditorState,
+  contentChangedMessage,
+  fieldMessage,
+  hasErrors,
+  NO_ERRORS,
+  placeErrors,
+  shownPaths,
+  type SaveErrors,
+} from '@/lib/save-errors'
+import { useDepartments } from '../../../departments/queries'
+import { ContentStatusChip } from '../../status-chip'
+import { LinksPanel } from './links'
+import { ContactsPanel, FactsPanel } from './lists'
+import { SeoPanel, TagsPanel } from './tags-seo'
+import { TypeFieldsPanel } from './type-fields'
+
+/**
+ * The edit screen of one page (cms-guide.md §7): every part in one form, one
+ * Save that sends the whole page. Mounted afresh for each version of the page
+ * (the screen keys it on `updatedAt`), so after a save or a reload the form
+ * starts from what the backend now has.
+ */
+export function ItemEditor({
+  item,
+  form,
+  typeName,
+  onReload,
+}: {
+  item: Item
+  form: FormDefinition
+  typeName: string
+  onReload: () => void
+}) {
+  const me = useMe()
+  const queryClient = useQueryClient()
+  const [initial] = useState(() => toEditorState(item, form))
+  const [state, setState] = useState(initial)
+  const [errors, setErrors] = useState<SaveErrors>(NO_ERRORS)
+  const [conflict, setConflict] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+
+  // §6 `can`, for display only: the backend checks the save (CLAUDE.md).
+  const readOnly = !item.can.edit
+  const changed = useMemo(() => isChanged(state, initial), [state, initial])
+  const leaveDialog = useLeaveGuard(changed && !saving)
+
+  // cms-permissions.md §5 rule 2: moving a page to another department needs
+  // edit on this type for all departments.
+  const canMove =
+    !readOnly &&
+    !!me &&
+    (me.isSuperAdmin || (me.allDepartments && can(me, `content.${item.contentType.key}.edit`)))
+  const departments = useDepartments()
+
+  const update = (patch: Partial<EditorState>) => setState((s) => ({ ...s, ...patch }))
+  const errorFor = (path: string) => {
+    const messages = errors.byPath[path]
+    return messages?.length ? messages.map(fieldMessage).join(' ') : undefined
+  }
+
+  async function save() {
+    setConflict(null)
+    const checked = checkEditorState(state, form)
+    setErrors(checked)
+    if (hasErrors(checked)) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    setSaving(true)
+    try {
+      const { data, error, response } = await cms.PUT('/cms/content-items/{id}', {
+        params: { path: { id: item.id } },
+        body: toSaveBody(state, form, item),
+      })
+      if (response.status === 200 && data) {
+        queryClient.setQueryData([...CONTENT_ITEMS_KEY, 'item', item.id], data)
+        void queryClient.invalidateQueries({ queryKey: [...CONTENT_ITEMS_KEY, 'list'] })
+        void queryClient.invalidateQueries({ queryKey: CONTENT_TYPES_KEY, exact: true })
+        notify('Saved.', 'success')
+        return
+      }
+      if (response.status === 202) {
+        // §9.3: approval screens come in prompt 12; until then say what happened.
+        notify('Your change was sent for approval. It goes live once it is approved.', 'info')
+        return
+      }
+      if (response.status === 400) {
+        setErrors(placeErrors(badRequestMessages(error), shownPaths(state, form)))
+      } else if (response.status === 409) {
+        setConflict(
+          contentChangedMessage(error) ??
+            (badRequestMessages(error).join(' ') || 'This page has changed.'),
+        )
+      } else {
+        throw new ApiError(
+          response.status,
+          badRequestMessages(error).join(' ') || response.statusText,
+          error,
+        )
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } catch (e) {
+      const message = describeError(e)
+      if (message) setErrors({ byPath: {}, general: [message] })
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const departmentOptions = (departments.data ?? []).filter(
+    (d) => d.isActive || d.id === state.departmentId,
+  )
+
+  return (
+    <>
+      <PageHeader
+        title={item.title}
+        subtitle={
+          <Stack
+            component="span"
+            direction="row"
+            spacing={1}
+            sx={{ alignItems: 'center', flexWrap: 'wrap' }}
+            useFlexGap
+          >
+            <ContentStatusChip status={item.status} />
+            <span>
+              {typeName} · {item.updatedBy ? `Saved by ${item.updatedBy.name}, ` : 'Saved '}
+              {formatDateTime(item.updatedAt)}
+            </span>
+          </Stack>
+        }
+        actions={
+          <>
+            <Button
+              component={NextLink}
+              href={contentTypeHref(item.contentType.key)}
+              startIcon={<ArrowBackOutlined />}
+            >
+              Back to the list
+            </Button>
+            {!readOnly && (
+              <Button variant="contained" onClick={save} disabled={!changed} loading={saving}>
+                Save
+              </Button>
+            )}
+          </>
+        }
+      />
+
+      {readOnly && (
+        <Notice>
+          {item.can.editHindi
+            ? 'You may edit this page’s Hindi text, which the CMS can’t do yet. The page is shown read-only.'
+            : 'You can view this page but not change it.'}
+        </Notice>
+      )}
+      {item.pendingChange && (
+        <Notice severity="warning">
+          {`A change sent by ${item.pendingChange.sentBy?.name ?? 'someone'} on ${formatDateTime(item.pendingChange.sentAt)} is waiting for approval.`}
+        </Notice>
+      )}
+      {conflict && (
+        <Notice
+          severity="error"
+          action={
+            <Button color="inherit" size="small" onClick={onReload}>
+              Reload
+            </Button>
+          }
+        >
+          {conflict}
+        </Notice>
+      )}
+      {errors.general.length > 0 && (
+        <Notice severity="error" title="The page wasn’t saved">
+          <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
+            {errors.general.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </Box>
+        </Notice>
+      )}
+      {Object.keys(errors.byPath).length > 0 && errors.general.length === 0 && (
+        <Notice severity="error">The page wasn’t saved. Check the fields marked below.</Notice>
+      )}
+
+      <Panel title="Page">
+        <Grid container spacing={2.5}>
+          <Grid size={12}>
+            <RequiredText
+              label="Title"
+              value={state.title}
+              onChange={(title) => update({ title })}
+              readOnly={readOnly}
+              error={errorFor('title')}
+            />
+          </Grid>
+          <Grid size={12}>
+            <TextField
+              label="Slug"
+              value={item.slug}
+              fullWidth
+              helperText="The page’s address on the website. It can’t be changed yet."
+              slotProps={{ input: { readOnly: true } }}
+            />
+          </Grid>
+          <Grid size={12}>
+            <OptionalText
+              label="Summary"
+              value={state.summary}
+              onChange={(summary) => update({ summary })}
+              multiline
+              minRows={2}
+              readOnly={readOnly}
+              error={errorFor('summary')}
+            />
+          </Grid>
+          <Grid size={{ xs: 12, sm: 6 }}>
+            <DateTimeInput
+              label="Published"
+              value={state.publishedAt}
+              onChange={(publishedAt) => update({ publishedAt })}
+              readOnly={readOnly}
+              error={errorFor('publishedAt')}
+            />
+          </Grid>
+          <Grid size={{ xs: 12, sm: 6 }}>
+            <DateTimeInput
+              label="Expires"
+              value={state.expiryAt}
+              onChange={(expiryAt) => update({ expiryAt })}
+              readOnly={readOnly}
+              error={errorFor('expiryAt')}
+              helperText="Optional. After the published date."
+            />
+          </Grid>
+          <Grid size={{ xs: 12, sm: 6 }}>
+            {canMove ? (
+              <TextField
+                select
+                fullWidth
+                required
+                label="Department"
+                value={state.departmentId ?? ''}
+                onChange={(e) => update({ departmentId: Number(e.target.value) })}
+                error={!!errorFor('departmentId')}
+                helperText={errorFor('departmentId')}
+              >
+                {departmentOptions.map((d) => (
+                  <MenuItem key={d.id} value={d.id}>
+                    {d.name}
+                  </MenuItem>
+                ))}
+                {departmentOptions.length === 0 && item.department && (
+                  <MenuItem value={item.department.id}>{item.department.name}</MenuItem>
+                )}
+              </TextField>
+            ) : (
+              <TextField
+                label="Department"
+                value={item.department?.name ?? 'None'}
+                fullWidth
+                helperText={
+                  readOnly
+                    ? undefined
+                    : 'Moving a page to another department needs edit for all departments.'
+                }
+                error={!!errorFor('departmentId')}
+                slotProps={{ input: { readOnly: true } }}
+              />
+            )}
+          </Grid>
+          <Grid size={{ xs: 12, sm: 6 }}>
+            <IntegerInput
+              label="Order"
+              value={state.orderIndex}
+              onChange={(orderIndex) => update({ orderIndex })}
+              readOnly={readOnly}
+              error={errorFor('orderIndex')}
+              helperText="Lists sorted by order show lower numbers first."
+            />
+          </Grid>
+          <Grid size={12}>
+            <FormControlLabel
+              control={
+                <Switch
+                  checked={state.isFeatured}
+                  onChange={(e) => update({ isFeatured: e.target.checked })}
+                  disabled={readOnly}
+                />
+              }
+              label="Featured"
+            />
+          </Grid>
+          <Grid size={12}>
+            <MediaField
+              label="Thumbnail"
+              accept="images"
+              value={state.thumbnail}
+              onChange={(thumbnail) => update({ thumbnail })}
+              readOnly={readOnly}
+              error={errorFor('thumbnailMediaId')}
+            />
+          </Grid>
+        </Grid>
+      </Panel>
+
+      <TypeFieldsPanel
+        title={`${typeName} details`}
+        definitions={form.fields}
+        fields={state.fields}
+        onChange={(name, value) =>
+          setState((s) => ({ ...s, fields: { ...(s.fields ?? emptyFields(form)), [name]: value } }))
+        }
+        readOnly={readOnly}
+        errorFor={errorFor}
+      />
+
+      <LinksPanel
+        definitions={form.links}
+        links={state.links}
+        loaded={item.links}
+        onChange={(name, next) => setState((s) => ({ ...s, links: { ...s.links, [name]: next } }))}
+        readOnly={readOnly}
+        errorFor={errorFor}
+      />
+
+      <Panel title="Hero and sections">
+        <Typography color="text.secondary">
+          {describeLayout(item)} They are edited in the next step of the CMS; saving keeps them as
+          they are.
+        </Typography>
+      </Panel>
+
+      <FactsPanel
+        facts={state.facts}
+        onChange={(facts) => update({ facts })}
+        readOnly={readOnly}
+        errorFor={errorFor}
+      />
+      <ContactsPanel
+        contacts={state.contacts}
+        onChange={(contacts) => update({ contacts })}
+        readOnly={readOnly}
+        errorFor={errorFor}
+      />
+      <TagsPanel
+        tags={state.tags}
+        onChange={(tags) => update({ tags })}
+        readOnly={readOnly}
+        error={errorFor('tagIds')}
+      />
+      <SeoPanel
+        seo={state.seo}
+        onChange={(seo) => update({ seo })}
+        readOnly={readOnly}
+        errorFor={errorFor}
+      />
+
+      {leaveDialog}
+    </>
+  )
+}
+
+function describeLayout(item: Item): string {
+  const hero = !item.hero
+    ? 'No hero'
+    : item.hero.media.length === 1
+      ? 'A hero banner'
+      : `A hero slider of ${item.hero.media.length}`
+  const count = item.sections.length
+  const sections = count === 0 ? 'no sections' : count === 1 ? '1 section' : `${count} sections`
+  return `${hero} and ${sections}.`
+}

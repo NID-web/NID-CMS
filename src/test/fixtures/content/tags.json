@@ -1,0 +1,50 @@
+[
+  {
+    "key": "event_category",
+    "name": "Event Category",
+    "tags": [
+      {
+        "id": 5,
+        "name": "Academic Calendar",
+        "slug": "academic-calendar"
+      }
+    ]
+  },
+  {
+    "key": "notification_type",
+    "name": "Notification Type",
+    "tags": [
+      {
+        "id": 1,
+        "name": "Circular",
+        "slug": "circular"
+      }
+    ]
+  },
+  {
+    "key": "person_recognition",
+    "name": "Person Recognition",
+    "tags": [
+      {
+        "id": 2,
+        "name": "Pride of NID",
+        "slug": "pride-of-nid"
+      },
+      {
+        "id": 3,
+        "name": "Notable Alumni",
+        "slug": "notable-alumni"
+      },
+      {
+        "id": 4,
+        "name": "Faculty Stalwart",
+        "slug": "faculty-stalwart"
+      },
+      {
+        "id": 6,
+        "name": "Past Director",
+        "slug": "past-director"
+      }
+    ]
+  }
+]

@@ -34,3 +34,49 @@ export function useContentItems(type: string, state: ContentListState) {
     },
   })
 }
+
+/** One page as the edit screen shows it (§6). */
+export function useContentItem(id: number) {
+  return useQuery({
+    queryKey: [...CONTENT_ITEMS_KEY, 'item', id],
+    queryFn: () => unwrap(cms.GET('/cms/content-items/{id}', { params: { path: { id } } })),
+    // The editor holds its own copy while editing; a refetch behind it would
+    // only move expectedUpdatedAt under the editor's feet.
+    refetchOnWindowFocus: false,
+  })
+}
+
+/** The edit form of one type (§7.1): its fields and links. Fixed per backend version. */
+export function useContentForm(type: string) {
+  return useQuery({
+    queryKey: [...CONTENT_TYPES_KEY, 'form', type],
+    queryFn: () =>
+      unwrap(cms.GET('/cms/content-types/{key}/form', { params: { path: { key: type } } })),
+    staleTime: Infinity,
+  })
+}
+
+/** Tag groups with their tags, for the tag picker (§7.1). */
+export function useTagGroups() {
+  return useQuery({
+    queryKey: ['cms', 'tags'],
+    queryFn: () => unwrap(cms.GET('/cms/tags')),
+    staleTime: 5 * 60_000,
+  })
+}
+
+/** Titles of one type for a link picker (§7.1, permissions rule 3: any CMS login). */
+export function useContentPicker(type: string | undefined, search: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ['cms', 'content-picker', type, search],
+    queryFn: () =>
+      unwrap(
+        cms.GET('/cms/content-picker', {
+          params: { query: { type: type as string, search: search || undefined, limit: 20 } },
+        }),
+      ),
+    enabled: enabled && !!type,
+    staleTime: 30_000,
+    placeholderData: (previous) => previous,
+  })
+}

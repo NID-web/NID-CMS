@@ -1,0 +1,17 @@
+{
+  "contentType": {
+    "key": "news",
+    "displayName": "News"
+  },
+  "hasFields": true,
+  "fields": [
+    {
+      "name": "body",
+      "label": "Body",
+      "kind": "longText",
+      "required": true,
+      "hindi": true
+    }
+  ],
+  "links": []
+}

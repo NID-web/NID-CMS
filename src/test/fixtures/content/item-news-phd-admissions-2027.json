@@ -1,0 +1,118 @@
+{
+  "id": 1218,
+  "contentType": {
+    "key": "news",
+    "displayName": "News"
+  },
+  "title": "Admissions for PhD in Design 2027",
+  "titleHi": null,
+  "slug": "admissions-for-phd-in-design-2027",
+  "summary": "Applications are invited from eligible candidates for the PhD Programme in Design, commencing in January 2027. The last date of submitting online applications is 01 October 2026. For further information, please visit https://admissions.nid.edu.",
+  "summaryHi": null,
+  "status": "PUBLISHED",
+  "publishedAt": "2026-08-20T09:00:00.000Z",
+  "expiryAt": null,
+  "isFeatured": false,
+  "orderIndex": null,
+  "department": {
+    "id": 1,
+    "key": "web",
+    "name": "Web"
+  },
+  "thumbnail": {
+    "id": "cmua3k4ap0000epcvt3x9l5q0",
+    "url": "http://localhost:8080/news-admissions-phd-2027-thumb.png",
+    "altText": "Admissions for PhD in Design 2027",
+    "title": null,
+    "caption": null,
+    "mimeType": "image/png",
+    "width": 1111,
+    "height": 401,
+    "focal": null
+  },
+  "hero": {
+    "mode": "STATIC",
+    "rotationIntervalMs": null,
+    "media": [
+      {
+        "id": "cmua3k4ap0000epcvt3x9l5q0",
+        "url": "http://localhost:8080/news-admissions-phd-2027-thumb.png",
+        "altText": "Admissions for PhD in Design 2027",
+        "title": null,
+        "caption": null,
+        "mimeType": "image/png",
+        "width": 1111,
+        "height": 401,
+        "focal": null
+      }
+    ]
+  },
+  "fields": {
+    "body": "Applications are invited from eligible candidates for the PhD Programme in Design, commencing in January 2027. The last date of submitting online applications is 01 October 2026. For further information, please visit https://admissions.nid.edu.",
+    "bodyHi": null
+  },
+  "links": {},
+  "sections": [
+    {
+      "id": 270,
+      "sectionType": "SPECIFIC",
+      "title": "Apply",
+      "titleHi": null,
+      "orderIndex": 1,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 551,
+          "blockType": "LINK",
+          "orderIndex": 1,
+          "text": "NID Admissions Portal",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": "https://admissions.nid.edu"
+        }
+      ],
+      "structured": null
+    }
+  ],
+  "facts": [],
+  "contacts": [],
+  "tags": [],
+  "seo": {
+    "metaTitle": "Admissions for PhD in Design 2027 | National Institute of Design",
+    "metaDescription": "Applications are invited from eligible candidates for the PhD Programme in Design, commencing in January 2027. The last date of submitting online",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "ogImage": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null
+  },
+  "hindi": {
+    "hasTranslation": false,
+    "englishTextUpdatedAt": null,
+    "hindiTextUpdatedAt": null,
+    "outOfDate": false
+  },
+  "createdAt": "2026-09-20T17:35:19.506Z",
+  "createdBy": null,
+  "updatedAt": "2026-09-20T17:35:19.506Z",
+  "updatedBy": null,
+  "pendingChange": null,
+  "lastRejection": null,
+  "can": {
+    "create": true,
+    "edit": true,
+    "editHindi": true,
+    "delete": true,
+    "approve": true,
+    "approveHindi": true,
+    "publishDirectly": true
+  }
+}

@@ -12,6 +12,8 @@ const COLOR = {
 export function ContentStatusChip({ status }: { status: ContentStatus }) {
   return (
     <Chip
+      // A span, so it can sit inside a line of text (the edit screen's subtitle).
+      component="span"
       label={STATUS_LABEL[status]}
       color={COLOR[status]}
       size="small"

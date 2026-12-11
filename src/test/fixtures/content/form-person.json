@@ -1,0 +1,90 @@
+{
+  "contentType": {
+    "key": "person",
+    "displayName": "Person"
+  },
+  "hasFields": true,
+  "fields": [
+    {
+      "name": "designation",
+      "label": "Designation",
+      "kind": "text",
+      "required": false,
+      "hindi": true
+    },
+    {
+      "name": "department",
+      "label": "Department (as shown)",
+      "kind": "text",
+      "required": false,
+      "hindi": true
+    },
+    {
+      "name": "bio",
+      "label": "Bio",
+      "kind": "longText",
+      "required": false,
+      "hindi": true
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "kind": "email",
+      "required": false
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "kind": "text",
+      "required": false
+    },
+    {
+      "name": "batchYear",
+      "label": "Batch year",
+      "kind": "integer",
+      "required": false
+    },
+    {
+      "name": "currentRole",
+      "label": "Current role",
+      "kind": "text",
+      "required": false,
+      "hindi": true
+    }
+  ],
+  "links": [
+    {
+      "name": "positions",
+      "label": "Positions",
+      "kind": "positions",
+      "required": false,
+      "editable": true
+    },
+    {
+      "name": "disciplines",
+      "label": "Disciplines",
+      "kind": "items",
+      "targetType": "discipline",
+      "required": false,
+      "editable": true
+    },
+    {
+      "name": "programmes",
+      "label": "Programmes",
+      "kind": "people",
+      "targetType": "programme",
+      "required": false,
+      "editable": false,
+      "editedOn": "programme"
+    },
+    {
+      "name": "awards",
+      "label": "Awards",
+      "kind": "items",
+      "targetType": "student_award",
+      "required": false,
+      "editable": false,
+      "editedOn": "student_award"
+    }
+  ]
+}

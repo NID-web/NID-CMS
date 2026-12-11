@@ -1,0 +1,869 @@
+{
+  "id": 1222,
+  "contentType": {
+    "key": "static",
+    "displayName": "Static Page"
+  },
+  "title": "Knowledge Management Centre",
+  "titleHi": "ज्ञान प्रबंधन केंद्र",
+  "slug": "knowledge-management-centre",
+  "summary": "Our mission is to inspire a culture of knowledge exploration, creativity, and innovation within the NID community and beyond.",
+  "summaryHi": null,
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-10T12:42:56.523Z",
+  "expiryAt": null,
+  "isFeatured": false,
+  "orderIndex": null,
+  "department": {
+    "id": 1,
+    "key": "web",
+    "name": "Web"
+  },
+  "thumbnail": {
+    "id": "cmua3uqpj0000pucvskbj4hl0",
+    "url": "http://localhost:8080/kmc-hero-1.jpg",
+    "altText": "Knowledge Management Centre, National Institute of Design",
+    "title": null,
+    "caption": null,
+    "mimeType": "image/jpeg",
+    "width": 1520,
+    "height": 700,
+    "focal": null
+  },
+  "hero": {
+    "mode": "CAROUSEL",
+    "rotationIntervalMs": null,
+    "media": [
+      {
+        "id": "cmua3uqpj0000pucvskbj4hl0",
+        "url": "http://localhost:8080/kmc-hero-1.jpg",
+        "altText": "Knowledge Management Centre, National Institute of Design",
+        "title": null,
+        "caption": null,
+        "mimeType": "image/jpeg",
+        "width": 1520,
+        "height": 700,
+        "focal": null
+      },
+      {
+        "id": "cmua3uqr50001pucv0be2al80",
+        "url": "http://localhost:8080/kmc-hero-2.jpg",
+        "altText": "Knowledge Management Centre, National Institute of Design",
+        "title": null,
+        "caption": null,
+        "mimeType": "image/jpeg",
+        "width": 1520,
+        "height": 700,
+        "focal": null
+      },
+      {
+        "id": "cmua3uqrk0002pucvplxp6p6o",
+        "url": "http://localhost:8080/kmc-hero-3.jpg",
+        "altText": "Knowledge Management Centre, National Institute of Design",
+        "title": null,
+        "caption": null,
+        "mimeType": "image/jpeg",
+        "width": 1520,
+        "height": 700,
+        "focal": null
+      }
+    ]
+  },
+  "fields": null,
+  "links": {},
+  "sections": [
+    {
+      "id": 994,
+      "sectionType": "SPECIFIC",
+      "title": "About",
+      "titleHi": null,
+      "orderIndex": 1,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 2749,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "Our mission is to inspire a culture of knowledge exploration, creativity, and innovation within the NID community and beyond. We aspire to foster a dynamic environment that encourages quality knowledge management and serves the information needs of the Design fraternity at NID across Ahmedabad, Gandhinagar, and Bengaluru campuses.",
+          "textHi": "हमारा उद्देश्य एनआईडी समुदाय और उससे बाहर भी ज्ञान की खोज, रचनात्मकता एवं नवाचार की संस्कृति को प्रोत्साहित करना है। हम ऐसा गतिशील वातावरण विकसित करने के लिए प्रयासरत हैं, जो गुणवत्तापूर्ण ज्ञान प्रबंधन को बढ़ावा दे और अहमदाबाद, गांधीनगर तथा बेंगलुरु स्थित एनआईडी के परिसरों में डिज़ाइन क्षेत्र से जुड़े लोगों की सूचना संबंधी आवश्यकताओं को पूरा करे।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2750,
+          "blockType": "TEXT",
+          "orderIndex": 2,
+          "text": "The Knowledge Management Centre (KMC) is considered as a backbone of the institute and is a new age of a multifaceted approach to managing print, digital, audio-visual material, prototypes all in a seamless manner. KMC has all the treasured wealth of knowledge showcasing the best collection of books, periodicals and other non-book resources from all corners of the world. Apart from this, the centre has a large collection of the student diploma projects, craft documentation reports and other research projects. The KMC also showcases the Design Classic Collection.",
+          "textHi": "ज्ञान प्रबंधन केंद्र (केएमसी) को संस्थान की रीढ़ माना जाता है। यह मुद्रित, डिजिटल और श्रव्य-दृश्य संसाधनों के साथ-साथ प्रारूपों के सुव्यवस्थित प्रबंधन के लिए आधुनिक एवं बहुआयामी दृष्टिकोण अपनाता है। इसके विस्तृत संग्रह में विश्वभर की पुस्तकें, पत्रिकाएँ और अन्य गैर-पुस्तकीय संसाधन शामिल हैं। इसके अतिरिक्त, इसमें छात्रों की डिप्लोमा परियोजनाएँ, शिल्प दस्तावेज़ीकरण रिपोर्ट और अनुसंधान परियोजनाएँ भी उपलब्ध हैं। केएमसी में डिज़ाइन क्लासिक संग्रह भी संरक्षित है।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2751,
+          "blockType": "TEXT",
+          "orderIndex": 3,
+          "text": "The collective strength of all resources at the KMC is aimed giving the power to provide services under one roof with online facilities to the faculty members, students, researchers and the corporate bodies and institutes associated with design.",
+          "textHi": "इन सभी संसाधनों को एक ही स्थान पर उपलब्ध कराकर केएमसी का उद्देश्य संकाय सदस्यों, छात्रों, शोधकर्ताओं, कॉर्पोरेट संस्थाओं तथा डिज़ाइन से संबंधित संस्थानों को विभिन्न प्रकार की सेवाएँ और ऑनलाइन सुविधाएँ प्रदान करना है।",
+          "media": null,
+          "item": null,
+          "url": null
+        }
+      ],
+      "structured": null
+    },
+    {
+      "id": 995,
+      "sectionType": "SPECIFIC",
+      "title": "Quick Links",
+      "titleHi": "क्विक लिंक",
+      "orderIndex": 2,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 2752,
+          "blockType": "LINK",
+          "orderIndex": 1,
+          "text": "KMC Database",
+          "textHi": "केएमसी डेटाबेस",
+          "media": null,
+          "item": null,
+          "url": "http://45.124.188.8:8080/search/query?theme=nid"
+        },
+        {
+          "id": 2753,
+          "blockType": "LINK",
+          "orderIndex": 2,
+          "text": "E-Resources",
+          "textHi": "ई-संसाधन",
+          "media": null,
+          "item": null,
+          "url": "https://www.nid.edu/academics/kmc/e-resources"
+        },
+        {
+          "id": 2754,
+          "blockType": "LINK",
+          "orderIndex": 3,
+          "text": "Print Journals",
+          "textHi": "मुद्रित पत्रिकाएँ",
+          "media": {
+            "id": "cmxhchltt00001qpr4t9z92ny",
+            "url": "http://localhost:8080/kmc-print-journals-v2.pdf",
+            "altText": null,
+            "title": null,
+            "caption": null,
+            "mimeType": "application/pdf",
+            "width": null,
+            "height": null,
+            "focal": null
+          },
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2755,
+          "blockType": "LINK",
+          "orderIndex": 4,
+          "text": "Membership Form",
+          "textHi": "सदस्यता फॉर्म",
+          "media": {
+            "id": "cmua3uqwp0004pucvekk0ezh3",
+            "url": "http://localhost:8080/kmc-membership-form.pdf",
+            "altText": null,
+            "title": null,
+            "caption": null,
+            "mimeType": "application/pdf",
+            "width": null,
+            "height": null,
+            "focal": null
+          },
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2756,
+          "blockType": "LINK",
+          "orderIndex": 5,
+          "text": "Membership Form (Retired employee)",
+          "textHi": "सेवानिवृत्त कर्मचारियों के लिए सदस्यता फॉर्म",
+          "media": {
+            "id": "cmua3uqxe0005pucvld3c3g0b",
+            "url": "http://localhost:8080/kmc-membership-form-retired.pdf",
+            "altText": null,
+            "title": null,
+            "caption": null,
+            "mimeType": "application/pdf",
+            "width": null,
+            "height": null,
+            "focal": null
+          },
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2757,
+          "blockType": "LINK",
+          "orderIndex": 6,
+          "text": "Book Recommendation Form",
+          "textHi": "पुस्तक अनुशंसा फॉर्म",
+          "media": {
+            "id": "cmua3uqy10006pucvt1m1t8cf",
+            "url": "http://localhost:8080/kmc-book-recommendation-form.pdf",
+            "altText": null,
+            "title": null,
+            "caption": null,
+            "mimeType": "application/pdf",
+            "width": null,
+            "height": null,
+            "focal": null
+          },
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2758,
+          "blockType": "LINK",
+          "orderIndex": 7,
+          "text": "KMC GPS request form",
+          "textHi": "केएमसी जीपीएस अनुरोध फॉर्म",
+          "media": {
+            "id": "cmua3uqyk0007pucvo9rj2g4x",
+            "url": "http://localhost:8080/kmc-gps-request-form.pdf",
+            "altText": null,
+            "title": null,
+            "caption": null,
+            "mimeType": "application/pdf",
+            "width": null,
+            "height": null,
+            "focal": null
+          },
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2759,
+          "blockType": "LINK",
+          "orderIndex": 8,
+          "text": "FAQ",
+          "textHi": "अक्सर पूछे जाने वाले प्रश्न",
+          "media": {
+            "id": "cmxhchluz00011qprs2wgkxnb",
+            "url": "http://localhost:8080/kmc-faq-v2.pdf",
+            "altText": null,
+            "title": null,
+            "caption": null,
+            "mimeType": "application/pdf",
+            "width": null,
+            "height": null,
+            "focal": null
+          },
+          "item": null,
+          "url": null
+        }
+      ],
+      "structured": null
+    },
+    {
+      "id": 996,
+      "sectionType": "SPECIFIC",
+      "title": "Design Classic Collection",
+      "titleHi": "डिज़ाइन क्लासिक संग्रह",
+      "orderIndex": 3,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 2760,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "In 1959 when India has started concentration on the programme of Industrialization the Indian Government had invited the Museum of Modern Art to organize an exhibition of their collection as “Design today in America and Europe” to the Indian public at different places of India. It has been planned that objects in the exhibition will remain in India as a nucleolus of a permanent design collection and the objects were handed over to NID and are in possession of the Institute.",
+          "textHi": "वर्ष 1959 में, जब भारत ने औद्योगीकरण पर विशेष ध्यान देना शुरू किया, तब भारत सरकार ने भारतीय जनता के लिए म्यूज़ियम ऑफ मॉडर्न आर्ट को डिज़ाइन टुडे इन अमेरिका एंड यूरोप शीर्षक से एक प्रदर्शनी आयोजित करने के लिए आमंत्रित किया। यह प्रदर्शनी देश के विभिन्न हिस्सों में आयोजित की गई। उस समय यह परिकल्पना की गई थी कि प्रदर्शनी में प्रदर्शित वस्तुएँ भारत में ही रहेंगी और एक स्थायी डिज़ाइन संग्रह के आधार के रूप में कार्य करेंगी। बाद में ये वस्तुएँ एनआईडी को सौंप दी गईं और आज भी संस्थान के संरक्षण में हैं।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2761,
+          "blockType": "TEXT",
+          "orderIndex": 2,
+          "text": "The collection is mostly a display of furniture and other products from internationally celebrated designers like Charles Eames from the US, Le Corbusier from France, Marcel Breuer and Ludwig Mies Van Der Rohe from Germany, Poul Kjaerholm from Denmark, Bruno Mathsson from Sweden, Eero Saarinen from the US and Hans J Wegner from Denmark and others. This Classic Design Collection was founded to encourage the study of design and inspire designers with examples of highest standard. These were designs for the everyday life in Europe and America, and emphasizes on the challenges that designers face, with respect to new material, new technologies, design processes and of course aesthetics. Some of the designs were very artistic and truly classic and captivating.",
+          "textHi": "इस संग्रह में मुख्य रूप से फर्नीचर और अन्य उत्पाद शामिल हैं, जिन्हें विश्वविख्यात डिज़ाइनरों ने तैयार किया है। इनमें चार्ल्स ईम्स (यूएसए), ले कॉर्बूज़िए (फ्रांस), मार्सेल ब्रॉयर और लुडविग मीज़ वान डर रोहे (जर्मनी), पॉल क्येरहोम (डेनमार्क), ब्रूनो मैथसन (स्वीडन), ईरो सारिनेन (यूएसए) तथा हांस जे. वेगनर (डेनमार्क) सहित अन्य प्रतिष्ठित डिज़ाइनर शामिल हैं। डिज़ाइन के अध्ययन को प्रोत्साहित करने के उद्देश्य से स्थापित यह संग्रह उच्चतम स्तर के डिज़ाइन उदाहरणों के माध्यम से प्रेरणा प्रदान करता है। यूरोप और अमेरिका में दैनिक जीवन के उपयोग के लिए तैयार की गई ये वस्तुएँ दर्शाती हैं कि डिज़ाइनरों को नई सामग्रियों, तकनीकों और प्रक्रियाओं के साथ कार्य करते समय किन चुनौतियों तथा सौंदर्य संबंधी प्रश्नों का सामना करना पड़ता है। इनमें से कुछ वस्तुएँ अपनी कलात्मक गुणवत्ता और लंबे समय तक बनी रहने वाली आकर्षक उपयोगिता के लिए विशेष रूप से उल्लेखनीय हैं।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2762,
+          "blockType": "LINK",
+          "orderIndex": 3,
+          "text": "View the Design Classic Collection",
+          "textHi": null,
+          "media": {
+            "id": "cmua3ur030009pucvs4ajnost",
+            "url": "http://localhost:8080/kmc-design-classic-collection.pdf",
+            "altText": null,
+            "title": null,
+            "caption": null,
+            "mimeType": "application/pdf",
+            "width": null,
+            "height": null,
+            "focal": null
+          },
+          "item": null,
+          "url": null
+        }
+      ],
+      "structured": null
+    },
+    {
+      "id": 997,
+      "sectionType": "SPECIFIC",
+      "title": "Services",
+      "titleHi": "सेवाएँ",
+      "orderIndex": 4,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 2763,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "KMC is providing the <strong><em>Inter Library Loan</em></strong> (arranging to borrow books from other institutes libraries following their Circulation rules), <strong><em>Document Delivery Service</em></strong> (arranging for getting photocopies of articles or book chapters on payment basis). For availing any of these services, NID community is requested to contact staff members at Circulation desk.",
+          "textHi": "केएमसी द्वारा अंतर-पुस्तकालय लोन सेवा प्रदान की जाती है, जिसके माध्यम से अन्य संस्थानों के पुस्तकालयों से उनकी पुस्तक निर्गमन संबंधी नियमावली के अनुसार पुस्तकें प्राप्त की जा सकती हैं। इसके अतिरिक्त, केंद्र दस्तावेज़ वितरण सेवा भी प्रदान करता है। इस सेवा के अंतर्गत निर्धारित शुल्क के आधार पर लेखों या पुस्तकों के अध्यायों की फोटोकॉपी उपलब्ध कराई जाती है। एनआईडी समुदाय के सदस्य इन दोनों सेवाओं का लाभ उठाने के लिए परिचालन काउंटर पर संबंधित कर्मचारियों से संपर्क कर सकते हैं।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2764,
+          "blockType": "TEXT",
+          "orderIndex": 2,
+          "text": "<strong>External Membership</strong>",
+          "textHi": "<strong>बाहरी सदस्यता</strong>",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2765,
+          "blockType": "TEXT",
+          "orderIndex": 3,
+          "text": "This Membership is offered only for reference purposes to NID alumni, staff, and faculty members from reputed Design institutes and other reputed academic and research institutes. Only print books and periodicals are accessible to patrons with a valid photo identity/passport and a bona fide certificate for research scholars from abroad. An email at least 2 days in advance from external members is preferred to access the KMC.",
+          "textHi": "बाहरी सदस्यता केवल संदर्भ एवं अध्ययन के उद्देश्य से एनआईडी के पूर्व छात्रों, प्रतिष्ठित डिज़ाइन संस्थानों के कर्मचारियों एवं संकाय सदस्यों तथा अन्य मान्यता प्राप्त शैक्षणिक एवं अनुसंधान संस्थानों के सदस्यों को प्रदान की जाती है। बाहरी सदस्य केवल मुद्रित पुस्तकों और पत्रिकाओं का अध्ययन कर सकते हैं। आगंतुकों के लिए वैध फोटो पहचान-पत्र या पासपोर्ट प्रस्तुत करना अनिवार्य है। विदेश से आने वाले शोधार्थियों को इसके साथ अपने संस्थान का प्रमाण-पत्र भी प्रस्तुत करना होगा। बाहरी सदस्यों से अनुरोध है कि वे अपनी यात्रा से कम से कम दो दिन पहले केएमसी को ईमेल के माध्यम से सूचित करें।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2766,
+          "blockType": "TEXT",
+          "orderIndex": 4,
+          "text": "<strong>Per Day Membership (Monday to Friday only):</strong> Rs. 250/-",
+          "textHi": "<strong>दैनिक सदस्यता (केवल सोमवार से शुक्रवार):</strong> 250 रु.",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2767,
+          "blockType": "TEXT",
+          "orderIndex": 5,
+          "text": "<strong>Weekly Membership (Monday to Friday only):</strong> Rs. 1000/-",
+          "textHi": "<strong>साप्ताहिक सदस्यता (केवल सोमवार से शुक्रवार):</strong> 1,000 रु.",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2768,
+          "blockType": "TEXT",
+          "orderIndex": 6,
+          "text": "<strong>Photocopy Charges:</strong> A4 size (B&W, Text) Rs. 2/- per page; A4 size (B&W, with Images) Rs. 5/- per page",
+          "textHi": "<strong>फोटोकॉपी शुल्क:</strong> A4 आकार (ब्लैक एंड व्हाइट, केवल टेक्स्ट) फोटोकॉपी ₹2 प्रति पेज; A4 आकार (ब्लैक एंड व्हाइट, चित्रों सहित) फोटोकॉपी ₹5 प्रति पेज",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2769,
+          "blockType": "TEXT",
+          "orderIndex": 7,
+          "text": "<strong>Timings:</strong> 9.30 a.m. to 5.30 p.m.",
+          "textHi": "<strong>समय:</strong> सुबह 9:30 से शाम 5:30 बजे तक",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2770,
+          "blockType": "LINK",
+          "orderIndex": 8,
+          "text": "Remote login page",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": "http://idp.nid.edu/"
+        }
+      ],
+      "structured": null
+    },
+    {
+      "id": 998,
+      "sectionType": "SPECIFIC",
+      "title": "KMC Database",
+      "titleHi": "केएमसी डेटाबेस",
+      "orderIndex": 5,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 2771,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "You can browse KMC resources by various search options as Center wise, Item wise, Title wise, Author wise, Subject/Key word wise etc.",
+          "textHi": "केएमसी डेटाबेस उपयोगकर्ताओं को विभिन्न प्रकार के खोज विकल्पों के माध्यम से उपलब्ध संसाधनों को देखने और खोजने की सुविधा प्रदान करता है। इसमें केंद्रवार, सामग्रीवार, शीर्षकवार, लेखकवार और विषय एवं कीवर्ड के आधार पर खोज विकल्प शामिल हैं।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2772,
+          "blockType": "LINK",
+          "orderIndex": 2,
+          "text": "Browse the KMC Database",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": "http://45.124.188.8:8080"
+        }
+      ],
+      "structured": null
+    },
+    {
+      "id": 999,
+      "sectionType": "SPECIFIC",
+      "title": "E-Resources",
+      "titleHi": "ई-संसाधन",
+      "orderIndex": 6,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 2773,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "KMC is subscribing to a variety of E-Databases, E-Journals and E-books covering various disciplines of Design and allied subjects. Efforts are also put on to provide various websites that are providing Open Access Journals and free online E-books.",
+          "textHi": "केएमसी डिज़ाइन और उससे संबंधित विभिन्न विषयों को शामिल करने वाले इलेक्ट्रॉनिक डेटाबेस, शोध पत्रिकाओं और पुस्तकों की सदस्यता लेता है। इसके अतिरिक्त, केंद्र ऐसी वेबसाइटों तक पहुँच उपलब्ध कराने का भी प्रयास करता है, जहाँ ओपन एक्सेस शोध पत्रिकाएँ और निःशुल्क ऑनलाइन पुस्तकें उपलब्ध हैं।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2774,
+          "blockType": "LINK",
+          "orderIndex": 2,
+          "text": "Browse E-Resources",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": "https://www.nid.edu/academics/kmc/e-resources"
+        }
+      ],
+      "structured": null
+    },
+    {
+      "id": 1000,
+      "sectionType": "SPECIFIC",
+      "title": "Guidelines",
+      "titleHi": "दिशा-निर्देश",
+      "orderIndex": 7,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 2775,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "<strong>KMC Timings</strong>",
+          "textHi": "<strong>केएमसी का समय</strong>",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2776,
+          "blockType": "TEXT",
+          "orderIndex": 2,
+          "text": "<strong>Monday–Friday:</strong> Hours 9:00 AM to 12:00 (Midnight); Circulation Desk 9:15 AM to 11:15 PM",
+          "textHi": "<strong>सोमवार–शुक्रवार:</strong> केएमसी खुलने का समय सुबह 9:00 बजे, बंद होने का समय मध्यरात्रि 12:00 बजे; परिचालन काउंटर खुलने का समय सुबह 9:15 बजे, बंद होने का समय रात 11:15 बजे",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2777,
+          "blockType": "TEXT",
+          "orderIndex": 3,
+          "text": "<strong>Saturday:</strong> Hours 9:00 AM to 6:00 PM; Circulation Desk 9:15 AM to 5:15 PM",
+          "textHi": "<strong>शनिवार:</strong> केएमसी खुलने का समय सुबह 9:00 बजे, बंद होने का समय शाम 6:00 बजे; परिचालन काउंटर खुलने का समय सुबह 9:15 बजे, बंद होने का समय शाम 5:15 बजे",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2778,
+          "blockType": "TEXT",
+          "orderIndex": 4,
+          "text": "<strong>General Guidelines [Rules and Regulations]</strong>",
+          "textHi": "<strong>सामान्य दिशा-निर्देश (नियम एवं विनियम)</strong>",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2779,
+          "blockType": "TEXT",
+          "orderIndex": 5,
+          "text": "- Without Valid Membership card/ID entry will be restricted into the KMC.",
+          "textHi": "- केएमसी में प्रवेश केवल उन्हीं व्यक्तियों को दिया जाएगा, जिनके पास वैध सदस्यता कार्ड या पहचान-पत्र होगा।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2780,
+          "blockType": "TEXT",
+          "orderIndex": 6,
+          "text": "- Readers should not leave their important materials (like mobile phone, chargers, cameras, laptops, hard disk, own academic work etc.) unattended in the KMC, for any loss of this item KMC staff is not responsible.",
+          "textHi": "- पाठकों को अपने निजी या मूल्यवान सामान, जैसे मोबाइल फोन, चार्जर, कैमरा, लैपटॉप, हार्ड डिस्क या अपना शैक्षणिक कार्य केएमसी में बिना निगरानी के नहीं छोड़ना चाहिए। ऐसी किसी भी वस्तु के खोने की स्थिति में केएमसी के कर्मचारी जिम्मेदार नहीं होंगे।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2781,
+          "blockType": "TEXT",
+          "orderIndex": 7,
+          "text": "- Smoking, use of mobile phone, water bottle and food items are strictly prohibited.",
+          "textHi": "- धूम्रपान करना तथा मोबाइल फोन, पानी की बोतलों और खाद्य पदार्थों का उपयोग करना पूरी तरह प्रतिबंधित है।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2782,
+          "blockType": "TEXT",
+          "orderIndex": 8,
+          "text": "- Readers should not deface, mark, cut, mutilate or damage library material in any way. If anyone is found doing so, he/she will be charged the full replacement cost of the material.",
+          "textHi": "- पाठकों को पुस्तकालय की सामग्री पर किसी प्रकार के निशान लगाने, लिखने, काटने, फाड़ने या अन्य किसी भी तरीके से उसे नुकसान पहुँचाने की अनुमति नहीं है। ऐसा करते हुए पाए जाने वाले व्यक्ति से संबंधित सामग्री की पूरी प्रतिस्थापन लागत वसूल की जाएगी।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2783,
+          "blockType": "TEXT",
+          "orderIndex": 9,
+          "text": "- Library's photocopying services is chargeable.",
+          "textHi": "- पुस्तकालय द्वारा प्रदान की जाने वाली फोटोकॉपी सेवा सशुल्क है।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2784,
+          "blockType": "TEXT",
+          "orderIndex": 10,
+          "text": "- Books marked with REF, RARE, RES, Student Diploma Projects, Craft Documentation, and other archival materials are to be referred within the KMC premises only.",
+          "textHi": "- REF, RARE या RES के रूप में चिह्नित पुस्तकें तथा छात्रों की डिप्लोमा परियोजनाएँ, शिल्प दस्तावेज़ीकरण और अन्य अभिलेखीय सामग्री केवल केएमसी परिसर के भीतर ही देखी जा सकती हैं।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2785,
+          "blockType": "TEXT",
+          "orderIndex": 11,
+          "text": "- Photocopying from archival material is strictly restricted. From other material photocopy is discouraged as it damages the spine of the book. However, for academic and research purposes, Photocopy/Photography is permitted on duly signed copyright form. Copyright form is available at the circulation desk.",
+          "textHi": "- अभिलेखीय सामग्री की फोटोकॉपी पूरी तरह प्रतिबंधित है। अन्य सामग्री की फोटोकॉपी करने से भी बचना चाहिए, क्योंकि इससे पुस्तक की बाइंडिंग को नुकसान पहुँच सकता है। हालाँकि, शैक्षणिक एवं अनुसंधान संबंधी उद्देश्यों के लिए, परिचालन काउंटर से प्राप्त कॉपीराइट फॉर्म को विधिवत हस्ताक्षरित करके जमा करने पर फोटोकॉपी या फोटोग्राफी की अनुमति दी जा सकती है।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2786,
+          "blockType": "TEXT",
+          "orderIndex": 12,
+          "text": "<strong>Guidelines for Issue/Return</strong>",
+          "textHi": "<strong>पुस्तकें एवं अन्य सामग्री जारी करने और लौटाने संबंधी दिशा-निर्देश</strong>",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2787,
+          "blockType": "TEXT",
+          "orderIndex": 13,
+          "text": "- Membership card/ID is to be produced at the Circulation counter for issue/return of materials. Members are requested to retain the membership card/ID carefully. In case of loss /renewal of membership card/ID, contact Academic Department for issuing a new membership card/ID.",
+          "textHi": "- सामग्री उधार लेते या लौटाते समय सदस्यों को परिचालन काउंटर पर अपना सदस्यता कार्ड या पहचान-पत्र प्रस्तुत करना अनिवार्य है। उन्हें अपना कार्ड सुरक्षित रखने की सलाह दी जाती है। सदस्यता कार्ड या पहचान-पत्र खो जाने अथवा उसके नवीनीकरण की आवश्यकता होने पर नया कार्ड प्राप्त करने के लिए शैक्षणिक विभाग से संपर्क करना चाहिए।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2788,
+          "blockType": "TEXT",
+          "orderIndex": 14,
+          "text": "- The library can recall material from the members even before due date, if required by the any KMC members.",
+          "textHi": "- यदि किसी अन्य केएमसी सदस्य को किसी सामग्री की आवश्यकता होती है, तो पुस्तकालय निर्धारित वापसी तिथि से पहले भी सदस्य से वह सामग्री वापस माँग सकता है।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2789,
+          "blockType": "TEXT",
+          "orderIndex": 15,
+          "text": "- A borrower going on any kind of leave will have to return all borrowed material before leaving the campus/City.",
+          "textHi": "- किसी भी प्रकार की छुट्टी पर जाने वाले सदस्यों को परिसर या शहर छोड़ने से पहले उधार ली गई सभी सामग्री वापस करनी होगी।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2790,
+          "blockType": "TEXT",
+          "orderIndex": 16,
+          "text": "<strong>Loss of KMC Material</strong>",
+          "textHi": "<strong>केएमसी की सामग्री खो जाने की स्थिति में</strong>",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2791,
+          "blockType": "TEXT",
+          "orderIndex": 17,
+          "text": "- For the loss of material, the person who so ever has issued the material is responsible.",
+          "textHi": "- जिस सदस्य के नाम पर सामग्री जारी की गई है, वह उसके खो जाने की स्थिति में पूरी तरह जिम्मेदार होगा।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2792,
+          "blockType": "TEXT",
+          "orderIndex": 18,
+          "text": "- In case of loss of books/AV and any other materials, which is available in the market the member will have to replace the same or to pay the current market cost. (Equivalent to Rupees value, in case of foreign currency price).",
+          "textHi": "- यदि खोई हुई पुस्तक, श्रव्य-दृश्य सामग्री या अन्य वस्तु बाज़ार में उपलब्ध है, तो संबंधित सदस्य को उसकी नई प्रति उपलब्ध करानी होगी अथवा उसका वर्तमान बाज़ार मूल्य चुकाना होगा। यदि उसकी कीमत विदेशी मुद्रा में निर्धारित है, तो उसके समतुल्य मूल्य का भुगतान भारतीय रुपये में करना होगा।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2793,
+          "blockType": "TEXT",
+          "orderIndex": 19,
+          "text": "- In the case of out-of-print book /or any other material is not available in the market, a member will have to pay ten times the original purchased price (Equivalent to INR value, or the value decided by the KMC Panel as the case may be).",
+          "textHi": "- यदि कोई पुस्तक या अन्य सामग्री मुद्रण से बाहर है और बाज़ार में उपलब्ध नहीं है, तो संबंधित सदस्य को उसकी मूल खरीद कीमत का दस गुना भारतीय रुपये में अथवा केएमसी पैनल द्वारा निर्धारित राशि का भुगतान करना होगा।",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2794,
+          "blockType": "TEXT",
+          "orderIndex": 20,
+          "text": "<strong>Issue limits by patron type</strong>",
+          "textHi": "<strong>सामग्री जारी करने की पात्रता, उधार अवधि एवं जुर्माना</strong>",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2795,
+          "blockType": "TEXT",
+          "orderIndex": 21,
+          "text": "<strong>Faculty:</strong> Books 25 (1 Month); A V Materials as per Faculty Members' requirement (Overnight, on request extendable); Periodicals as per Faculty Members' requirement (3 Days); Fine Rs. 1.00 per day",
+          "textHi": "<strong>संकाय सदस्य:</strong> पुस्तकें 25 (1 माह); श्रव्य-दृश्य सामग्री संकाय सदस्य की आवश्यकता के अनुसार (एक रात, अनुरोध पर अवधि बढ़ाई जा सकती है); पत्रिकाएँ संकाय सदस्य की आवश्यकता के अनुसार (3 दिन); प्रतिदिन जुर्माना ₹1",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2796,
+          "blockType": "TEXT",
+          "orderIndex": 22,
+          "text": "<strong>Retired Faculty members:</strong> Books 2 (1 Month); A V Materials Nil; Periodicals Nil; Fine Rs. 1 per day",
+          "textHi": "<strong>सेवानिवृत्त संकाय सदस्य:</strong> पुस्तकें 2 (1 माह); श्रव्य-दृश्य सामग्री शून्य; पत्रिकाएँ शून्य; प्रतिदिन जुर्माना ₹1",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2797,
+          "blockType": "TEXT",
+          "orderIndex": 23,
+          "text": "<strong>Visiting Faculty:</strong> Only reference facilities in the KMC, not borrowing",
+          "textHi": "<strong>अतिथि संकाय सदस्य:</strong> केवल केएमसी के भीतर संदर्भ सुविधा; सामग्री उधार लेने की अनुमति नहीं",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2798,
+          "blockType": "TEXT",
+          "orderIndex": 24,
+          "text": "<strong>Staff (Permanent):</strong> Books 05 (1 Month); A V Materials Nil, to be used within the KMC only; Periodicals 1 (Overnight); Fine Rs. 2.00 per day",
+          "textHi": "<strong>स्थायी कर्मचारी:</strong> पुस्तकें 5 (1 माह); श्रव्य-दृश्य सामग्री शून्य; केवल केएमसी के भीतर उपयोग के लिए; पत्रिकाएँ 1 (एक रात); प्रतिदिन जुर्माना ₹2",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2799,
+          "blockType": "TEXT",
+          "orderIndex": 25,
+          "text": "<strong>Students:</strong> Books 06 (14 Days); A V Materials Nil, to be used within the KMC only; Periodicals Nil; Fine Rs. 2.00 per day",
+          "textHi": "<strong>छात्र:</strong> पुस्तकें 6 (14 दिन); श्रव्य-दृश्य सामग्री शून्य; पत्रिकाएँ शून्य; प्रतिदिन जुर्माना ₹2",
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2800,
+          "blockType": "TEXT",
+          "orderIndex": 26,
+          "text": "<strong>For any further information regarding this please contact: kmc@nid.edu</strong>",
+          "textHi": "<strong>अधिक जानकारी के लिए संपर्क करें: kmc@nid.edu</strong>",
+          "media": null,
+          "item": null,
+          "url": null
+        }
+      ],
+      "structured": null
+    },
+    {
+      "id": 1001,
+      "sectionType": "STRUCTURED",
+      "title": "Recommended Books",
+      "titleHi": null,
+      "orderIndex": 8,
+      "isEnabled": true,
+      "blocks": [],
+      "structured": {
+        "contentType": {
+          "key": "book",
+          "displayName": "Book"
+        },
+        "mode": "DYNAMIC",
+        "items": [],
+        "filter": null,
+        "sort": "random",
+        "resultLimit": 10
+      }
+    },
+    {
+      "id": 1002,
+      "sectionType": "STRUCTURED",
+      "title": "Books List",
+      "titleHi": null,
+      "orderIndex": 9,
+      "isEnabled": true,
+      "blocks": [],
+      "structured": {
+        "contentType": {
+          "key": "book",
+          "displayName": "Book"
+        },
+        "mode": "DYNAMIC",
+        "items": [],
+        "filter": null,
+        "sort": "orderIndex:asc",
+        "resultLimit": 200
+      }
+    }
+  ],
+  "facts": [],
+  "contacts": [
+    {
+      "id": 345,
+      "label": "Head, KMC",
+      "labelHi": "प्रधान, केएमसी",
+      "type": "EMAIL",
+      "value": "lalitha_p@nid.edu",
+      "personName": "Dr. Lalitha Poluru, Head KMC",
+      "personNameHi": "डॉ. ललिता पोलुरु, प्रधान, केएमसी"
+    },
+    {
+      "id": 346,
+      "label": "Head, KMC",
+      "labelHi": "प्रधान, केएमसी",
+      "type": "PHONE",
+      "value": "+91 79 26629753 / 754",
+      "personName": "Dr. Lalitha Poluru, Head KMC",
+      "personNameHi": "डॉ. ललिता पोलुरु, प्रधान, केएमसी"
+    },
+    {
+      "id": 347,
+      "label": "Main Campus, Ahmedabad",
+      "labelHi": "अहमदाबाद मुख्य परिसर",
+      "type": "EMAIL",
+      "value": "kmc@nid.edu",
+      "personName": null,
+      "personNameHi": null
+    },
+    {
+      "id": 348,
+      "label": "Gandhinagar Campus",
+      "labelHi": "गांधीनगर परिसर",
+      "type": "EMAIL",
+      "value": "kmcpg@nid.edu",
+      "personName": null,
+      "personNameHi": null
+    },
+    {
+      "id": 349,
+      "label": "Bengaluru Campus",
+      "labelHi": "बेंगलुरु परिसर",
+      "type": "EMAIL",
+      "value": "kmcblr@nid.edu",
+      "personName": null,
+      "personNameHi": null
+    }
+  ],
+  "tags": [],
+  "seo": {
+    "metaTitle": "Knowledge Management Centre | National Institute of Design",
+    "metaDescription": "NID’s library and knowledge centre: books, periodicals, e-resources, student diploma projects and the Design Classic Collection across three campuses.",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "ogImage": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null
+  },
+  "hindi": {
+    "hasTranslation": true,
+    "englishTextUpdatedAt": null,
+    "hindiTextUpdatedAt": "2026-12-10T17:58:03.085Z",
+    "outOfDate": false
+  },
+  "createdAt": "2026-09-20T17:43:35.122Z",
+  "createdBy": null,
+  "updatedAt": "2026-12-10T17:58:03.116Z",
+  "updatedBy": null,
+  "pendingChange": null,
+  "lastRejection": null,
+  "can": {
+    "create": true,
+    "edit": true,
+    "editHindi": true,
+    "delete": true,
+    "approve": true,
+    "approveHindi": true,
+    "publishDirectly": true
+  }
+}

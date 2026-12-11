@@ -1,0 +1,158 @@
+{
+  "expectedUpdatedAt": "2026-12-10T11:30:36.376Z",
+  "title": "Yaatra Khan",
+  "titleHi": null,
+  "summary": "Discipline Faculty, Film & Video Communication",
+  "summaryHi": null,
+  "publishedAt": "2026-12-10T11:30:36.340Z",
+  "expiryAt": null,
+  "isFeatured": false,
+  "orderIndex": null,
+  "departmentId": 1,
+  "thumbnailMediaId": "cmu8rahzb00026q8hx9l77wsh",
+  "hero": null,
+  "fields": {
+    "designation": "Faculty",
+    "designationHi": null,
+    "department": "Communication Design",
+    "departmentHi": null,
+    "bio": "Yaatra Khan is a filmmaker, educator and communication designer whose practice brings together filmmaking, design research and visual storytelling. The work spans feature films, documentaries, advertising, television and design education, moving between industry and academia. At the National Institute of Design, Ahmedabad, Yaatra teaches in the Film & Video Communication discipline and contributes to interdisciplinary learning across communication design. The practice also looks at film and visual communication as ways of understanding people, places and the world around us. Current interests include ethnographic filmmaking, evolving forms of cinematic spectatorship, and the influence of Artificial Intelligence and emerging technologies on visual communication, creative practice and design education.\n\n“I see design and cinema as ways of understanding the world before attempting to change it. What continues to inspire me is the possibility of using moving images not simply to communicate ideas, but to cultivate observation, empathy and curiosity.”\n\nYaatra’s teaching begins with curiosity and treats making as a process of observing, questioning and discovering. The approach is less about transferring techniques and more about creating a space where students can experiment, take creative risks and develop their own ways of thinking and making. Students are encouraged to remain open to new perspectives, ask questions and build confidence in their individual creative voices.\n\nYaatra’s practice and research begin with a curiosity about people, places and the stories that shape how we experience the world. Working across filmmaking, design research and public communication, Yaatra has collaborated with cultural institutions, government initiatives and interdisciplinary academic projects. This interest in looking closely and listening deeply also extends into scholarly work, including the 2026 co-authored book chapter Sacred Space and Artistic Expression: Temples, Ghats, and Architecture in North Indian Cinema. Current enquiry explores ethnographic approaches to moving-image practice, changing forms of cinematic spectatorship, and the influence of emerging technologies on visual communication and design education. Across this work, Yaatra is interested in film not simply as a means of representation, but as a way of documenting, observing and understanding people, places and lived experiences—and of staying open to the stories and media cultures that continue to change around us.",
+    "bioHi": null,
+    "email": "yaatra_k@nid.edu",
+    "phone": null,
+    "batchYear": null,
+    "currentRole": null,
+    "currentRoleHi": null
+  },
+  "links": {
+    "positions": [
+      {
+        "title": "Faculty",
+        "titleHi": null,
+        "startDate": null,
+        "endDate": null
+      }
+    ],
+    "disciplines": [
+      939,
+      860
+    ]
+  },
+  "sections": [
+    {
+      "sectionType": "SPECIFIC",
+      "title": "Areas of Expertise",
+      "titleHi": null,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "blockType": "TEXT",
+          "text": "Fiction Filmmaking",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "Visual Storytelling",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "Documentary & Ethnographic Filmmaking",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "Film & Media Research",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "Design Education",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "Spectatorship & Cinematic Experience",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "AI & Emerging Media",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "Participatory Media",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sectionType": "SPECIFIC",
+      "title": "Responsibilities",
+      "titleHi": null,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "blockType": "TEXT",
+          "text": "Discipline Faculty, Film & Video Communication",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "Faculty of Communication Design (CD)",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        }
+      ]
+    }
+  ],
+  "facts": [],
+  "contacts": [],
+  "tagIds": [],
+  "seo": {
+    "metaTitle": "Yaatra Khan | National Institute of Design",
+    "metaDescription": "Discipline Faculty, Film & Video Communication",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null,
+    "ogImageMediaId": null
+  }
+}

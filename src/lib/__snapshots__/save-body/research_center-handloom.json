@@ -1,0 +1,153 @@
+{
+  "expectedUpdatedAt": "2026-12-07T17:24:50.088Z",
+  "title": "Smart Handloom Innovation Centre",
+  "titleHi": null,
+  "summary": "Integrating modern technologies into handloom textile creation, in partnership with the Government of Karnataka.",
+  "summaryHi": null,
+  "publishedAt": "2026-12-07T17:24:50.069Z",
+  "expiryAt": null,
+  "isFeatured": false,
+  "orderIndex": null,
+  "departmentId": 1,
+  "thumbnailMediaId": "cmu8ns5y500007d8h0ok48byd",
+  "hero": {
+    "mediaIds": [
+      "cmu8ns5y500007d8h0ok48byd"
+    ]
+  },
+  "fields": null,
+  "links": {
+    "campuses": []
+  },
+  "sections": [
+    {
+      "sectionType": "SPECIFIC",
+      "title": "About",
+      "titleHi": null,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "blockType": "TEXT",
+          "text": "The Smart Handloom Innovation Centre (SHIC) is a project sponsored by the Department of Handlooms & Textiles, Government of Karnataka under the ambit of the Research & Development wing of the National Institute of Design (NID). The Smart Handloom Innovation Centre (SHIC) is an ongoing project sponsored by the Department of Handlooms & Textiles, Government of Karnataka, under the ambit of the Research & Development activity of the National Institute of Design (NID).",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "Through the SHIC project, NID has established the Handloom Resource Centre for the Department of Handlooms & Textiles, Government of Karnataka. Hāsuhokku is the brand identity of the Handloom Resource Centre. Hāsuhokku, Kannada for ’interweaving of the warp (hāsu) with the weft (hokku)’, is a metaphor for a platform which brings together weavers and professionals from diverse fields of design, research, technology, marketing, business, science and arts to infuse new vigour in handloom weaving, which provides sustainable livelihood to sizeable communities in Karnataka.",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "Several design projects have been undertaken with silk weavers of Molakalmuru, cotton dhurrie weavers of Kinnal (Kinhal), Ilkal sari weavers of Bagalkote district, indigo dyers and Khana weavers of Guledgudda, and native wool spinners and weavers of Challakere. The methodology consists of live research, partnering with weavers, dyers, spinners, farmers, and other skills and knowledge, to develop designs for contemporary needs and markets. The design approach believes in identifying the strengths of the weaving cluster and reinterpreting, revisiting,g or reimagining ‘the mark of the hand’ to create a brand unique to each weaving tradition.",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "The variety in the knowledge and skill sets required to perform activities around crafts is a rich source of traditional wisdom. A study of the ecosystem supporting the diverse skills, activities, and professions involved in the value chain around handlooms not only highlights the use of natural resources and indigenous methods, but also intangible aspects of the region’s culture and values (like collective effort, cooperation, resourcefulness, ingenuity) which are embedded in craft traditions. The research section on this platform is a rich resource of this information, which will help articulate opportunities for collaborative research and practice.",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "Through this platform, weavers and cooperative societies can showcase their products in the online catalogue and connect directly with buyers. Artisans can be contacted via the artisan resource directory for customized orders, thereby enabling them to be self-reliant and independent.",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "IMAGE",
+          "text": null,
+          "mediaId": "cmu8ns61100017d8hcxukrq6a",
+          "itemId": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "sectionType": "SPECIFIC",
+      "title": "Purpose",
+      "titleHi": null,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "blockType": "TEXT",
+          "text": "The handloom sector faces significant challenges in preserving traditional skills while meeting contemporary market demands for sustainability. In 2018–19, the Government of Karnataka approved establishing the Smart Handlooms Innovation Center in partnership with the National Institute of Design, as sanctioned by the Chief Minister.",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "TEXT",
+          "text": "The centre's primary objective is integrating modern technologies into handloom textile creation. By merging traditional craftsmanship with contemporary maker culture, the initiative aims to develop a new generation of weavers equipped with both heritage knowledge and technological expertise, while providing continuous design assistance to Karnataka's textile industry. SHIC operates as a collaborative resource platform uniting weavers with professionals spanning design, research, technology, and marketing, with a mission to restore handloom weaving's prestige as both a sustainable livelihood and vibrant cultural practice throughout Karnataka.",
+          "textHi": null,
+          "mediaId": null,
+          "itemId": null,
+          "url": null
+        },
+        {
+          "blockType": "IMAGE",
+          "text": null,
+          "mediaId": "cmxdf9khe0000g6plowoekaz5",
+          "itemId": null,
+          "url": null
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "label": "Funding support",
+      "value": "Department of Handlooms & Textiles, Government of Karnataka",
+      "labelHi": null,
+      "valueHi": null
+    }
+  ],
+  "contacts": [
+    {
+      "label": "SHIC",
+      "type": "EMAIL",
+      "value": "shic@nid.edu",
+      "personName": null,
+      "labelHi": null,
+      "personNameHi": null
+    },
+    {
+      "label": "SHIC",
+      "type": "PHONE",
+      "value": "+91 79 26629 605",
+      "personName": null,
+      "labelHi": null,
+      "personNameHi": null
+    }
+  ],
+  "tagIds": [],
+  "seo": {
+    "metaTitle": "Smart Handloom Innovation Centre | National Institute of Design",
+    "metaDescription": "Integrating modern technologies into handloom textile creation, in partnership with the Government of Karnataka.",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null,
+    "ogImageMediaId": null
+  }
+}

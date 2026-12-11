@@ -1,0 +1,242 @@
+{
+  "id": 880,
+  "contentType": {
+    "key": "person",
+    "displayName": "Person"
+  },
+  "title": "Yaatra Khan",
+  "titleHi": null,
+  "slug": "yaatra-khan",
+  "summary": "Discipline Faculty, Film & Video Communication",
+  "summaryHi": null,
+  "status": "PUBLISHED",
+  "publishedAt": "2026-12-10T11:30:36.340Z",
+  "expiryAt": null,
+  "isFeatured": false,
+  "orderIndex": null,
+  "department": {
+    "id": 1,
+    "key": "web",
+    "name": "Web"
+  },
+  "thumbnail": {
+    "id": "cmu8rahzb00026q8hx9l77wsh",
+    "url": "http://localhost:8080/yaatra-khan.jpg",
+    "altText": "Yaatra Khan",
+    "title": null,
+    "caption": null,
+    "mimeType": "image/jpeg",
+    "width": 2241,
+    "height": 2241,
+    "focal": null
+  },
+  "hero": null,
+  "fields": {
+    "designation": "Faculty",
+    "designationHi": null,
+    "department": "Communication Design",
+    "departmentHi": null,
+    "bio": "Yaatra Khan is a filmmaker, educator and communication designer whose practice brings together filmmaking, design research and visual storytelling. The work spans feature films, documentaries, advertising, television and design education, moving between industry and academia. At the National Institute of Design, Ahmedabad, Yaatra teaches in the Film & Video Communication discipline and contributes to interdisciplinary learning across communication design. The practice also looks at film and visual communication as ways of understanding people, places and the world around us. Current interests include ethnographic filmmaking, evolving forms of cinematic spectatorship, and the influence of Artificial Intelligence and emerging technologies on visual communication, creative practice and design education.\n\n“I see design and cinema as ways of understanding the world before attempting to change it. What continues to inspire me is the possibility of using moving images not simply to communicate ideas, but to cultivate observation, empathy and curiosity.”\n\nYaatra’s teaching begins with curiosity and treats making as a process of observing, questioning and discovering. The approach is less about transferring techniques and more about creating a space where students can experiment, take creative risks and develop their own ways of thinking and making. Students are encouraged to remain open to new perspectives, ask questions and build confidence in their individual creative voices.\n\nYaatra’s practice and research begin with a curiosity about people, places and the stories that shape how we experience the world. Working across filmmaking, design research and public communication, Yaatra has collaborated with cultural institutions, government initiatives and interdisciplinary academic projects. This interest in looking closely and listening deeply also extends into scholarly work, including the 2026 co-authored book chapter Sacred Space and Artistic Expression: Temples, Ghats, and Architecture in North Indian Cinema. Current enquiry explores ethnographic approaches to moving-image practice, changing forms of cinematic spectatorship, and the influence of emerging technologies on visual communication and design education. Across this work, Yaatra is interested in film not simply as a means of representation, but as a way of documenting, observing and understanding people, places and lived experiences—and of staying open to the stories and media cultures that continue to change around us.",
+    "bioHi": null,
+    "email": "yaatra_k@nid.edu",
+    "phone": null,
+    "batchYear": null,
+    "currentRole": null,
+    "currentRoleHi": null
+  },
+  "links": {
+    "positions": [
+      {
+        "positionId": 1,
+        "title": "Faculty",
+        "titleHi": null,
+        "startDate": null,
+        "endDate": null
+      }
+    ],
+    "disciplines": [
+      {
+        "id": 939,
+        "slug": "film-and-video-communication-mdes",
+        "title": "Film and Video Communication (M.Des.)",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      },
+      {
+        "id": 860,
+        "slug": "film-and-video-communication-bdes",
+        "title": "Film and Video Communication (B.Des.)",
+        "contentTypeKey": "discipline",
+        "status": "PUBLISHED",
+        "deleted": false
+      }
+    ],
+    "programmes": [],
+    "awards": []
+  },
+  "sections": [
+    {
+      "id": 953,
+      "sectionType": "SPECIFIC",
+      "title": "Areas of Expertise",
+      "titleHi": null,
+      "orderIndex": 1,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 2657,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "Fiction Filmmaking",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2658,
+          "blockType": "TEXT",
+          "orderIndex": 2,
+          "text": "Visual Storytelling",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2659,
+          "blockType": "TEXT",
+          "orderIndex": 3,
+          "text": "Documentary & Ethnographic Filmmaking",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2660,
+          "blockType": "TEXT",
+          "orderIndex": 4,
+          "text": "Film & Media Research",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2661,
+          "blockType": "TEXT",
+          "orderIndex": 5,
+          "text": "Design Education",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2662,
+          "blockType": "TEXT",
+          "orderIndex": 6,
+          "text": "Spectatorship & Cinematic Experience",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2663,
+          "blockType": "TEXT",
+          "orderIndex": 7,
+          "text": "AI & Emerging Media",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2664,
+          "blockType": "TEXT",
+          "orderIndex": 8,
+          "text": "Participatory Media",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        }
+      ],
+      "structured": null
+    },
+    {
+      "id": 954,
+      "sectionType": "SPECIFIC",
+      "title": "Responsibilities",
+      "titleHi": null,
+      "orderIndex": 2,
+      "isEnabled": true,
+      "blocks": [
+        {
+          "id": 2665,
+          "blockType": "TEXT",
+          "orderIndex": 1,
+          "text": "Discipline Faculty, Film & Video Communication",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        },
+        {
+          "id": 2666,
+          "blockType": "TEXT",
+          "orderIndex": 2,
+          "text": "Faculty of Communication Design (CD)",
+          "textHi": null,
+          "media": null,
+          "item": null,
+          "url": null
+        }
+      ],
+      "structured": null
+    }
+  ],
+  "facts": [],
+  "contacts": [],
+  "tags": [],
+  "seo": {
+    "metaTitle": "Yaatra Khan | National Institute of Design",
+    "metaDescription": "Discipline Faculty, Film & Video Communication",
+    "keywords": null,
+    "canonicalUrl": null,
+    "ogTitle": null,
+    "ogDescription": null,
+    "ogImage": null,
+    "isIndexed": true,
+    "isFollowed": true,
+    "metaTitleHi": null,
+    "metaDescriptionHi": null,
+    "keywordsHi": null,
+    "ogTitleHi": null,
+    "ogDescriptionHi": null
+  },
+  "hindi": {
+    "hasTranslation": false,
+    "englishTextUpdatedAt": null,
+    "hindiTextUpdatedAt": null,
+    "outOfDate": false
+  },
+  "createdAt": "2026-09-19T19:04:09.109Z",
+  "createdBy": null,
+  "updatedAt": "2026-12-10T11:30:36.376Z",
+  "updatedBy": null,
+  "pendingChange": null,
+  "lastRejection": null,
+  "can": {
+    "create": true,
+    "edit": true,
+    "editHindi": true,
+    "delete": true,
+    "approve": true,
+    "approveHindi": true,
+    "publishDirectly": true
+  }
+}

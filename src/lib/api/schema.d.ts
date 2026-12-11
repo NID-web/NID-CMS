@@ -1411,7 +1411,7 @@ export interface components {
             type: "SPECIFIC" | "STRUCTURED";
             /** @description Present only when type is SPECIFIC. */
             blocks?: components["schemas"]["SectionContentBlockDto"][] | null;
-            /** @description Present only when type is STRUCTURED. */
+            /** @description Present only when type is STRUCTURED. For a hand-picked (CURATED) list it is the main type only: the cards may mix types, and each card has its own contentType. */
             structuredContentType?: components["schemas"]["ContentTypeRefDto"] | null;
             /**
              * @description Present only when type is STRUCTURED.
@@ -1881,7 +1881,7 @@ export interface components {
             /** @example Ahmedabad Campus */
             title: string;
             /**
-             * @description The page status (PUBLISHED, UNPUBLISHED, DRAFT, ARCHIVED).
+             * @description The page status (PUBLISHED, UNPUBLISHED, DRAFT).
              * @example PUBLISHED
              */
             status: string;
@@ -2041,7 +2041,7 @@ export interface components {
             /** @example discipline */
             contentTypeKey: string;
             /** @enum {string} */
-            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED";
             /** @description True if the linked item was deleted. */
             deleted: boolean;
         };
@@ -2067,7 +2067,7 @@ export interface components {
             slug: string;
             title: string;
             /** @enum {string} */
-            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED";
             isFeatured: boolean;
             orderIndex?: number | null;
             /** Format: date-time */
@@ -2099,11 +2099,10 @@ export interface components {
         };
         CmsHeroDto: {
             /**
-             * @description STATIC for a single banner; CAROUSEL / AUTO_ROTATE for a slider.
+             * @description Read only, from the number of files: STATIC = one banner, CAROUSEL = a slider. The save works it out the same way; how a slider moves is up to the website.
              * @enum {string}
              */
-            mode: "STATIC" | "CAROUSEL" | "AUTO_ROTATE";
-            rotationIntervalMs?: number | null;
+            mode: "STATIC" | "CAROUSEL";
             /** @description In order. Images and videos can be mixed (see mimeType). */
             media: components["schemas"]["MediaRefDto"][];
         };
@@ -2124,10 +2123,11 @@ export interface components {
             url?: string | null;
         };
         CmsStructuredSectionDto: {
+            /** @description DYNAMIC: the type the list shows. CURATED: the main type of the list, a label only; the items may be of any type. */
             contentType: components["schemas"]["ContentTypeRefDto"];
             /** @enum {string} */
             mode: "CURATED" | "DYNAMIC";
-            /** @description CURATED: the hand-picked items, in order. */
+            /** @description CURATED: the hand-picked items, in order. They may mix types; each has its own type. */
             items: components["schemas"]["ContentItemRefDto"][];
             /** @description DYNAMIC: e.g. { isFeatured: true } or { taxonomyTermSlug }. */
             filter?: {
@@ -2253,7 +2253,7 @@ export interface components {
             /** @description Hindi of the English text beside it (docs/cms-guide.md, section 11). null = no Hindi: the website shows the English. The save sends it back as loaded unless the user changed it. */
             summaryHi?: string | null;
             /** @enum {string} */
-            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED";
             /** Format: date-time */
             publishedAt?: string | null;
             /** Format: date-time */
@@ -2294,9 +2294,8 @@ export interface components {
             can: components["schemas"]["ContentCanDto"];
         };
         SaveHeroDto: {
-            /** @description Images and/or videos in order (1-20). One = a single banner; more = a slider. */
+            /** @description Images and/or videos in order (1-20). One = a single banner; more = a slider (how it moves is up to the website). */
             mediaIds: string[];
-            rotationIntervalMs?: number | null;
         };
         SaveBlockDto: {
             /** @enum {string} */
@@ -2313,11 +2312,14 @@ export interface components {
             url?: string | null;
         };
         SaveStructuredDto: {
-            /** @example news */
+            /**
+             * @description DYNAMIC: the type the list shows. CURATED: the main type of the list, a label only; the hand-picked items may be of any type.
+             * @example news
+             */
             contentTypeKey: string;
             /** @enum {string} */
             mode: "CURATED" | "DYNAMIC";
-            /** @description CURATED: 1-100 items of `contentTypeKey`, in order. */
+            /** @description CURATED: 1-100 items, in order. Any type: a hand-picked list may mix types (e.g. programmes and pages); each card carries its own type. */
             itemIds?: number[];
             /** @description DYNAMIC: `{ "isFeatured": true }` and/or `{ "taxonomyTermSlug": "…" }`. */
             filter?: {
@@ -2403,7 +2405,7 @@ export interface components {
             thumbnailMediaId: string | null;
             /** @description null = no hero. */
             hero: components["schemas"]["SaveHeroDto"] | null;
-            /** @description The type's own fields, exactly as listed by GET /cms/content-types/{key}/form, plus `<name>Hi` for each field marked `hindi`. null for types without fields. */
+            /** @description The type's own fields, exactly as listed by GET /cms/content-types/{key}/form, plus `<name>Hi` for each field marked `hindi`. null for types without fields; when the form lists no fields (e.g. service centres, labs), null and {} are both accepted. */
             fields: {
                 [key: string]: unknown;
             } | null;
@@ -2644,7 +2646,7 @@ export interface components {
              * @description The page status. The website only shows pages that are live (published and not expired).
              * @enum {string}
              */
-            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED";
             /** @description The page was deleted. It no longer shows on the website; remove it from the menu before saving. */
             deleted: boolean;
             /** @description Shown on the website (false = hidden). */
@@ -2815,7 +2817,7 @@ export interface components {
             slug: string;
             title: string;
             /** @enum {string} */
-            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED";
             /** @example person */
             contentTypeKey: string;
         };
@@ -2824,7 +2826,7 @@ export interface components {
             slug: string;
             title: string;
             /** @enum {string} */
-            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+            status: "DRAFT" | "PUBLISHED" | "UNPUBLISHED";
             /** @example person */
             contentTypeKey: string;
             /** @description The section that lists pages with this tag. */
@@ -4477,7 +4479,7 @@ export interface operations {
                 type: string;
                 /** @description Matches the title or slug. */
                 search?: string;
-                status?: "DRAFT" | "PUBLISHED" | "UNPUBLISHED" | "ARCHIVED";
+                status?: "DRAFT" | "PUBLISHED" | "UNPUBLISHED";
                 /** @description Owner department id. */
                 departmentId?: number;
                 isFeatured?: boolean;

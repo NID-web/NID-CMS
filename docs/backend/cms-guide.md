@@ -54,7 +54,7 @@ Every content item gets its own public page at its slug. So in the CMS, **"add a
 | Slug | `slug` | The page's URL / API key. **Must be unique.** Changing it breaks old links, so warn the editor |
 | Summary | `summary` | Intro text under the hero; also the card's `heroText` |
 | Thumbnail | `thumbnail_media_id` | Image on the card when the item is listed elsewhere |
-| Status | `status` | `DRAFT` / `PUBLISHED` / `UNPUBLISHED` / `ARCHIVED`. **Only `PUBLISHED` appears on the website.** A save goes live straight away, or waits for approval when the site-wide approval switch is on (off at launch; see [`cms-access-and-workflow.md`](./cms-access-and-workflow.md), section 5) |
+| Status | `status` | `DRAFT` / `PUBLISHED` / `UNPUBLISHED`. **Only `PUBLISHED` appears on the website.** A save goes live straight away, or waits for approval when the site-wide approval switch is on (off at launch; see [`cms-access-and-workflow.md`](./cms-access-and-workflow.md), section 5) |
 | Owner department | `department_id` | Not shown on the website. Decides which roles can edit the item |
 | Publish date | `published_at` | Shown as the date; default "latest first" sort uses it |
 | Expiry date | `expiry_at` | Optional. After this date the item **disappears from the website automatically** (e.g. a notification) |
@@ -139,7 +139,7 @@ A section belongs to **one page only**, so the same item can be hand-picked onto
 ### 3.6 Hero images
 
 - **One hero image:** a `content_item_media` row with usage `BANNER`.
-- **Several (slider):** `hero_section_configs` (mode `STATIC` / `CAROUSEL` / `AUTO_ROTATE`, rotation interval) + ordered `hero_section_media` rows. When present, this wins over the single banner.
+- **Several (slider):** `hero_section_configs` (mode `CAROUSEL`) + ordered `hero_section_media` rows. When present, this wins over the single banner. How a slider moves (speed, auto-play) is up to the website; the editor doesn't set it (decided 2026-12-11), so `rotation_interval_ms` and the `AUTO_ROTATE` mode stay in the database unused.
 
 ### 3.7 SEO
 
@@ -227,7 +227,7 @@ Swagger group **cms-content**. All three need a CMS login; what each user sees f
 | Part | Holds |
 |---|---|
 | Common | `title`, `slug` (shown, **not editable** for now), `summary`, `status`, `publishedAt`, `expiryAt`, `isFeatured`, `orderIndex`, `department`, `thumbnail` |
-| `hero` | `mode` (`STATIC` = one banner, `CAROUSEL` / `AUTO_ROTATE` = slider), `rotationIntervalMs`, `media` in order (images and videos can be mixed; see each `mimeType`). Null = no hero |
+| `hero` | `mode` (read only, from the number of files: `STATIC` = one banner, `CAROUSEL` = slider), `media` in order (images and videos can be mixed; see each `mimeType`). Null = no hero |
 | `fields` | The type's own fields, e.g. programme `duration`, `eligibility`; person `designation`, `bio`; event `registrationLink`. Null for static pages |
 | `links` | Links to other items, by type (below). Every linked item is `{ id, slug, title, contentTypeKey, status, deleted }`, **any status**, so the CMS can warn about links to unpublished items |
 | `sections` | **Every** section in order, switched-off ones too (`isEnabled`). Written sections have `blocks` (`TEXT`: `text`; `IMAGE`/`VIDEO`: `media`; `CONTENT_REFERENCE`: `item`; `LINK`: `text` = label + one of `item`, `media` (a document) or `url`). List sections have `structured`: `contentType`, `mode` (`CURATED`: `items` in order; `DYNAMIC`: `filter`, `sort`, `resultLimit`) |
@@ -301,7 +301,7 @@ PUT /cms/content-items/8
   "departmentId": 1,
   "thumbnailMediaId": "8f1c…",
 
-  "hero": { "mediaIds": ["a1…", "b2…"], "rotationIntervalMs": 5000 },
+  "hero": { "mediaIds": ["a1…", "b2…"] },
 
   "fields": {
     "programmeType": "BDES",
@@ -364,12 +364,12 @@ PUT /cms/content-items/8
 | Common | `title` required (max 300). `summary` optional. `expiryAt` must be after `publishedAt`. `orderIndex` whole number or null. |
 | `departmentId` | Must be an active department. **Changing it** needs `edit` on this type with "All departments" (rule 2); otherwise send the current one. |
 | `thumbnailMediaId` | An image from the media library, or null. |
-| `hero` | `null` = no hero. Otherwise `mediaIds`: 1–20 images and/or videos in order. One = a single banner; more = a slider. `rotationIntervalMs` optional (1000–60000). |
-| `fields` | Exactly the fields listed by `/form` for this type: right kind, required ones filled, enums from the listed options. Unknown fields are an error. `null` for types without fields, and also accepted for an item that has no row of its own fields yet (GET shows `fields: null`, e.g. some research centres) if the type has no required field. |
+| `hero` | `null` = no hero. Otherwise `mediaIds`: 1–20 images and/or videos in order. One = a single banner; more = a slider, in this order. The hero is rewritten from this list on every save. There is no slider speed: how a slider moves is up to the website (sending `rotationIntervalMs` gives 400). |
+| `fields` | Exactly the fields listed by `/form` for this type: right kind, required ones filled, enums from the listed options. Unknown fields are an error. `null` for types without fields. When the form lists **no** fields (service centres, labs & facilities), `null` and `{}` are both accepted (GET shows `{}`). `null` is also accepted for an item that has no row of its own fields yet (GET shows `fields: null`, e.g. some research centres) if the type has no required field. |
 | `links` | Only the **editable** links of this type (7.5). Each id must be a page of the right type, not deleted (any status allowed; the CMS can warn about unpublished ones). No duplicates. |
 | `sections` | Max 50. `SPECIFIC`: 1–100 `blocks`, no `structured`. `STRUCTURED`: a `structured` part, no `blocks`. `title` optional, `isEnabled` required. |
 | Blocks | `TEXT`: `text` required. `IMAGE`: `mediaId` of an image. `VIDEO`: `mediaId` of a video. `CONTENT_REFERENCE`: `itemId` of a page. `LINK`: `text` (label) required + **exactly one** of `itemId` (a page), `mediaId` (a document) or `url` (`https://…`, `http://…` or `mailto:`). |
-| Structured | `contentTypeKey` required. `CURATED`: `itemIds` (1–100 pages, in order; **any type**, since a hand-picked list may mix types, e.g. the Programmes page lists programmes and static pages), `resultLimit` optional. `DYNAMIC`: `filter` (only `isFeatured` and/or `taxonomyTermSlug`, as today), `sort` (one of the website list sorts: `publishedAt`, `title` or `orderIndex`, each `:asc` or `:desc`), `resultLimit` 1–200 or null (the website then shows 12). |
+| Structured | `contentTypeKey` required: for `DYNAMIC` the type the list shows; for `CURATED` only a label of the list's main type. `CURATED`: `itemIds` (1–100 pages, in order; **any type**, since a hand-picked list may mix types, e.g. the Programmes page lists programmes and static pages), `resultLimit` optional. `DYNAMIC`: `filter` (only `isFeatured` and/or `taxonomyTermSlug`, as today), `sort` (one of the website list sorts: `publishedAt`, `title` or `orderIndex`, each `:asc` or `:desc`), `resultLimit` 1–200 or null (the website then shows 12). |
 | Text with formatting | `TEXT` blocks and long-text fields (e.g. `bio`, `eligibility`) may contain simple HTML: `<p> <br> <strong> <em> <ul> <ol> <li> <a href>`. Anything else is **removed** on save (safety: the website shows this HTML as is). Today's content only uses `strong`, `em`, `ul`, `li`. |
 | `facts` | Max 50; `label` and `value` required. |
 | `contacts` | Max 50; `label`, `type` (`EMAIL` / `PHONE`), `value` required; email must look like an email. `personName` optional. |

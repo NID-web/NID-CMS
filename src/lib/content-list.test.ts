@@ -40,7 +40,7 @@ describe('parseListState', () => {
     ).toEqual(EMPTY_LIST_STATE)
     expect(parse('page=-2&limit=3.5').page).toBe(1)
     expect(parse('page=1e3').page).toBe(1)
-    // No CMS action makes an item ARCHIVED, so it isn't a filter.
+    // The status the backend dropped (1de1b77) is unknown like any other.
     expect(parse('status=ARCHIVED').status).toBe('')
   })
 })

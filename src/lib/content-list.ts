@@ -33,13 +33,11 @@ export const SORT_LABEL: Record<ContentSort, string> = {
   'orderIndex:asc': 'Display order',
 }
 
-// ARCHIVED is in the API's enum, but no CMS action sets it (cms-guide.md §8),
-// so it isn't offered as a filter. A row that has it still gets a label.
+// cms-guide.md §3.1: the three statuses (ARCHIVED was dropped in backend 1de1b77).
 export const STATUS_LABEL: Record<ContentStatus, string> = {
   DRAFT: 'Draft',
   PUBLISHED: 'Published',
   UNPUBLISHED: 'Unpublished',
-  ARCHIVED: 'Archived',
 }
 export const STATUS_FILTERS: readonly ContentStatus[] = ['DRAFT', 'PUBLISHED', 'UNPUBLISHED']
 

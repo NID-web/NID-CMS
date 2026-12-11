@@ -6,7 +6,6 @@ const COLOR = {
   DRAFT: 'default',
   PUBLISHED: 'success',
   UNPUBLISHED: 'warning',
-  ARCHIVED: 'default',
 } as const
 
 export function ContentStatusChip({ status }: { status: ContentStatus }) {

@@ -5,6 +5,7 @@ import MenuItem from '@mui/material/MenuItem'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
+import { HindiText, WithHindi } from '@/components/editor/hindi'
 import { moved, OptionalText, RequiredText, RowActions } from '@/components/editor/inputs'
 import { Panel } from '@/components/ui'
 import { newKey, type ContactRow, type FactRow } from '@/lib/content-form'
@@ -40,22 +41,40 @@ export function FactsPanel({
             spacing={1.5}
             sx={{ alignItems: { sm: 'flex-start' } }}
           >
-            <RequiredText
-              label="Label"
-              size="small"
-              value={fact.label}
-              onChange={(label) => set(fact.key, { label })}
-              readOnly={readOnly}
-              error={errorFor(`facts[${i}].label`) ?? errorFor(`facts[${i}]`)}
-            />
-            <RequiredText
-              label="Value"
-              size="small"
-              value={fact.value}
-              onChange={(value) => set(fact.key, { value })}
-              readOnly={readOnly}
-              error={errorFor(`facts[${i}].value`)}
-            />
+            <WithHindi>
+              <RequiredText
+                label="Label"
+                size="small"
+                value={fact.label}
+                onChange={(label) => set(fact.key, { label })}
+                readOnly={readOnly}
+                error={errorFor(`facts[${i}].label`) ?? errorFor(`facts[${i}]`)}
+              />
+              <HindiText
+                label="Label"
+                size="small"
+                value={fact.labelHi}
+                onChange={(labelHi) => set(fact.key, { labelHi })}
+                error={errorFor(`facts[${i}].labelHi`)}
+              />
+            </WithHindi>
+            <WithHindi>
+              <RequiredText
+                label="Value"
+                size="small"
+                value={fact.value}
+                onChange={(value) => set(fact.key, { value })}
+                readOnly={readOnly}
+                error={errorFor(`facts[${i}].value`)}
+              />
+              <HindiText
+                label="Value"
+                size="small"
+                value={fact.valueHi}
+                onChange={(valueHi) => set(fact.key, { valueHi })}
+                error={errorFor(`facts[${i}].valueHi`)}
+              />
+            </WithHindi>
             {!readOnly && (
               <RowActions
                 index={i}
@@ -113,14 +132,23 @@ export function ContactsPanel({
             spacing={1.5}
             sx={{ alignItems: { md: 'flex-start' } }}
           >
-            <RequiredText
-              label="Label"
-              size="small"
-              value={contact.label}
-              onChange={(label) => set(contact.key, { label })}
-              readOnly={readOnly}
-              error={errorFor(`contacts[${i}].label`) ?? errorFor(`contacts[${i}]`)}
-            />
+            <WithHindi>
+              <RequiredText
+                label="Label"
+                size="small"
+                value={contact.label}
+                onChange={(label) => set(contact.key, { label })}
+                readOnly={readOnly}
+                error={errorFor(`contacts[${i}].label`) ?? errorFor(`contacts[${i}]`)}
+              />
+              <HindiText
+                label="Label"
+                size="small"
+                value={contact.labelHi}
+                onChange={(labelHi) => set(contact.key, { labelHi })}
+                error={errorFor(`contacts[${i}].labelHi`)}
+              />
+            </WithHindi>
             <TextField
               select
               label="Type"
@@ -133,22 +161,33 @@ export function ContactsPanel({
               <MenuItem value="EMAIL">Email</MenuItem>
               <MenuItem value="PHONE">Phone</MenuItem>
             </TextField>
-            <RequiredText
-              label={contact.type === 'EMAIL' ? 'Email' : 'Phone'}
-              size="small"
-              value={contact.value}
-              onChange={(value) => set(contact.key, { value })}
-              readOnly={readOnly}
-              error={errorFor(`contacts[${i}].value`)}
-            />
-            <OptionalText
-              label="Person"
-              size="small"
-              value={contact.personName}
-              onChange={(personName) => set(contact.key, { personName })}
-              readOnly={readOnly}
-              error={errorFor(`contacts[${i}].personName`)}
-            />
+            <WithHindi>
+              <RequiredText
+                label={contact.type === 'EMAIL' ? 'Email' : 'Phone'}
+                size="small"
+                value={contact.value}
+                onChange={(value) => set(contact.key, { value })}
+                readOnly={readOnly}
+                error={errorFor(`contacts[${i}].value`)}
+              />
+            </WithHindi>
+            <WithHindi>
+              <OptionalText
+                label="Person"
+                size="small"
+                value={contact.personName}
+                onChange={(personName) => set(contact.key, { personName })}
+                readOnly={readOnly}
+                error={errorFor(`contacts[${i}].personName`)}
+              />
+              <HindiText
+                label="Person"
+                size="small"
+                value={contact.personNameHi}
+                onChange={(personNameHi) => set(contact.key, { personNameHi })}
+                error={errorFor(`contacts[${i}].personNameHi`)}
+              />
+            </WithHindi>
             {!readOnly && (
               <RowActions
                 index={i}

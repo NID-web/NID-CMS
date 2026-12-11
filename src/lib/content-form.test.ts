@@ -66,6 +66,66 @@ function texts(item: ReturnType<typeof fixture>['item']): string[] {
   return t.filter((v): v is string => typeof v === 'string' && v !== '')
 }
 
+/** The leaf paths where two values differ: "facts[0].labelHi". */
+function differences(a: unknown, b: unknown, path = ''): string[] {
+  const isObject = (v: unknown) => v !== null && typeof v === 'object'
+  if (!isObject(a) || !isObject(b)) return Object.is(a, b) ? [] : [path]
+  const keys = new Set([...Object.keys(a as object), ...Object.keys(b as object)])
+  return [...keys].flatMap((key) => {
+    const next = Array.isArray(a) ? `${path}[${key}]` : path ? `${path}.${key}` : key
+    return differences(
+      (a as Record<string, unknown>)[key],
+      (b as Record<string, unknown>)[key],
+      next,
+    )
+  })
+}
+
+/** Every Hindi box the editor shows, typed in: what a Hindi editor can reach. */
+function everyHindiChanged(state: EditorState): EditorState {
+  const hi = (value: string | null) => `${value ?? ''} (हिन्दी)`
+  const links = Object.fromEntries(
+    Object.entries(state.links).map(([name, link]): [string, LinkValue] => {
+      if (link.kind === 'people')
+        return [
+          name,
+          { ...link, rows: link.rows.map((r) => ({ ...r, roleLabelHi: hi(r.roleLabelHi) })) },
+        ]
+      if (link.kind === 'positions')
+        return [name, { ...link, rows: link.rows.map((r) => ({ ...r, titleHi: hi(r.titleHi) })) }]
+      return [name, link]
+    }),
+  )
+  return {
+    ...state,
+    titleHi: hi(state.titleHi),
+    summaryHi: hi(state.summaryHi),
+    fields:
+      state.fields &&
+      Object.fromEntries(
+        Object.entries(state.fields).map(([key, value]) => [
+          key,
+          key.endsWith('Hi') ? hi(value as string | null) : value,
+        ]),
+      ),
+    links,
+    facts: state.facts.map((f) => ({ ...f, labelHi: hi(f.labelHi), valueHi: hi(f.valueHi) })),
+    contacts: state.contacts.map((c) => ({
+      ...c,
+      labelHi: hi(c.labelHi),
+      personNameHi: hi(c.personNameHi),
+    })),
+    seo: state.seo && {
+      ...state.seo,
+      metaTitleHi: hi(state.seo.metaTitleHi),
+      metaDescriptionHi: hi(state.seo.metaDescriptionHi),
+      keywordsHi: hi(state.seo.keywordsHi),
+      ogTitleHi: hi(state.seo.ogTitleHi),
+      ogDescriptionHi: hi(state.seo.ogDescriptionHi),
+    },
+  }
+}
+
 describe.each(FIXTURES)('GET → PUT: %s', (name) => {
   it('sends every part, and nothing the PUT doesn’t take', () => {
     expect(Object.keys(load(name).save()).sort()).toEqual([...PARTS].sort())
@@ -170,6 +230,17 @@ describe.each(FIXTURES)('GET → PUT: %s', (name) => {
     // And, whatever the shape: no word of the page, English or Hindi, is lost.
     const sent = new Set(strings(body))
     for (const text of texts(item)) expect(sent.has(text), text.slice(0, 60)).toBe(true)
+  })
+
+  it('a change to the Hindi only changes only Hi values in the PUT', () => {
+    // §11.1 point 4: a Hindi editor may change no English; the backend
+    // compares the save with the page and answers 403 otherwise.
+    const { state, save } = load(name)
+    const before = save()
+    const after = save(everyHindiChanged(state))
+    const changed = differences(before, after)
+    expect(changed.length).toBeGreaterThan(0)
+    for (const path of changed) expect(path, path).toMatch(/Hi$/)
   })
 
   it('isn’t changed until something is', () => {

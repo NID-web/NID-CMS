@@ -28,6 +28,7 @@ export function RichTextEditor({
   required = false,
   readOnly = false,
   error,
+  lang,
 }: {
   label: string
   value: string | null
@@ -35,6 +36,8 @@ export function RichTextEditor({
   required?: boolean
   readOnly?: boolean
   error?: string
+  /** The text's language, for the browser's fonts and spelling: "hi" for Hindi. */
+  lang?: string
 }) {
   const [doc] = useState(() => toRichDoc(value))
   if (!doc) {
@@ -46,6 +49,7 @@ export function RichTextEditor({
         required={required}
         readOnly={readOnly}
         error={error}
+        lang={lang}
       />
     )
   }
@@ -57,6 +61,7 @@ export function RichTextEditor({
       required={required}
       readOnly={readOnly}
       error={error}
+      lang={lang}
     />
   )
 }
@@ -68,6 +73,7 @@ function Rich({
   required,
   readOnly,
   error,
+  lang,
 }: {
   label: string
   doc: RichDoc
@@ -75,6 +81,7 @@ function Rich({
   required: boolean
   readOnly: boolean
   error?: string
+  lang?: string
 }) {
   const labelId = useId()
   const editor = useEditor({
@@ -88,6 +95,7 @@ function Rich({
         role: 'textbox',
         'aria-multiline': 'true',
         'aria-labelledby': labelId,
+        ...(lang && { lang }),
         ...(required && { 'aria-required': 'true' }),
         ...(readOnly && { 'aria-readonly': 'true' }),
       },
@@ -202,6 +210,7 @@ function HtmlFallback({
   required,
   readOnly,
   error,
+  lang,
 }: {
   label: string
   value: string | null
@@ -209,6 +218,7 @@ function HtmlFallback({
   required: boolean
   readOnly: boolean
   error?: string
+  lang?: string
 }) {
   const tags = tagsIn(value ?? '')
     .map((t) => `<${t}>`)
@@ -225,6 +235,7 @@ function HtmlFallback({
       error={!!error}
       slotProps={{
         input: { readOnly, sx: { fontFamily: 'monospace', fontSize: 14 } },
+        htmlInput: { lang },
       }}
       helperText={
         error ??

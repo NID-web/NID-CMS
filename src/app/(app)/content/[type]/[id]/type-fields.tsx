@@ -4,6 +4,7 @@ import Box from '@mui/material/Box'
 import MenuItem from '@mui/material/MenuItem'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
+import { HindiRichText, HindiText } from '@/components/editor/hindi'
 import { DateTimeInput, IntegerInput, OptionalText } from '@/components/editor/inputs'
 import { RichTextEditor } from '@/components/editor/RichTextEditor'
 import { Panel } from '@/components/ui'
@@ -11,8 +12,8 @@ import type { FieldDefinition } from '@/lib/content-form'
 
 /**
  * The type's own fields, one control per kind /form gives
- * (FieldDefinitionDto.kind, cms-guide.md §7.1). The Hindi partners
- * (`<name>Hi`) are kept as loaded and not shown yet.
+ * (FieldDefinitionDto.kind, cms-guide.md §7.1), each marked `hindi: true`
+ * with its Hindi partner `<name>Hi` under it (§11.3).
  */
 export function TypeFieldsPanel({
   title,
@@ -34,17 +35,46 @@ export function TypeFieldsPanel({
     <Panel title={title}>
       <Stack spacing={2.5}>
         {definitions.map((def) => (
-          <TypeField
-            key={def.name}
-            def={def}
-            value={fields?.[def.name] ?? null}
-            onChange={(value) => onChange(def.name, value)}
-            readOnly={readOnly}
-            error={errorFor(`fields.${def.name}`)}
-          />
+          <div key={def.name}>
+            <TypeField
+              def={def}
+              value={fields?.[def.name] ?? null}
+              onChange={(value) => onChange(def.name, value)}
+              readOnly={readOnly}
+              error={errorFor(`fields.${def.name}`)}
+            />
+            {def.hindi && (
+              <HindiField
+                def={def}
+                value={fields?.[`${def.name}Hi`] ?? null}
+                onChange={(value) => onChange(`${def.name}Hi`, value)}
+                error={errorFor(`fields.${def.name}Hi`)}
+              />
+            )}
+          </div>
         ))}
       </Stack>
     </Panel>
+  )
+}
+
+/** A field's Hindi: rich for a long text, as its English is; otherwise plain. */
+function HindiField({
+  def,
+  value,
+  onChange,
+  error,
+}: {
+  def: FieldDefinition
+  value: unknown
+  onChange: (value: string | null) => void
+  error?: string
+}) {
+  const text = typeof value === 'string' ? value : null
+  return def.kind === 'longText' ? (
+    <HindiRichText label={def.label} value={text} onChange={onChange} error={error} />
+  ) : (
+    <HindiText label={def.label} value={text} onChange={onChange} error={error} />
   )
 }
 

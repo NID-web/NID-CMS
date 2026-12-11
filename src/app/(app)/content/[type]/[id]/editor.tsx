@@ -15,6 +15,7 @@ import NextLink from 'next/link'
 import { useMemo, useState } from 'react'
 import { useMe } from '@/components/session'
 import { contentTypeHref } from '@/components/shell/nav'
+import { HindiProvider, HindiText } from '@/components/editor/hindi'
 import { DateTimeInput, IntegerInput, OptionalText, RequiredText } from '@/components/editor/inputs'
 import { MediaField } from '@/components/editor/MediaField'
 import { useLeaveGuard } from '@/components/editor/useLeaveGuard'
@@ -47,6 +48,7 @@ import {
 } from '@/lib/save-errors'
 import { useDepartments } from '../../../departments/queries'
 import { ContentStatusChip } from '../../status-chip'
+import { HindiOutOfDate } from './hindi-notice'
 import { LinksPanel } from './links'
 import { ContactsPanel, FactsPanel } from './lists'
 import { SeoPanel, TagsPanel } from './tags-seo'
@@ -78,7 +80,11 @@ export function ItemEditor({
   const [saving, setSaving] = useState(false)
 
   // §6 `can`, for display only: the backend checks the save (CLAUDE.md).
+  // §11.1 point 4: `edit` is the English and the page itself (structure,
+  // images, links, dates, tags); `editHindi` is the Hindi text only.
   const readOnly = !item.can.edit
+  const hindiReadOnly = !item.can.editHindi
+  const canSave = !readOnly || !hindiReadOnly
   const changed = useMemo(() => isChanged(state, initial), [state, initial])
   const leaveDialog = useLeaveGuard(changed && !saving)
 
@@ -178,7 +184,7 @@ export function ItemEditor({
             >
               Back to the list
             </Button>
-            {!readOnly && (
+            {canSave && (
               <Button variant="contained" onClick={save} disabled={!changed} loading={saving}>
                 Save
               </Button>
@@ -187,13 +193,17 @@ export function ItemEditor({
         }
       />
 
-      {readOnly && (
+      {!canSave && <Notice>You can view this page but not change it.</Notice>}
+      {readOnly && !hindiReadOnly && (
         <Notice>
-          {item.can.editHindi
-            ? 'You may edit this page’s Hindi text, which the CMS can’t do yet. The page is shown read-only.'
-            : 'You can view this page but not change it.'}
+          You can change this page’s Hindi text only. The English, images, links, dates and tags are
+          shown read-only.
         </Notice>
       )}
+      {!readOnly && hindiReadOnly && item.hindi.hasTranslation && (
+        <Notice>You can change the English only. The Hindi text is shown read-only.</Notice>
+      )}
+      <HindiOutOfDate item={item} form={form} />
       {item.pendingChange && (
         <Notice severity="warning">
           {`A change sent by ${item.pendingChange.sentBy?.name ?? 'someone'} on ${formatDateTime(item.pendingChange.sentAt)} is waiting for approval.`}
@@ -224,178 +234,199 @@ export function ItemEditor({
         <Notice severity="error">The page wasn’t saved. Check the fields marked below.</Notice>
       )}
 
-      <Panel title="Page">
-        <Grid container spacing={2.5}>
-          <Grid size={12}>
-            <RequiredText
-              label="Title"
-              value={state.title}
-              onChange={(title) => update({ title })}
-              readOnly={readOnly}
-              error={errorFor('title')}
-            />
-          </Grid>
-          <Grid size={12}>
-            <TextField
-              label="Slug"
-              value={item.slug}
-              fullWidth
-              helperText="The page’s address on the website. It can’t be changed yet."
-              slotProps={{ input: { readOnly: true } }}
-            />
-          </Grid>
-          <Grid size={12}>
-            <OptionalText
-              label="Summary"
-              value={state.summary}
-              onChange={(summary) => update({ summary })}
-              multiline
-              minRows={2}
-              readOnly={readOnly}
-              error={errorFor('summary')}
-            />
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <DateTimeInput
-              label="Published"
-              value={state.publishedAt}
-              onChange={(publishedAt) => update({ publishedAt })}
-              readOnly={readOnly}
-              error={errorFor('publishedAt')}
-            />
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <DateTimeInput
-              label="Expires"
-              value={state.expiryAt}
-              onChange={(expiryAt) => update({ expiryAt })}
-              readOnly={readOnly}
-              error={errorFor('expiryAt')}
-              helperText="Optional. After the published date."
-            />
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>
-            {canMove ? (
+      <HindiProvider readOnly={hindiReadOnly} open={readOnly && !hindiReadOnly}>
+        <Panel title="Page">
+          <Grid container spacing={2.5}>
+            <Grid size={12}>
+              <RequiredText
+                label="Title"
+                value={state.title}
+                onChange={(title) => update({ title })}
+                readOnly={readOnly}
+                error={errorFor('title')}
+              />
+              <HindiText
+                label="Title"
+                value={state.titleHi}
+                onChange={(titleHi) => update({ titleHi })}
+                error={errorFor('titleHi')}
+              />
+            </Grid>
+            <Grid size={12}>
               <TextField
-                select
+                label="Slug"
+                value={item.slug}
                 fullWidth
-                required
-                label="Department"
-                value={state.departmentId ?? ''}
-                onChange={(e) => update({ departmentId: Number(e.target.value) })}
-                error={!!errorFor('departmentId')}
-                helperText={errorFor('departmentId')}
-              >
-                {departmentOptions.map((d) => (
-                  <MenuItem key={d.id} value={d.id}>
-                    {d.name}
-                  </MenuItem>
-                ))}
-                {departmentOptions.length === 0 && item.department && (
-                  <MenuItem value={item.department.id}>{item.department.name}</MenuItem>
-                )}
-              </TextField>
-            ) : (
-              <TextField
-                label="Department"
-                value={item.department?.name ?? 'None'}
-                fullWidth
-                helperText={
-                  readOnly
-                    ? undefined
-                    : 'Moving a page to another department needs edit for all departments.'
-                }
-                error={!!errorFor('departmentId')}
+                helperText="The page’s address on the website. It can’t be changed yet."
                 slotProps={{ input: { readOnly: true } }}
               />
-            )}
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <IntegerInput
-              label="Order"
-              value={state.orderIndex}
-              onChange={(orderIndex) => update({ orderIndex })}
-              readOnly={readOnly}
-              error={errorFor('orderIndex')}
-              helperText="Lists sorted by order show lower numbers first."
-            />
-          </Grid>
-          <Grid size={12}>
-            <FormControlLabel
-              control={
-                <Switch
-                  checked={state.isFeatured}
-                  onChange={(e) => update({ isFeatured: e.target.checked })}
-                  disabled={readOnly}
+            </Grid>
+            <Grid size={12}>
+              <OptionalText
+                label="Summary"
+                value={state.summary}
+                onChange={(summary) => update({ summary })}
+                multiline
+                minRows={2}
+                readOnly={readOnly}
+                error={errorFor('summary')}
+              />
+              <HindiText
+                label="Summary"
+                value={state.summaryHi}
+                onChange={(summaryHi) => update({ summaryHi })}
+                error={errorFor('summaryHi')}
+                multiline
+                minRows={2}
+              />
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <DateTimeInput
+                label="Published"
+                value={state.publishedAt}
+                onChange={(publishedAt) => update({ publishedAt })}
+                readOnly={readOnly}
+                error={errorFor('publishedAt')}
+              />
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <DateTimeInput
+                label="Expires"
+                value={state.expiryAt}
+                onChange={(expiryAt) => update({ expiryAt })}
+                readOnly={readOnly}
+                error={errorFor('expiryAt')}
+                helperText="Optional. After the published date."
+              />
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>
+              {canMove ? (
+                <TextField
+                  select
+                  fullWidth
+                  required
+                  label="Department"
+                  value={state.departmentId ?? ''}
+                  onChange={(e) => update({ departmentId: Number(e.target.value) })}
+                  error={!!errorFor('departmentId')}
+                  helperText={errorFor('departmentId')}
+                >
+                  {departmentOptions.map((d) => (
+                    <MenuItem key={d.id} value={d.id}>
+                      {d.name}
+                    </MenuItem>
+                  ))}
+                  {departmentOptions.length === 0 && item.department && (
+                    <MenuItem value={item.department.id}>{item.department.name}</MenuItem>
+                  )}
+                </TextField>
+              ) : (
+                <TextField
+                  label="Department"
+                  value={item.department?.name ?? 'None'}
+                  fullWidth
+                  helperText={
+                    readOnly
+                      ? undefined
+                      : 'Moving a page to another department needs edit for all departments.'
+                  }
+                  error={!!errorFor('departmentId')}
+                  slotProps={{ input: { readOnly: true } }}
                 />
-              }
-              label="Featured"
-            />
+              )}
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <IntegerInput
+                label="Order"
+                value={state.orderIndex}
+                onChange={(orderIndex) => update({ orderIndex })}
+                readOnly={readOnly}
+                error={errorFor('orderIndex')}
+                helperText="Lists sorted by order show lower numbers first."
+              />
+            </Grid>
+            <Grid size={12}>
+              <FormControlLabel
+                control={
+                  <Switch
+                    checked={state.isFeatured}
+                    onChange={(e) => update({ isFeatured: e.target.checked })}
+                    disabled={readOnly}
+                  />
+                }
+                label="Featured"
+              />
+            </Grid>
+            <Grid size={12}>
+              <MediaField
+                label="Thumbnail"
+                accept="images"
+                value={state.thumbnail}
+                onChange={(thumbnail) => update({ thumbnail })}
+                readOnly={readOnly}
+                error={errorFor('thumbnailMediaId')}
+              />
+            </Grid>
           </Grid>
-          <Grid size={12}>
-            <MediaField
-              label="Thumbnail"
-              accept="images"
-              value={state.thumbnail}
-              onChange={(thumbnail) => update({ thumbnail })}
-              readOnly={readOnly}
-              error={errorFor('thumbnailMediaId')}
-            />
-          </Grid>
-        </Grid>
-      </Panel>
+        </Panel>
 
-      <TypeFieldsPanel
-        title={`${typeName} details`}
-        definitions={form.fields}
-        fields={state.fields}
-        onChange={(name, value) =>
-          setState((s) => ({ ...s, fields: { ...(s.fields ?? emptyFields(form)), [name]: value } }))
-        }
-        readOnly={readOnly}
-        errorFor={errorFor}
-      />
+        <TypeFieldsPanel
+          title={`${typeName} details`}
+          definitions={form.fields}
+          fields={state.fields}
+          onChange={(name, value) =>
+            setState((s) => ({
+              ...s,
+              fields: { ...(s.fields ?? emptyFields(form)), [name]: value },
+            }))
+          }
+          readOnly={readOnly}
+          errorFor={errorFor}
+        />
 
-      <LinksPanel
-        definitions={form.links}
-        links={state.links}
-        loaded={item.links}
-        onChange={(name, next) => setState((s) => ({ ...s, links: { ...s.links, [name]: next } }))}
-        readOnly={readOnly}
-        errorFor={errorFor}
-      />
+        <LinksPanel
+          definitions={form.links}
+          links={state.links}
+          loaded={item.links}
+          onChange={(name, next) =>
+            setState((s) => ({ ...s, links: { ...s.links, [name]: next } }))
+          }
+          readOnly={readOnly}
+          errorFor={errorFor}
+        />
 
-      <Panel title="Hero and sections">
-        <Typography color="text.secondary">
-          {describeLayout(item)} They are edited in the next step of the CMS; saving keeps them as
-          they are.
-        </Typography>
-      </Panel>
+        <Panel title="Hero and sections">
+          <Typography color="text.secondary">
+            {describeLayout(item)} They are edited in the next step of the CMS; saving keeps them as
+            they are.
+          </Typography>
+        </Panel>
 
-      <FactsPanel
-        facts={state.facts}
-        onChange={(facts) => update({ facts })}
-        readOnly={readOnly}
-        errorFor={errorFor}
-      />
-      <ContactsPanel
-        contacts={state.contacts}
-        onChange={(contacts) => update({ contacts })}
-        readOnly={readOnly}
-        errorFor={errorFor}
-      />
-      <TagsPanel
-        tags={state.tags}
-        onChange={(tags) => update({ tags })}
-        readOnly={readOnly}
-        error={errorFor('tagIds')}
-      />
-      <SeoPanel
-        seo={state.seo}
-        onChange={(seo) => update({ seo })}
-        readOnly={readOnly}
-        errorFor={errorFor}
-      />
+        <FactsPanel
+          facts={state.facts}
+          onChange={(facts) => update({ facts })}
+          readOnly={readOnly}
+          errorFor={errorFor}
+        />
+        <ContactsPanel
+          contacts={state.contacts}
+          onChange={(contacts) => update({ contacts })}
+          readOnly={readOnly}
+          errorFor={errorFor}
+        />
+        <TagsPanel
+          tags={state.tags}
+          onChange={(tags) => update({ tags })}
+          readOnly={readOnly}
+          error={errorFor('tagIds')}
+        />
+        <SeoPanel
+          seo={state.seo}
+          onChange={(seo) => update({ seo })}
+          readOnly={readOnly}
+          errorFor={errorFor}
+        />
+      </HindiProvider>
 
       {leaveDialog}
     </>

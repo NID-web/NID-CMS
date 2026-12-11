@@ -4,7 +4,7 @@
 // required"; the form puts each under its field and lists the rest on top.
 
 import { formatDateTime } from '@/lib/dates'
-import type { EditorState, FormDefinition } from '@/lib/content-form'
+import { fieldNames, type EditorState, type FormDefinition } from '@/lib/content-form'
 
 /** Messages by path ("title", "fields.body", "facts[0].label"), and the ones with no field. */
 export interface SaveErrors {
@@ -79,9 +79,13 @@ function closest(path: string, shown: readonly string[]): string | null {
 
 /** The paths the screen has a place for, from what it shows of this page. */
 export function shownPaths(state: EditorState, form: FormDefinition): string[] {
+  // Each Hindi box shows its own path too (`titleHi`, `facts[0].labelHi`…),
+  // so the backend's message on a Hindi text lands under it (cms-guide.md §11.3).
   const paths = [
     'title',
+    'titleHi',
     'summary',
+    'summaryHi',
     'publishedAt',
     'expiryAt',
     'isFeatured',
@@ -90,16 +94,21 @@ export function shownPaths(state: EditorState, form: FormDefinition): string[] {
     'thumbnailMediaId',
     'tagIds',
     'seo',
-    ...form.fields.map((f) => `fields.${f.name}`),
+    ...fieldNames(form).map((name) => `fields.${name}`),
     ...Object.keys(state.links).map((name) => `links.${name}`),
   ]
   for (const [name, link] of Object.entries(state.links)) {
-    if (link.kind === 'people') link.rows.forEach((_, i) => paths.push(`links.${name}[${i}]`))
+    if (link.kind === 'people') {
+      link.rows.forEach((_, i) =>
+        paths.push(`links.${name}[${i}]`, `links.${name}[${i}].roleLabelHi`),
+      )
+    }
     if (link.kind === 'positions') {
       link.rows.forEach((_, i) =>
         paths.push(
           `links.${name}[${i}]`,
           `links.${name}[${i}].title`,
+          `links.${name}[${i}].titleHi`,
           `links.${name}[${i}].endDate`,
         ),
       )
@@ -114,12 +123,22 @@ export function shownPaths(state: EditorState, form: FormDefinition): string[] {
       )
     }
   }
-  state.facts.forEach((_, i) => paths.push(`facts[${i}].label`, `facts[${i}].value`, `facts[${i}]`))
+  state.facts.forEach((_, i) =>
+    paths.push(
+      `facts[${i}].label`,
+      `facts[${i}].value`,
+      `facts[${i}].labelHi`,
+      `facts[${i}].valueHi`,
+      `facts[${i}]`,
+    ),
+  )
   state.contacts.forEach((_, i) =>
     paths.push(
       `contacts[${i}].label`,
       `contacts[${i}].value`,
       `contacts[${i}].personName`,
+      `contacts[${i}].labelHi`,
+      `contacts[${i}].personNameHi`,
       `contacts[${i}]`,
     ),
   )
@@ -132,6 +151,11 @@ export function shownPaths(state: EditorState, form: FormDefinition): string[] {
       'ogTitle',
       'ogDescription',
       'ogImageMediaId',
+      'metaTitleHi',
+      'metaDescriptionHi',
+      'keywordsHi',
+      'ogTitleHi',
+      'ogDescriptionHi',
     ]) {
       paths.push(`seo.${key}`)
     }

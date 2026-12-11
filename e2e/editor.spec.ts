@@ -147,7 +147,7 @@ test('409 CONTENT_CHANGED says who saved and when, and Reload loads their versio
     },
   }))
   await page.goto(URL)
-  await page.getByLabel('Duration').fill('4 years, full time')
+  await page.getByLabel('Duration', { exact: true }).fill('4 years, full time')
   await saveButton(page).click()
 
   const alert = page
@@ -155,7 +155,7 @@ test('409 CONTENT_CHANGED says who saved and when, and Reload loads their versio
     .filter({ hasText: 'This page was changed by Ravi Kumar at' })
   await expect(alert).toContainText('Reload to see their changes.')
   // The form keeps what was typed until the editor chooses to reload.
-  await expect(page.getByLabel('Duration')).toHaveValue('4 years, full time')
+  await expect(page.getByLabel('Duration', { exact: true })).toHaveValue('4 years, full time')
 
   backend.setItem({
     ...ITEM,
@@ -165,7 +165,7 @@ test('409 CONTENT_CHANGED says who saved and when, and Reload loads their versio
   })
   await alert.getByRole('button', { name: 'Reload' }).click()
   await expect(titleField(page)).toHaveValue('Bachelor of Design (B.Des.), revised')
-  await expect(page.getByLabel('Duration')).toHaveValue('4 years')
+  await expect(page.getByLabel('Duration', { exact: true })).toHaveValue('4 years')
   await expect(alert).toHaveCount(0)
 })
 
@@ -185,8 +185,8 @@ test('400: each message goes to its field, the rest are listed on top', async ({
     },
   }))
   await page.goto(URL)
-  await page.getByLabel('Duration').fill('4 years')
-  await page.getByLabel('Duration').fill('Four years')
+  await page.getByLabel('Duration', { exact: true }).fill('4 years')
+  await page.getByLabel('Duration', { exact: true }).fill('Four years')
   await saveButton(page).click()
 
   const top = page.getByRole('alert').filter({ hasText: 'The page wasn’t saved' })
@@ -220,13 +220,13 @@ test('without edit the page is shown read-only', async ({ page }) => {
 test('leaving with unsaved changes asks first', async ({ page }) => {
   await editorBackend(page)
   await page.goto(URL)
-  await page.getByLabel('Summary').fill('A changed summary')
+  await page.getByLabel('Summary', { exact: true }).fill('A changed summary')
   await page.getByRole('link', { name: 'Back to the list' }).click()
   const dialog = page.getByRole('dialog', { name: 'Leave without saving?' })
   await expect(dialog).toBeVisible()
   await dialog.getByRole('button', { name: 'Cancel' }).click()
   await expect(page).toHaveURL(URL)
-  await expect(page.getByLabel('Summary')).toHaveValue('A changed summary')
+  await expect(page.getByLabel('Summary', { exact: true })).toHaveValue('A changed summary')
 })
 
 test('a linked page that isn’t published is marked, not refused', async ({ page }) => {
@@ -313,5 +313,164 @@ test.describe('the thumbnail’s media picker', () => {
     await saveButton(page).click()
     await expect(page.getByText('Saved.')).toBeVisible()
     expect(backend.saves[0].thumbnailMediaId).toBeNull()
+  })
+})
+
+// Hindi (cms-guide.md §11): a Hindi box under each English text; each person
+// changes only the language their role allows (§11.1 point 4).
+test.describe('Hindi', () => {
+  const HINDI_ONLY = { ...CAN, edit: false, editHindi: true }
+  const ENGLISH_ONLY = { ...CAN, edit: true, editHindi: false }
+  const withHindi: Item = {
+    ...ITEM,
+    titleHi: 'डिज़ाइन स्नातक (बी.डेस.)',
+    hindi: { ...ITEM.hindi, hasTranslation: true },
+  }
+  const hindiBox = (page: Page, label: string) =>
+    page.getByRole('textbox', { name: `${label} · हिन्दी`, exact: true })
+
+  test('empty Hindi boxes are folded away until opened; Hindi with text shows', async ({
+    page,
+  }) => {
+    await editorBackend(page, { item: withHindi })
+    await page.goto(URL)
+    await expect(hindiBox(page, 'Title')).toHaveValue(withHindi.titleHi as string)
+    await expect(hindiBox(page, 'Summary')).toHaveCount(0)
+    await page.getByRole('button', { name: 'हिन्दी for Summary' }).click()
+    await expect(hindiBox(page, 'Summary')).toBeVisible()
+    await expect(hindiBox(page, 'Summary')).toHaveAttribute('lang', 'hi')
+  })
+
+  test('a Hindi-only editor sees the English read-only and saves Hindi only', async ({ page }) => {
+    const backend = await editorBackend(page, { item: { ...withHindi, can: HINDI_ONLY } })
+    backend.onSave(() => ({
+      status: 200,
+      body: { ...withHindi, can: HINDI_ONLY, updatedAt: '2026-12-11T09:00:00.000Z' },
+    }))
+    await page.goto(URL)
+    await expect(page.getByText('You can change this page’s Hindi text only.')).toBeVisible()
+    await expect(titleField(page)).toHaveAttribute('readonly', '')
+    await expect(page.getByRole('button', { name: 'Add a fact' })).toHaveCount(0)
+    await expect(page.getByRole('group', { name: 'Thumbnail' }).getByRole('button')).toHaveCount(0)
+    // Every Hindi box is open: translating is all this user does here.
+    await expect(hindiBox(page, 'Duration')).toBeVisible()
+    await expect(hindiBox(page, 'Eligibility')).toBeVisible()
+
+    await hindiBox(page, 'Summary').fill('अहमदाबाद परिसर में चार वर्ष का कार्यक्रम।')
+    await page.getByRole('list', { name: 'Facts' }).getByLabel('Label · हिन्दी').first().fill('अवधि')
+    await saveButton(page).click()
+    await expect(page.getByText('Saved.')).toBeVisible()
+
+    const [body] = backend.saves
+    expect(body.summaryHi).toBe('अहमदाबाद परिसर में चार वर्ष का कार्यक्रम।')
+    expect(body.facts[0].labelHi).toBe('अवधि')
+    expect(body.summary).toBe(ITEM.summary)
+    expect(body.title).toBe(ITEM.title)
+    expect(body.titleHi).toBe(withHindi.titleHi)
+  })
+
+  test('an English-only editor sees the Hindi read-only', async ({ page }) => {
+    await editorBackend(page, { item: { ...withHindi, can: ENGLISH_ONLY } })
+    await page.goto(URL)
+    await expect(page.getByText('You can change the English only.')).toBeVisible()
+    await expect(titleField(page)).not.toHaveAttribute('readonly', '')
+    await expect(hindiBox(page, 'Title')).toHaveAttribute('readonly', '')
+    // No way to start Hindi that isn't there.
+    await expect(page.getByRole('button', { name: /^हिन्दी for/ })).toHaveCount(0)
+  })
+
+  test('403: the backend’s message shows', async ({ page }) => {
+    const backend = await editorBackend(page, { item: { ...withHindi, can: HINDI_ONLY } })
+    const message =
+      'You can only change the Hindi text of this page. Your role does not include English.'
+    backend.onSave(() => ({
+      status: 403,
+      body: { statusCode: 403, error: 'Forbidden', message },
+    }))
+    await page.goto(URL)
+    await hindiBox(page, 'Summary').fill('सारांश')
+    await saveButton(page).click()
+    await expect(
+      page.getByRole('alert').filter({ hasText: 'The page wasn’t saved' }),
+    ).toContainText(message)
+  })
+
+  test('“Hindi may be out of date” lists the English texts changed since the Hindi', async ({
+    page,
+  }) => {
+    const hindiSavedAt = '2026-12-10T10:00:00.000Z'
+    const now: Item = {
+      ...withHindi,
+      title: 'Bachelor of Design',
+      hindi: {
+        hasTranslation: true,
+        hindiTextUpdatedAt: hindiSavedAt,
+        englishTextUpdatedAt: '2026-12-11T08:00:00.000Z',
+        outOfDate: true,
+      },
+    }
+    const { api } = await editorBackend(page, { item: now })
+    api.on('GET', `${ITEM_PATH}/versions`, () => ({
+      status: 200,
+      body: [
+        { number: 3, source: 'SAVE', title: now.title, createdAt: '2026-12-11T08:00:00.000Z' },
+        { number: 2, source: 'SAVE', title: ITEM.title, createdAt: '2026-12-10T10:00:00.040Z' },
+      ],
+    }))
+    api.on('GET', `${ITEM_PATH}/versions/2`, () => ({
+      status: 200,
+      body: {
+        number: 2,
+        source: 'SAVE',
+        createdAt: hindiSavedAt,
+        changedFromNow: ['title'],
+        item: ITEM,
+      },
+    }))
+    await page.goto(URL)
+    const notice = page.getByRole('alert').filter({ hasText: 'Hindi may be out of date' })
+    await expect(notice).toContainText('Changed since then: Title.')
+  })
+
+  test('English changed and changed back: the notice says the Hindi is likely current', async ({
+    page,
+  }) => {
+    // Seen on the local backend: the flag is a time, so it stays set.
+    const now: Item = {
+      ...withHindi,
+      hindi: {
+        hasTranslation: true,
+        hindiTextUpdatedAt: '2026-12-10T10:00:00.000Z',
+        englishTextUpdatedAt: '2026-12-11T08:00:00.000Z',
+        outOfDate: true,
+      },
+    }
+    const { api } = await editorBackend(page, { item: now })
+    api.on('GET', `${ITEM_PATH}/versions`, () => ({
+      status: 200,
+      body: [
+        { number: 2, source: 'SAVE', title: ITEM.title, createdAt: '2026-12-11T08:00:00.000Z' },
+        {
+          number: 1,
+          source: 'BEFORE_CMS',
+          title: ITEM.title,
+          createdAt: '2026-12-11T07:00:00.000Z',
+        },
+      ],
+    }))
+    api.on('GET', `${ITEM_PATH}/versions/1`, () => ({
+      status: 200,
+      body: {
+        number: 1,
+        source: 'BEFORE_CMS',
+        createdAt: '2026-12-11T07:00:00.000Z',
+        changedFromNow: [],
+        item: withHindi,
+      },
+    }))
+    await page.goto(URL)
+    const notice = page.getByRole('alert').filter({ hasText: 'Hindi may be out of date' })
+    await expect(notice).toContainText('so the Hindi is likely still current')
+    await expect(notice).not.toContainText('Changed since then')
   })
 })

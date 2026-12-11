@@ -9,6 +9,7 @@ import Stack from '@mui/material/Stack'
 import Switch from '@mui/material/Switch'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
+import { HindiText } from '@/components/editor/hindi'
 import { OptionalText } from '@/components/editor/inputs'
 import { MediaField } from '@/components/editor/MediaField'
 import { ErrorNotice, Panel } from '@/components/ui'
@@ -76,6 +77,9 @@ export function TagsPanel({
   )
 }
 
+// §11.4: the SEO texts with Hindi (not the canonical URL).
+type HindiKey = 'metaTitleHi' | 'metaDescriptionHi' | 'keywordsHi' | 'ogTitleHi' | 'ogDescriptionHi'
+
 /**
  * What search engines and link previews show (cms-guide.md §3.7). None means
  * the website uses the title and summary.
@@ -110,16 +114,29 @@ export function SeoPanel({
     key: keyof SeoState,
     label: string,
     extra: { multiline?: boolean; helperText?: string; type?: string } = {},
+    hindi?: HindiKey,
   ) => (
-    <OptionalText
-      label={label}
-      value={seo[key] as string | null}
-      onChange={(value) => set({ [key]: value })}
-      readOnly={readOnly}
-      error={errorFor(`seo.${key}`)}
-      minRows={extra.multiline ? 2 : undefined}
-      {...extra}
-    />
+    <div>
+      <OptionalText
+        label={label}
+        value={seo[key] as string | null}
+        onChange={(value) => set({ [key]: value })}
+        readOnly={readOnly}
+        error={errorFor(`seo.${key}`)}
+        minRows={extra.multiline ? 2 : undefined}
+        {...extra}
+      />
+      {hindi && (
+        <HindiText
+          label={label}
+          value={seo[hindi]}
+          onChange={(value) => set({ [hindi]: value })}
+          error={errorFor(`seo.${hindi}`)}
+          multiline={extra.multiline}
+          minRows={extra.multiline ? 2 : undefined}
+        />
+      )}
+    </div>
   )
   return (
     <Panel
@@ -134,15 +151,15 @@ export function SeoPanel({
     >
       <Stack spacing={2.5}>
         {errorFor('seo') && <FormHelperText error>{errorFor('seo')}</FormHelperText>}
-        {text('metaTitle', 'Meta title')}
-        {text('metaDescription', 'Meta description', { multiline: true })}
-        {text('keywords', 'Keywords', { helperText: 'Separated by commas.' })}
+        {text('metaTitle', 'Meta title', {}, 'metaTitleHi')}
+        {text('metaDescription', 'Meta description', { multiline: true }, 'metaDescriptionHi')}
+        {text('keywords', 'Keywords', { helperText: 'Separated by commas.' }, 'keywordsHi')}
         {text('canonicalUrl', 'Canonical URL', {
           type: 'url',
           helperText: 'Only if another address is the main one for this page.',
         })}
-        {text('ogTitle', 'Link preview title')}
-        {text('ogDescription', 'Link preview description', { multiline: true })}
+        {text('ogTitle', 'Link preview title', {}, 'ogTitleHi')}
+        {text('ogDescription', 'Link preview description', { multiline: true }, 'ogDescriptionHi')}
         <MediaField
           label="Link preview image"
           accept="images"

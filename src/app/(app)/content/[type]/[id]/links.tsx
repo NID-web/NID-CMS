@@ -17,6 +17,7 @@ import {
   RequiredText,
   RowActions,
 } from '@/components/editor/inputs'
+import { HindiText, WithHindi } from '@/components/editor/hindi'
 import { MediaField } from '@/components/editor/MediaField'
 import { Panel } from '@/components/ui'
 import {
@@ -414,20 +415,28 @@ function PeopleLink({
             role="listitem"
             direction={{ xs: 'column', sm: 'row' }}
             spacing={1.5}
-            sx={{ alignItems: { sm: 'center' } }}
+            sx={{ alignItems: { sm: 'flex-start' } }}
           >
-            <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Box sx={{ flex: 1, minWidth: 0, pt: { sm: 1 } }}>
               <LinkedPage item={row.person} />
             </Box>
-            <OptionalText
-              label="Role"
-              size="small"
-              sx={{ flex: 1 }}
-              value={row.roleLabel}
-              onChange={(roleLabel) => set(row.key, { roleLabel })}
-              readOnly={readOnly}
-              error={errorFor(`${path}[${index}]`)}
-            />
+            <WithHindi>
+              <OptionalText
+                label="Role"
+                size="small"
+                value={row.roleLabel}
+                onChange={(roleLabel) => set(row.key, { roleLabel })}
+                readOnly={readOnly}
+                error={errorFor(`${path}[${index}]`)}
+              />
+              <HindiText
+                label="Role"
+                size="small"
+                value={row.roleLabelHi}
+                onChange={(roleLabelHi) => set(row.key, { roleLabelHi })}
+                error={errorFor(`${path}[${index}].roleLabelHi`)}
+              />
+            </WithHindi>
             {!readOnly && (
               <RowActions
                 index={index}
@@ -475,7 +484,7 @@ function PositionsLink({
     <Box>
       <LinkHeading
         def={def}
-        hint="A title such as Director. The same title is shared by everyone who holds it."
+        hint="A title such as Director. The same title, and its Hindi, is shared by everyone who holds it."
       />
       <Stack spacing={1.5} sx={{ mb: 1.5 }} role="list" aria-label={def.label}>
         {rows.length === 0 && (
@@ -491,15 +500,23 @@ function PositionsLink({
             spacing={1.5}
             sx={{ alignItems: { md: 'flex-start' } }}
           >
-            <RequiredText
-              label="Title"
-              size="small"
-              sx={{ flex: 2 }}
-              value={row.title}
-              onChange={(title) => set(row.key, { title })}
-              readOnly={readOnly}
-              error={errorFor(`${path}[${index}].title`) ?? errorFor(`${path}[${index}]`)}
-            />
+            <Box sx={{ flex: 2, minWidth: 0 }}>
+              <RequiredText
+                label="Title"
+                size="small"
+                value={row.title}
+                onChange={(title) => set(row.key, { title })}
+                readOnly={readOnly}
+                error={errorFor(`${path}[${index}].title`) ?? errorFor(`${path}[${index}]`)}
+              />
+              <HindiText
+                label="Title"
+                size="small"
+                value={row.titleHi}
+                onChange={(titleHi) => set(row.key, { titleHi })}
+                error={errorFor(`${path}[${index}].titleHi`)}
+              />
+            </Box>
             <DateTimeInput
               label="From"
               size="small"

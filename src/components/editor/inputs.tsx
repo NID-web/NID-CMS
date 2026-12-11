@@ -3,10 +3,13 @@
 import ArrowDownwardOutlined from '@mui/icons-material/ArrowDownwardOutlined'
 import ArrowUpwardOutlined from '@mui/icons-material/ArrowUpwardOutlined'
 import DeleteOutlineOutlined from '@mui/icons-material/DeleteOutlineOutlined'
+import DragIndicatorOutlined from '@mui/icons-material/DragIndicatorOutlined'
+import Box from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import Stack from '@mui/material/Stack'
 import TextField, { type TextFieldProps } from '@mui/material/TextField'
 import Tooltip from '@mui/material/Tooltip'
+import type { DragEvent } from 'react'
 
 // The editor's plain inputs. Each keeps the value it was given until someone
 // types in it, so a page saved without changes sends back exactly what it
@@ -165,4 +168,29 @@ export function moved<T>(list: readonly T[], from: number, to: number): T[] {
   const [row] = next.splice(from, 1)
   next.splice(to, 0, row)
   return next
+}
+
+/** The grip a row is dragged by (useDragSort); the buttons beside it do the same by keyboard. */
+export function DragHandle({
+  name,
+  ...props
+}: {
+  /** What the row is: "section 2". */
+  name: string
+  draggable: boolean
+  onDragStart: (e: DragEvent<HTMLElement>) => void
+  onDragEnd: () => void
+}) {
+  return (
+    <Tooltip title="Drag to move">
+      <Box
+        {...props}
+        component="span"
+        aria-label={`Drag ${name}`}
+        sx={{ display: 'inline-flex', cursor: 'grab', color: 'text.secondary', p: 0.5 }}
+      >
+        <DragIndicatorOutlined fontSize="small" />
+      </Box>
+    </Tooltip>
+  )
 }

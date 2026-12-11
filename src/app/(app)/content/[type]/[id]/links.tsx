@@ -107,7 +107,7 @@ function LinkHeading({ def, hint }: { def: LinkDefinition; hint?: string }) {
 }
 
 /** A linked page by its title, with a warning when it isn't on the website. */
-function LinkedPage({ item }: { item: ItemRef }) {
+export function LinkedPage({ item }: { item: ItemRef }) {
   const warning = linkWarning(item)
   return (
     <Box sx={{ minWidth: 0 }}>
@@ -282,7 +282,7 @@ function EditableLink({
 }
 
 /** Adds one page at a time; the picker starts empty again after each. */
-function AddPage({
+export function AddPage({
   type,
   label,
   exclude,

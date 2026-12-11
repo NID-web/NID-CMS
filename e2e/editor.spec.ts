@@ -1,70 +1,10 @@
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
-import type { components } from '../src/lib/api/schema'
-import { chooseFile, mediaBackend } from './media-mock'
-import { NEWS_EDITOR, SUPER_ADMIN } from './mock-api'
+import { chooseFile } from './media-mock'
+import { CAN, editorBackend, ITEM, ITEM_PATH, URL, type Item } from './editor-mock'
+import { NEWS_EDITOR } from './mock-api'
 
 // The item editor (cms-guide.md §7) on a real programme page from the local
 // backend (src/test/fixtures/content), against a scripted backend.
-
-type Schemas = components['schemas']
-type Item = Schemas['CmsContentItemDto']
-type SaveBody = Schemas['SaveCmsContentItemDto']
-
-const fixture = <T>(name: string): T =>
-  JSON.parse(readFileSync(join(process.cwd(), 'src/test/fixtures/content', name), 'utf8')) as T
-
-const ITEM = fixture<Item>('item-programme-bachelor-of-design.json')
-const FORM = fixture<Schemas['ContentFormDto']>('form-programme.json')
-const TAGS = fixture<Schemas['CmsTagGroupDto'][]>('tags.json')
-const URL = `/content/programme/${ITEM.id}`
-const ITEM_PATH = `/api/backend/cms/content-items/${ITEM.id}`
-
-const CAN: Schemas['ContentCanDto'] = {
-  create: true,
-  edit: true,
-  editHindi: true,
-  delete: true,
-  approve: true,
-  approveHindi: true,
-  publishDirectly: true,
-}
-
-async function editorBackend(page: Page, options: { item?: Item; me?: typeof SUPER_ADMIN } = {}) {
-  const media = await mediaBackend(page, options.me ?? SUPER_ADMIN)
-  const { api } = media
-  let item = options.item ?? ITEM
-  const saves: SaveBody[] = []
-  api.on('GET', '/api/backend/cms/content-types', () => ({
-    status: 200,
-    body: [{ key: 'programme', displayName: 'Programme', itemCount: 3, can: CAN }],
-  }))
-  api.on('GET', ITEM_PATH, () => ({ status: 200, body: item }))
-  api.on('GET', '/api/backend/cms/content-types/programme/form', () => ({
-    status: 200,
-    body: FORM,
-  }))
-  api.on('GET', '/api/backend/cms/tags', () => ({ status: 200, body: TAGS }))
-  api.on('GET', '/api/backend/cms/departments', () => ({
-    status: 200,
-    body: [{ id: 1, key: 'web', name: 'Web', isActive: true, orderIndex: 1, itemCount: 600 }],
-  }))
-  return {
-    ...media,
-    saves,
-    /** What the next GET of the page returns (someone else saved it). */
-    setItem(next: Item) {
-      item = next
-    },
-    onSave(reply: (body: SaveBody) => { status: number; body?: unknown }) {
-      api.on('PUT', ITEM_PATH, ({ body }) => {
-        saves.push(body as SaveBody)
-        return reply(body as SaveBody)
-      })
-    },
-  }
-}
 
 const saveButton = (page: Page) => page.getByRole('button', { name: 'Save', exact: true })
 const titleField = (page: Page) => page.getByRole('textbox', { name: 'Title', exact: true })
@@ -95,7 +35,7 @@ test('Save waits for a change, sends the whole page, and starts again from what 
   const [body] = backend.saves
   expect(body.title).toBe('Bachelor of Design')
   expect(body.expectedUpdatedAt).toBe(ITEM.updatedAt)
-  // Everything else as loaded: the parts this screen doesn't edit yet too.
+  // Everything else as loaded.
   expect(body.sections).toHaveLength(ITEM.sections.length)
   expect(body.hero).toEqual({ mediaIds: ITEM.hero?.media.map((m) => m.id) })
   expect(body.facts.map((f) => f.value)).toEqual(ITEM.facts.map((f) => f.value))
@@ -190,8 +130,14 @@ test('400: each message goes to its field, the rest are listed on top', async ({
   await saveButton(page).click()
 
   const top = page.getByRole('alert').filter({ hasText: 'The page wasn’t saved' })
-  await expect(top).toContainText('sections[0].blocks[0].text is required')
+  await expect(top).toContainText('Check the fields marked below')
   await expect(top).not.toContainText('fields.duration')
+  // A section's message goes to its block, like any field's.
+  const firstBlock = page
+    .getByRole('list', { name: 'Blocks of section 1' })
+    .getByRole('listitem')
+    .first()
+  await expect(firstBlock.getByText('Required')).toBeVisible()
   await expect(page.getByText('Must be text of at most 100 characters')).toBeVisible()
   await expect(page.getByText('Item 13 not found')).toBeVisible()
   const facts = page.getByRole('list', { name: 'Facts' }).getByRole('listitem')

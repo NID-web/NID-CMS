@@ -22,6 +22,7 @@ export function ContentPicker({
   required = false,
   error,
   size,
+  readOnly = false,
 }: {
   type: string | undefined
   label: string
@@ -31,6 +32,7 @@ export function ContentPicker({
   required?: boolean
   error?: string
   size?: 'small' | 'medium'
+  readOnly?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
@@ -58,6 +60,7 @@ export function ContentPicker({
       loading={picker.isFetching}
       noOptionsText={picker.isError ? 'Could not search. Try again.' : 'No pages found'}
       size={size}
+      readOnly={readOnly}
       renderInput={(params) => (
         <TextField
           {...params}

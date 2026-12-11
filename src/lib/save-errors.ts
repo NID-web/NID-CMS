@@ -5,6 +5,7 @@
 
 import { formatDateTime } from '@/lib/dates'
 import { fieldNames, type EditorState, type FormDefinition } from '@/lib/content-form'
+import { checkSections, sectionPaths, type SectionState } from '@/lib/sections'
 
 /** Messages by path ("title", "fields.body", "facts[0].label"), and the ones with no field. */
 export interface SaveErrors {
@@ -96,6 +97,7 @@ export function shownPaths(state: EditorState, form: FormDefinition): string[] {
     'seo',
     ...fieldNames(form).map((name) => `fields.${name}`),
     ...Object.keys(state.links).map((name) => `links.${name}`),
+    ...sectionPaths(state.sections),
   ]
   for (const [name, link] of Object.entries(state.links)) {
     if (link.kind === 'people') {
@@ -197,6 +199,8 @@ const COLOUR = /^#[0-9A-Fa-f]{6}$/
 export function checkEditorState(
   state: EditorState,
   form: FormDefinition,
+  /** The sections as loaded: the arrow rule spares labels loaded that way. */
+  loadedSections: readonly SectionState[] = [],
   allPaths = shownPaths(state, form),
 ): SaveErrors {
   const messages: string[] = []
@@ -251,6 +255,7 @@ export function checkEditorState(
   if (state.seo?.canonicalUrl && !URL_PATTERN.test(state.seo.canonicalUrl)) {
     messages.push('seo.canonicalUrl must start with http:// or https://')
   }
+  messages.push(...checkSections(state.sections, loadedSections))
   return placeErrors(messages, allPaths)
 }
 

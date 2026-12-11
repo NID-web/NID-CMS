@@ -32,7 +32,6 @@
   },
   "hero": {
     "mode": "STATIC",
-    "rotationIntervalMs": null,
     "media": [
       {
         "id": "cmu8oqlvv0000b68h1od8v50s",
@@ -167,7 +166,7 @@
   },
   "sections": [
     {
-      "id": 579,
+      "id": 1141,
       "sectionType": "SPECIFIC",
       "title": "About",
       "titleHi": null,
@@ -175,7 +174,7 @@
       "isEnabled": true,
       "blocks": [
         {
-          "id": 1519,
+          "id": 3141,
           "blockType": "TEXT",
           "orderIndex": 1,
           "text": "NID's four-year B.Des. programme operates exclusively at the Ahmedabad campus, across four faculty areas: Industrial Design, Communication Design, Textile/Apparel/Lifestyle & Accessory Design, and Ceramic & Glass Design. The curriculum emphasises creative innovation and quality through experiential learning, student-centred approaches, and interdisciplinary knowledge. Students develop problem-solving capabilities while understanding a user-based and culture-centric approach to design, balancing technical fundamentals with real-world application to benefit users, society, and industry.",
@@ -185,7 +184,7 @@
           "url": null
         },
         {
-          "id": 1520,
+          "id": 3142,
           "blockType": "TEXT",
           "orderIndex": 2,
           "text": "Admissions occur via the Design Aptitude Test (DAT), across two stages, at <strong>admissions.nid.edu</strong>.",
@@ -195,7 +194,7 @@
           "url": null
         },
         {
-          "id": 1521,
+          "id": 3143,
           "blockType": "IMAGE",
           "orderIndex": 3,
           "text": null,
@@ -218,7 +217,7 @@
       "structured": null
     },
     {
-      "id": 580,
+      "id": 1142,
       "sectionType": "STRUCTURED",
       "title": "Faculties & Disciplines",
       "titleHi": null,
@@ -311,7 +310,7 @@
       }
     },
     {
-      "id": 581,
+      "id": 1143,
       "sectionType": "SPECIFIC",
       "title": "Apply",
       "titleHi": "आवेदन कैसे करें",
@@ -319,7 +318,7 @@
       "isEnabled": true,
       "blocks": [
         {
-          "id": 1522,
+          "id": 3144,
           "blockType": "TEXT",
           "orderIndex": 1,
           "text": "Admission to all programmes at NID is on the basis of the candidates' performance in two stages of the Design Aptitude Test (DAT). The objective of these exams is to assess the knowledge, skills and behavioural qualities of candidates. Please access admissions.nid.edu to apply online.",
@@ -329,7 +328,7 @@
           "url": null
         },
         {
-          "id": 1523,
+          "id": 3145,
           "blockType": "LINK",
           "orderIndex": 2,
           "text": "Apply",
@@ -344,14 +343,14 @@
   ],
   "facts": [
     {
-      "id": 36,
+      "id": 220,
       "label": "Duration",
       "labelHi": null,
       "value": "Content need to be provided or added by NID",
       "valueHi": null
     },
     {
-      "id": 37,
+      "id": 221,
       "label": "Campus",
       "labelHi": null,
       "value": "Ahmedabad",
@@ -378,14 +377,17 @@
   },
   "hindi": {
     "hasTranslation": true,
-    "englishTextUpdatedAt": null,
-    "hindiTextUpdatedAt": "2026-12-10T17:55:11.996Z",
+    "englishTextUpdatedAt": "2026-12-11T05:53:35.320Z",
+    "hindiTextUpdatedAt": "2026-12-11T06:28:02.742Z",
     "outOfDate": false
   },
   "createdAt": "2026-09-04T07:56:58.580Z",
   "createdBy": null,
-  "updatedAt": "2026-12-10T17:55:12.015Z",
-  "updatedBy": null,
+  "updatedAt": "2026-12-11T06:28:02.742Z",
+  "updatedBy": {
+    "id": 400,
+    "name": "Hindi Test"
+  },
   "pendingChange": null,
   "lastRejection": null,
   "can": {

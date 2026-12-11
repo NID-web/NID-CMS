@@ -9,7 +9,6 @@ import MenuItem from '@mui/material/MenuItem'
 import Stack from '@mui/material/Stack'
 import Switch from '@mui/material/Switch'
 import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
 import { useQueryClient } from '@tanstack/react-query'
 import NextLink from 'next/link'
 import { useMemo, useState } from 'react'
@@ -19,7 +18,7 @@ import { HindiProvider, HindiText } from '@/components/editor/hindi'
 import { DateTimeInput, IntegerInput, OptionalText, RequiredText } from '@/components/editor/inputs'
 import { MediaField } from '@/components/editor/MediaField'
 import { useLeaveGuard } from '@/components/editor/useLeaveGuard'
-import { Notice, PageHeader, Panel } from '@/components/ui'
+import { ConfirmDialog, Notice, PageHeader, Panel } from '@/components/ui'
 import { can } from '@/lib/access'
 import { ApiError, cms } from '@/lib/api/client'
 import { CONTENT_ITEMS_KEY, CONTENT_TYPES_KEY } from '@/lib/api/query-keys'
@@ -46,11 +45,14 @@ import {
   shownPaths,
   type SaveErrors,
 } from '@/lib/save-errors'
+import { sectionWarnings } from '@/lib/sections'
 import { useDepartments } from '../../../departments/queries'
 import { ContentStatusChip } from '../../status-chip'
+import { HeroPanel } from './hero'
 import { HindiOutOfDate } from './hindi-notice'
 import { LinksPanel } from './links'
 import { ContactsPanel, FactsPanel } from './lists'
+import { SectionsPanel } from './sections'
 import { SeoPanel, TagsPanel } from './tags-seo'
 import { TypeFieldsPanel } from './type-fields'
 
@@ -78,6 +80,8 @@ export function ItemEditor({
   const [errors, setErrors] = useState<SaveErrors>(NO_ERRORS)
   const [conflict, setConflict] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  // The editor rules' questions before a save (lib/sections.ts), while asked.
+  const [asking, setAsking] = useState<string[] | null>(null)
 
   // §6 `can`, for display only: the backend checks the save (CLAUDE.md).
   // §11.1 point 4: `edit` is the English and the page itself (structure,
@@ -86,6 +90,10 @@ export function ItemEditor({
   const hindiReadOnly = !item.can.editHindi
   const canSave = !readOnly || !hindiReadOnly
   const changed = useMemo(() => isChanged(state, initial), [state, initial])
+  const warnings = useMemo(
+    () => sectionWarnings(state.sections, initial.sections, item.slug),
+    [state.sections, initial.sections, item.slug],
+  )
   const leaveDialog = useLeaveGuard(changed && !saving)
 
   // cms-permissions.md §5 rule 2: moving a page to another department needs
@@ -102,14 +110,22 @@ export function ItemEditor({
     return messages?.length ? messages.map(fieldMessage).join(' ') : undefined
   }
 
-  async function save() {
+  async function save(confirmed = false) {
     setConflict(null)
-    const checked = checkEditorState(state, form)
+    const checked = checkEditorState(state, form, initial.sections)
     setErrors(checked)
     if (hasErrors(checked)) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
+    // The rules the backend doesn't check (docs/PHASE2-NOTES.md §4 item 22)
+    // are asked about, not enforced: the editor may know better.
+    const questions = [...new Set(warnings.filter((w) => w.confirm).map((w) => w.message))]
+    if (!confirmed && questions.length) {
+      setAsking(questions)
+      return
+    }
+    setAsking(null)
     setSaving(true)
     try {
       const { data, error, response } = await cms.PUT('/cms/content-items/{id}', {
@@ -185,7 +201,12 @@ export function ItemEditor({
               Back to the list
             </Button>
             {canSave && (
-              <Button variant="contained" onClick={save} disabled={!changed} loading={saving}>
+              <Button
+                variant="contained"
+                onClick={() => save()}
+                disabled={!changed}
+                loading={saving}
+              >
                 Save
               </Button>
             )}
@@ -395,12 +416,22 @@ export function ItemEditor({
           errorFor={errorFor}
         />
 
-        <Panel title="Hero and sections">
-          <Typography color="text.secondary">
-            {describeLayout(item)} They are edited in the next step of the CMS; saving keeps them as
-            they are.
-          </Typography>
-        </Panel>
+        <HeroPanel
+          hero={state.hero}
+          loadedMode={item.hero?.mode ?? null}
+          onChange={(hero) => update({ hero })}
+          readOnly={readOnly}
+          error={errorFor('hero')}
+        />
+        <SectionsPanel
+          sections={state.sections}
+          slug={item.slug}
+          onChange={(sections) => update({ sections })}
+          readOnly={readOnly}
+          errorFor={errorFor}
+          errorPaths={errors.byPath}
+          warnings={warnings}
+        />
 
         <FactsPanel
           facts={state.facts}
@@ -429,17 +460,19 @@ export function ItemEditor({
       </HindiProvider>
 
       {leaveDialog}
+      <ConfirmDialog
+        open={asking !== null}
+        title="Save anyway?"
+        confirmLabel="Save anyway"
+        onConfirm={() => void save(true)}
+        onClose={() => setAsking(null)}
+      >
+        <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
+          {asking?.map((m) => (
+            <li key={m}>{m}</li>
+          ))}
+        </Box>
+      </ConfirmDialog>
     </>
   )
-}
-
-function describeLayout(item: Item): string {
-  const hero = !item.hero
-    ? 'No hero'
-    : item.hero.media.length === 1
-      ? 'A hero banner'
-      : `A hero slider of ${item.hero.media.length}`
-  const count = item.sections.length
-  const sections = count === 0 ? 'no sections' : count === 1 ? '1 section' : `${count} sections`
-  return `${hero} and ${sections}.`
 }

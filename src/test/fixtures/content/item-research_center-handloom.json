@@ -32,7 +32,6 @@
   },
   "hero": {
     "mode": "STATIC",
-    "rotationIntervalMs": null,
     "media": [
       {
         "id": "cmu8ns5y500007d8h0ok48byd",

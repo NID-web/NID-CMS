@@ -10,6 +10,14 @@
 // null stays null) and the conversion only renames and turns objects into ids.
 
 import type { components } from '@/lib/api/schema'
+import { keyed, type Keyed } from '@/lib/keys'
+import {
+  heroBody,
+  sectionBody,
+  toHeroState,
+  toSectionState,
+  type SectionState,
+} from '@/lib/sections'
 
 type Schemas = components['schemas']
 export type Item = Schemas['CmsContentItemDto']
@@ -45,8 +53,7 @@ interface ScheduleRow {
   endDate: string | null
 }
 
-/** Rows of a list carry a key of the form's own, never a backend id (§7.2). */
-export type Keyed<T> = T & { key: string }
+export { newKey, type Keyed } from '@/lib/keys'
 
 export type PersonLink = Keyed<{
   person: ItemRef
@@ -126,16 +133,10 @@ export interface EditorState {
   contacts: ContactRow[]
   tags: Tag[]
   seo: SeoState | null
-  // Edited in prompt 10; until then sent back exactly as loaded.
-  hero: Item['hero']
-  sections: Item['sections']
+  /** The hero's files in display order; empty = no hero (lib/sections.ts). */
+  hero: MediaRef[]
+  sections: SectionState[]
 }
-
-let lastKey = 0
-/** A key for a new row, unique in this browser tab. */
-export const newKey = () => `k${++lastKey}`
-
-const keyed = <T extends object>(row: T): Keyed<T> => ({ ...row, key: newKey() })
 
 /** The page as the form holds it. */
 export function toEditorState(item: Item, form: FormDefinition): EditorState {
@@ -172,8 +173,8 @@ export function toEditorState(item: Item, form: FormDefinition): EditorState {
     ),
     tags: item.tags,
     seo: item.seo ? toSeoState(item.seo) : null,
-    hero: item.hero ?? null,
-    sections: item.sections,
+    hero: toHeroState(item.hero),
+    sections: item.sections.map(toSectionState),
   }
 }
 
@@ -296,7 +297,7 @@ export function toSaveBody(state: EditorState, form: FormDefinition, loaded: Ite
     thumbnailMediaId: state.thumbnail?.id ?? null,
     // Files only: how a slider moves is the website's (backend 1de1b77 drops
     // rotationIntervalMs and answers 400 to it; the GET's `mode` is read-only).
-    hero: state.hero ? { mediaIds: state.hero.media.map((m) => m.id) } : null,
+    hero: heroBody(state.hero),
     fields: form.hasFields ? state.fields : null,
     links: Object.fromEntries(
       Object.entries(state.links).map(([name, link]) => [name, linkBody(link)]),
@@ -351,47 +352,6 @@ function linkBody(link: LinkValue): unknown {
       return link.media?.id ?? null
   }
 }
-
-type Section = Item['sections'][number]
-type SaveSection = SaveBody['sections'][number]
-
-function sectionBody(section: Section): SaveSection {
-  const base = {
-    sectionType: section.sectionType,
-    title: section.title ?? null,
-    titleHi: section.titleHi ?? null,
-    isEnabled: section.isEnabled,
-  }
-  if (section.sectionType === 'STRUCTURED' && section.structured) {
-    const s = section.structured
-    return {
-      ...base,
-      structured: {
-        contentTypeKey: s.contentType.key,
-        mode: s.mode,
-        ...(s.mode === 'CURATED'
-          ? { itemIds: s.items.map((i) => i.id) }
-          : { filter: s.filter ?? null, sort: (s.sort ?? null) as SaveStructuredSort }),
-        resultLimit: s.resultLimit ?? null,
-      },
-    }
-  }
-  return {
-    ...base,
-    blocks: section.blocks.map((b) => ({
-      blockType: b.blockType,
-      text: b.text ?? null,
-      // §11.4: only TEXT text and LINK labels have Hindi.
-      ...((b.blockType === 'TEXT' || b.blockType === 'LINK') && { textHi: b.textHi ?? null }),
-      mediaId: b.media?.id ?? null,
-      itemId: b.item?.id ?? null,
-      url: b.url ?? null,
-    })),
-  }
-}
-
-// The GET gives `sort` as a string; the PUT takes one of the list sorts.
-type SaveStructuredSort = NonNullable<SaveSection['structured']>['sort']
 
 function seoBody(seo: SeoState): NonNullable<SaveBody['seo']> {
   const { ogImage, ...rest } = seo

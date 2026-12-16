@@ -205,11 +205,14 @@ const PORTRAIT_PAGES = new Set(['directors-message', 'president-of-india'])
 
 export type ImageField = 'thumbnail' | 'hero' | 'imageBlock'
 
-/** What a media field offers for the position: the slot's shapes, or why there is none. */
-export type SlotChoice = { slot: ImageSlot } | { note: string }
+/**
+ * What a media field offers for the position: the slot's shapes (with a note
+ * on when the website shows it), or why there is none.
+ */
+export type SlotChoice = { slot: ImageSlot; note?: string } | { note: string }
 
-export const HERO_NOT_SHOWN_PERSON =
-  'The website doesn’t show this. A person’s photo is the Thumbnail.'
+export const HERO_PERSON =
+  'Shown at the top of a faculty member’s own page. Other people have no page of their own, so theirs isn’t shown. The round photo is the Thumbnail.'
 export const HERO_NOT_SHOWN_DIRECTOR =
   'The website doesn’t show this. The Director’s photo is the Thumbnail of the Director’s page.'
 
@@ -221,9 +224,9 @@ export function slotFor(field: ImageField, typeKey: string, slug: string): SlotC
     case 'thumbnail':
       return { slot: typeKey === 'person' || PORTRAIT_PAGES.has(slug) ? PORTRAIT : THUMBNAIL }
     case 'hero':
-      // lib/content/getFaculty.ts: "No banner: no person record has a usable
-      // landscape hero (§83)", hero: [].
-      if (typeKey === 'person') return { note: HERO_NOT_SHOWN_PERSON }
+      // lib/content/getFaculty.ts getFacultyMember, drawn by PageHero
+      // (STAGE-0-NOTES §198). Only the faculty list's people have a page.
+      if (typeKey === 'person') return { slot: HERO, note: HERO_PERSON }
       // app/[locale]/about/directors-message/page.tsx: "no hero, no key-info
       // rail, no pattern tiles". The Director's photo is the person record's
       // (the "Director" section's CONTENT_REFERENCE, page-config.ts).

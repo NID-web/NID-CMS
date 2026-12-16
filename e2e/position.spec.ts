@@ -163,7 +163,7 @@ test('keyboard only: open, move 1% and 10%, save', async ({ page }) => {
   expect(backend.patches).toEqual([{ id: 'img-1', body: { focalX: 0.62, focalY: 0.5 } }])
 })
 
-test('a person’s thumbnail is a portrait circle, and their hero says the website doesn’t show it', async ({
+test('a person’s thumbnail is a portrait circle, and their hero can be positioned too', async ({
   page,
 }) => {
   const person = fixture<Item>('item-person-yaatra-khan.json')
@@ -173,12 +173,10 @@ test('a person’s thumbnail is a portrait circle, and their hero says the websi
   })
   backend.addMedia(portrait)
   await page.goto(editorUrl(person))
-  await expect(
-    page.getByText('The website doesn’t show this. A person’s photo is the Thumbnail.'),
-  ).toBeVisible()
+  await expect(page.getByText(/^Shown at the top of a faculty member’s own page\./)).toBeVisible()
   await expect(
     page.getByRole('list', { name: 'Hero files' }).getByRole('button', { name: 'Adjust position' }),
-  ).toHaveCount(0)
+  ).toBeVisible()
 
   await thumbnail(page).getByRole('button', { name: 'Adjust position' }).click()
   await expect(frame(page)).toHaveAccessibleName(/^Portrait frame/)

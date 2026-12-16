@@ -8,6 +8,7 @@ import {
   mediaTypeOf,
   parseMediaState,
   toMediaQuery,
+  usageSummary,
 } from './media'
 
 describe('mediaTypeOf', () => {
@@ -75,6 +76,30 @@ describe('the library’s URL state', () => {
       type: 'IMAGE',
       page: 2,
       limit: 24,
+    })
+  })
+})
+
+describe('usageSummary', () => {
+  const use = (contentItemId: number, title: string) => ({ contentItemId, title })
+
+  it('counts pages, not uses, and names them', () => {
+    expect(usageSummary([])).toEqual({ line: 'Not used on any page yet.', names: null })
+    expect(usageSummary([use(1, 'Home'), use(1, 'Home')])).toEqual({
+      line: 'Used on 1 page. It will change.',
+      names: 'Home.',
+    })
+    expect(usageSummary([use(1, 'Home'), use(2, 'About'), use(3, 'Campuses')])).toEqual({
+      line: 'Used on 3 pages. They will all change.',
+      names: 'Home, About and Campuses.',
+    })
+  })
+
+  it('names up to 5, then “and N more”', () => {
+    const many = Array.from({ length: 8 }, (_, i) => use(i, `Page ${i + 1}`))
+    expect(usageSummary(many)).toEqual({
+      line: 'Used on 8 pages. They will all change.',
+      names: 'Page 1, Page 2, Page 3, Page 4, Page 5 and 3 more.',
     })
   })
 })

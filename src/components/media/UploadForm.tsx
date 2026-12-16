@@ -24,21 +24,27 @@ import {
   type MediaAccept,
   type MediaFields,
 } from '@/lib/media'
-import { INITIAL_UPLOAD, uploadBody, uploadReducer } from '@/lib/upload-flow'
+import { canCrop, type CropShape } from '@/lib/crop'
+import { INITIAL_UPLOAD, uploadBlocked, uploadBody, uploadReducer } from '@/lib/upload-flow'
 import { useInvalidateMedia } from '@/app/(app)/media/queries'
+import { CropStep } from './CropStep'
 
 /**
  * Uploads one file to the library (media-storage-implementation.md §7): drop
- * or pick it, fill in its details, watch it go. `accept` narrows what a media
- * field can take; null takes everything the library does.
+ * or pick it, crop it if it's a photo (optional), fill in its details, watch
+ * it go. `accept` narrows what a media field can take; null takes everything
+ * the library does.
  */
 export function UploadForm({
   accept,
+  cropShape = 'free',
   onUploaded,
   onCancel,
   onBusyChange,
 }: {
   accept: MediaAccept | null
+  /** The shape the crop starts in: Square for a person's thumbnail. */
+  cropShape?: CropShape
   onUploaded: (media: Media) => void
   onCancel: () => void
   /** True while a file is on its way up, so a dialog around it can refuse to close. */
@@ -104,7 +110,20 @@ export function UploadForm({
     )
   }
 
+  if (state.step === 'cropping') {
+    return (
+      <CropStep
+        file={state.original}
+        initialShape={cropShape}
+        previous={state.crop}
+        onCrop={(file, crop) => dispatch({ kind: 'cropped', file, crop })}
+        onWholePhoto={() => dispatch({ kind: 'wholePhoto' })}
+      />
+    )
+  }
+
   const { type, fields, errors } = state
+  const blocked = uploadBlocked(state)
   const edit = (field: keyof MediaFields) => (event: React.ChangeEvent<HTMLInputElement>) =>
     dispatch({ kind: 'edit', field, value: event.target.value })
 
@@ -123,6 +142,7 @@ export function UploadForm({
             {state.failure}
           </Notice>
         )}
+        {blocked && <Notice severity="warning">{blocked}</Notice>}
 
         <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
           {preview && (
@@ -139,12 +159,20 @@ export function UploadForm({
             </Typography>
             <Typography variant="body2" color="text.secondary">
               {TYPE_LABEL[type]} · {formatBytes(state.file.size)}
+              {state.crop && ' · cropped'}
             </Typography>
           </Box>
           {!uploading && (
-            <ChooseButton accept={accept} onFile={choose} variant="text">
-              Choose another file
-            </ChooseButton>
+            <Stack spacing={0.5} sx={{ alignItems: 'flex-end', flexShrink: 0 }}>
+              {canCrop(state.original) && (
+                <Button variant="outlined" onClick={() => dispatch({ kind: 'startCrop' })}>
+                  {state.crop ? 'Change the crop' : 'Crop'}
+                </Button>
+              )}
+              <ChooseButton accept={accept} onFile={choose} variant="text">
+                Choose another file
+              </ChooseButton>
+            </Stack>
           )}
         </Stack>
 
@@ -205,7 +233,12 @@ export function UploadForm({
           <Button onClick={uploading ? () => abortRef.current?.abort() : onCancel}>
             {uploading ? 'Stop upload' : 'Cancel'}
           </Button>
-          <Button type="submit" variant="contained" loading={uploading}>
+          <Button
+            type="submit"
+            variant="contained"
+            loading={uploading}
+            disabled={!!blocked && !uploading}
+          >
             Upload
           </Button>
         </Stack>

@@ -391,3 +391,37 @@ export function isChanged(state: EditorState, initial: EditorState): boolean {
 
 const withoutKeys = (state: EditorState) =>
   JSON.stringify(state, (name, value: unknown) => (name === 'key' ? undefined : value))
+
+/**
+ * The form with every reference to file `mediaId` given a new position, after
+ * PATCH /cms/media/:id saved it (media-storage-implementation.md §7). The
+ * position belongs to the file, not the page, so the editor applies this to
+ * both the form and the page as loaded: the thumbnails show the new crop, and
+ * the page's own unsaved changes (or lack of them) stay as they were.
+ * Unchanged parts keep their identity.
+ */
+export function withMediaFocal<T>(value: T, mediaId: string, focal: MediaRef['focal']): T {
+  if (Array.isArray(value)) {
+    let changed = false
+    const next = value.map((v: unknown) => {
+      const out = withMediaFocal(v, mediaId, focal)
+      if (out !== v) changed = true
+      return out
+    })
+    return (changed ? next : value) as T
+  }
+  if (!value || typeof value !== 'object') return value
+  const record = value as Record<string, unknown>
+  // A MediaRefDto: an id, a url and a MIME type.
+  if (record.id === mediaId && typeof record.url === 'string' && 'mimeType' in record) {
+    return { ...record, focal } as T
+  }
+  let changed = false
+  const next: Record<string, unknown> = {}
+  for (const [name, v] of Object.entries(record)) {
+    const out = withMediaFocal(v, mediaId, focal)
+    if (out !== v) changed = true
+    next[name] = out
+  }
+  return (changed ? next : value) as T
+}

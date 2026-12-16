@@ -17,12 +17,14 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { useState } from 'react'
 import { MediaThumb } from '@/components/media/MediaThumb'
+import { AdjustPositionButton } from '@/components/media/PositionDialog'
 import { Can, useMe } from '@/components/session'
 import { ConfirmDialog, ErrorNotice, Loading, Notice } from '@/components/ui'
 import { can } from '@/lib/access'
 import { ApiError } from '@/lib/api/client'
 import { STATUS_LABEL, type ContentStatus } from '@/lib/content-list'
 import { formatDateTime } from '@/lib/dates'
+import { CENTRE, describeFocal, LIBRARY_SLOT } from '@/lib/image-frames'
 import {
   ALT_TEXT_HELP,
   ALT_TEXT_VIDEO_HELP,
@@ -89,15 +91,12 @@ function Details({ media, onDeleted }: { media: MediaDetail; onDeleted: () => vo
   const me = useMe()
   const canEdit = can(me, 'media.upload')
   const [fields, setFields] = useState<MediaFields>(() => fieldsOf(media))
-  const [focal, setFocal] = useState(media.focal ?? null)
   const [errors, setErrors] = useState<MediaFieldErrors>({})
   const update = useUpdateMedia(media.id)
   const [deleting, setDeleting] = useState(false)
 
   const changes = changedFields(media, fields)
-  const focalChanged =
-    focal !== null && (focal.x !== (media.focal?.x ?? 0.5) || focal.y !== (media.focal?.y ?? 0.5))
-  const dirty = Object.keys(changes).length > 0 || focalChanged
+  const dirty = Object.keys(changes).length > 0
 
   const edit = (field: keyof MediaFields) => (event: React.ChangeEvent<HTMLInputElement>) => {
     const next = { ...fields, [field]: event.target.value }
@@ -110,25 +109,17 @@ function Details({ media, onDeleted }: { media: MediaDetail; onDeleted: () => vo
     const found = checkMediaFields(media.mediaType, fields)
     setErrors(found)
     if (Object.keys(found).length || !dirty) return
-    update.mutate(
-      { ...changes, ...(focalChanged && focal && { focalX: focal.x, focalY: focal.y }) },
-      {
-        onSuccess: (saved) => {
-          setFields(fieldsOf(saved))
-          setFocal(saved.focal ?? null)
-          notify('Details saved.', 'success')
-        },
+    update.mutate(changes, {
+      onSuccess: (saved) => {
+        setFields(fieldsOf(saved))
+        notify('Details saved.', 'success')
       },
-    )
+    })
   }
 
   return (
     <Stack spacing={2}>
-      <Preview
-        media={media}
-        focal={focal}
-        onFocal={canEdit && media.mediaType === 'IMAGE' ? setFocal : undefined}
-      />
+      <Preview media={media} canEdit={canEdit} />
 
       <Box
         component="dl"
@@ -239,7 +230,6 @@ function Details({ media, onDeleted }: { media: MediaDetail; onDeleted: () => vo
                 <Button
                   onClick={() => {
                     setFields(fieldsOf(media))
-                    setFocal(media.focal ?? null)
                     setErrors({})
                   }}
                   disabled={update.isPending}
@@ -293,19 +283,12 @@ function Details({ media, onDeleted }: { media: MediaDetail; onDeleted: () => vo
 }
 
 /**
- * The file itself. For an image the editor can click the main subject to set
- * the focal point the website crops around (media-storage-implementation.md
- * §2, default centre).
+ * The file itself. For an image, its position: which part the website shows
+ * when it crops the photo to a slot (media-storage-implementation.md §2,
+ * default centre), set in the same popup as the page editor's. It saves on
+ * its own, apart from the details below.
  */
-function Preview({
-  media,
-  focal,
-  onFocal,
-}: {
-  media: MediaDetail
-  focal: { x: number; y: number } | null
-  onFocal?: (focal: { x: number; y: number }) => void
-}) {
+function Preview({ media, canEdit }: { media: MediaDetail; canEdit: boolean }) {
   if (media.mediaType === 'VIDEO') {
     return (
       <Box
@@ -318,62 +301,26 @@ function Preview({
     )
   }
   if (media.mediaType === 'DOCUMENT') return <MediaThumb media={media} size={120} />
-  const point = focal ?? { x: 0.5, y: 0.5 }
   return (
     <Box>
-      <Box
-        sx={{
-          position: 'relative',
-          lineHeight: 0,
-          bgcolor: 'grey.100',
-          cursor: onFocal ? 'crosshair' : 'default',
-        }}
-      >
+      <Box sx={{ lineHeight: 0, bgcolor: 'grey.100' }}>
         <Box
           component="img"
           src={media.url}
           alt={media.altText ?? ''}
-          onClick={
-            onFocal &&
-            ((event: React.MouseEvent<HTMLImageElement>) => {
-              const box = event.currentTarget.getBoundingClientRect()
-              const round = (n: number) => Math.round(Math.min(1, Math.max(0, n)) * 100) / 100
-              onFocal({
-                x: round((event.clientX - box.left) / box.width),
-                y: round((event.clientY - box.top) / box.height),
-              })
-            })
-          }
           sx={{ width: '100%', maxHeight: 320, objectFit: 'contain' }}
         />
-        {onFocal && (
-          <Box
-            aria-hidden
-            sx={{
-              position: 'absolute',
-              left: `${point.x * 100}%`,
-              top: `${point.y * 100}%`,
-              width: 20,
-              height: 20,
-              ml: '-10px',
-              mt: '-10px',
-              borderRadius: '50%',
-              border: 2,
-              borderColor: 'common.white',
-              boxShadow: '0 0 0 2px rgba(0,0,0,0.6)',
-              pointerEvents: 'none',
-            }}
-          />
-        )}
       </Box>
-      {onFocal && (
-        <Typography variant="caption" color="text.secondary">
-          Click the main subject to set the focal point the website crops around
-          {focal
-            ? ` (now ${Math.round(point.x * 100)}% across, ${Math.round(point.y * 100)}% down).`
-            : ' (now the centre).'}
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{ mt: 1, alignItems: 'center', justifyContent: 'space-between' }}
+      >
+        <Typography variant="body2" color="text.secondary">
+          Position: {describeFocal(media.focal ?? CENTRE)}
         </Typography>
-      )}
+        {canEdit && <AdjustPositionButton mediaId={media.id} slot={LIBRARY_SLOT} />}
+      </Stack>
     </Box>
   )
 }

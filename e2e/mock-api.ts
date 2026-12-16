@@ -50,6 +50,8 @@ type Handler = (request: {
   body: unknown
   /** The raw body, e.g. a multipart upload's. */
   raw: string | null
+  /** The same as bytes, for a file's exact contents. */
+  buffer: Buffer | null
   query: URLSearchParams
 }) => Reply | Promise<Reply>
 
@@ -106,7 +108,12 @@ export async function mockApi(page: Page, options: { me?: Me } = {}) {
     const path = url.pathname
     const handler = state.handlers.get(`${method} ${path}`)
     const reply = handler
-      ? await handler({ body: jsonBody(request), raw: request.postData(), query: url.searchParams })
+      ? await handler({
+          body: jsonBody(request),
+          raw: request.postData(),
+          buffer: request.postDataBuffer(),
+          query: url.searchParams,
+        })
       : await defaultReply(method, path)
     state.calls.push({ method, path, status: reply.status })
     await route.fulfill({

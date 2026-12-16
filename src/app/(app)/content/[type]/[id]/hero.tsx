@@ -12,8 +12,10 @@ import { DragHandle, moved, RowActions } from '@/components/editor/inputs'
 import { useDragSort } from '@/components/editor/useDragSort'
 import { MediaPicker } from '@/components/media/MediaPicker'
 import { MediaThumb } from '@/components/media/MediaThumb'
-import { Panel } from '@/components/ui'
+import { AdjustPositionButton } from '@/components/media/PositionDialog'
+import { Notice, Panel } from '@/components/ui'
 import type { Item, MediaRef } from '@/lib/content-form'
+import type { SlotChoice } from '@/lib/image-frames'
 import { MAX_HERO } from '@/lib/sections'
 
 // cms-guide.md §3.6: the GET's mode is read-only, worked out from the number
@@ -42,6 +44,7 @@ export function HeroPanel({
   onChange,
   readOnly,
   error,
+  position,
 }: {
   hero: MediaRef[]
   /** The mode as the page was loaded, shown as a label. */
@@ -49,6 +52,8 @@ export function HeroPanel({
   onChange: (hero: MediaRef[]) => void
   readOnly: boolean
   error?: string
+  /** The slot the hero fills on the website, or why the website doesn't show it. */
+  position: SlotChoice
 }) {
   const [picking, setPicking] = useState(false)
   const drag = useDragSort('hero', (from, to) => onChange(moved(hero, from, to)))
@@ -66,6 +71,7 @@ export function HeroPanel({
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
         {describe(hero.length)}
       </Typography>
+      {'note' in position && <Notice severity="info">{position.note}</Notice>}
       <Stack
         component="ol"
         spacing={1}
@@ -96,6 +102,7 @@ export function HeroPanel({
                 altText: media.altText ?? null,
               }}
               size={64}
+              focal={media.focal}
             />
             <Box sx={{ flex: 1, minWidth: 0 }}>
               <Typography variant="body2" noWrap title={mediaRefName(media)}>
@@ -106,6 +113,9 @@ export function HeroPanel({
                 {i === 0 && hero.length > 1 ? ' · shown first' : ''}
               </Typography>
             </Box>
+            {!readOnly && !isVideo(media) && 'slot' in position && (
+              <AdjustPositionButton mediaId={media.id} slot={position.slot} />
+            )}
             {!readOnly && (
               <RowActions
                 index={i}

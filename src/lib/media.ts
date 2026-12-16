@@ -95,9 +95,9 @@ export function mediaTypeOf(file: { name: string; type: string }): MediaType | n
 
 const ACCEPTED_FORMATS = 'JPEG, PNG, WebP or GIF images, MP4 videos or PDF documents'
 
-/** Why this file can't be uploaded here, or null if it can (as far as the CMS can tell). */
-export function rejectFile(
-  file: { name: string; type: string; size: number },
+/** Why this kind of file can't go in this field, or null if it can. */
+export function rejectType(
+  file: { name: string; type: string },
   accept: MediaAccept | null = null,
 ): string | null {
   const type = mediaTypeOf(file)
@@ -111,10 +111,22 @@ export function rejectFile(
   if (accept && !ACCEPTED_TYPES[accept].includes(type)) {
     return `This field takes ${ACCEPT_LABEL[accept]} only.`
   }
-  if (file.size > SIZE_LIMIT[type]) {
-    return `${TYPE_PLURAL[type]} can be up to ${formatBytes(SIZE_LIMIT[type])}; this file is ${formatBytes(file.size)}.`
-  }
   return null
+}
+
+/** Why this file is too large to upload (§1), or null if it isn't. */
+export function rejectSize(file: { name: string; type: string; size: number }): string | null {
+  const type = mediaTypeOf(file)
+  if (!type || file.size <= SIZE_LIMIT[type]) return null
+  return `${TYPE_PLURAL[type]} can be up to ${formatBytes(SIZE_LIMIT[type])}; this file is ${formatBytes(file.size)}.`
+}
+
+/** Why this file can't be uploaded here, or null if it can (as far as the CMS can tell). */
+export function rejectFile(
+  file: { name: string; type: string; size: number },
+  accept: MediaAccept | null = null,
+): string | null {
+  return rejectType(file, accept) ?? rejectSize(file)
 }
 
 export interface MediaFields {
@@ -243,4 +255,29 @@ export function toMediaQuery(state: MediaListState, limit = MEDIA_PAGE_SIZE): Me
   if (search) query.search = search
   if (state.type) query.type = state.type
   return query
+}
+
+/**
+ * Who a change to a file reaches (§7 GET /cms/media/:id `usages`): a page
+ * using it twice (thumbnail and hero) counts once. Up to `named` titles, then
+ * "and N more". For the position popup, where the change is the photo's.
+ */
+export function usageSummary(
+  usages: readonly Pick<MediaUsage, 'contentItemId' | 'title'>[],
+  named = 5,
+): { line: string; names: string | null } {
+  const pages = [...new Map(usages.map((u) => [u.contentItemId, u.title])).values()]
+  if (!pages.length) return { line: 'Not used on any page yet.', names: null }
+  const line =
+    pages.length === 1
+      ? 'Used on 1 page. It will change.'
+      : `Used on ${pages.length} pages. They will all change.`
+  const shown = pages.slice(0, named)
+  const more = pages.length - shown.length
+  const names = more
+    ? `${shown.join(', ')} and ${more} more.`
+    : shown.length > 1
+      ? `${shown.slice(0, -1).join(', ')} and ${shown[shown.length - 1]}.`
+      : `${shown[0]}.`
+  return { line, names }
 }

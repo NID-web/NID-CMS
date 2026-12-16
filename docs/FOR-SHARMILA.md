@@ -21,12 +21,19 @@ Any other client of the save API (or a CMS bug) gets past these today.
 10. **`CreateTagGroupDto` has no `nameHi`**, though tags have one.
 11. **The footer is flat and Home has no list sections:** both are rules the API doesn't describe. A `maxDepth` on `GET /cms/menus/{key}`, and the allowed section kinds in `/form`, would let the CMS read them.
 12. **No hard delete.** Test pages stay in the Deleted lists for good (news #2717 and #2718 on the local database are the CMS's hand tests). A Super Admin purge would let them go.
+13. **A photo's position for each page.** The position (`focal_point_x` / `focal_point_y`) belongs to the media file, so moving a square crop to someone's face on one page moves it on every page using the photo. Since 16 Dec the CMS sets it with `PATCH /cms/media/:id` and says so before saving. Could a page set its own, optional, with the file's as the default?
+    - **Saving** (`SaveCmsContentItemDto`, all optional so older CMS builds keep working): `thumbnailFocal?: MediaFocalDto | null` beside `thumbnailMediaId`; `SaveHeroDto.focals?: (MediaFocalDto | null)[]`, the same length and order as `mediaIds` (400 if not); `SaveBlockDto.focal?: MediaFocalDto | null` on IMAGE blocks only. `null` = use the file's.
+    - **Stored** where the use is: nullable `focal_x`, `focal_y` on the `content_item_media` row and the section block row. In page versions (Restore brings them back) and in approvals (a position change waits like any other page change).
+    - **CMS read** (`GET /cms/content-items/:id`): each thumbnail, hero and IMAGE block ref gains `pageFocal?: MediaFocalDto | null`; `focal` stays the file's, so the CMS can offer "Reset to the photo's default".
+    - **Public API** (every image ref the website reads, lists and home included): `focal` = the page's position if set, else the file's. No new field: the website already crops around `focal`, so it needs no change.
+    - If cheap, `hasPageFocal` on each media usage. No variants, no resizing, no zoom: a position only slides the crop.
 
 ## To confirm or decide
 
-13. **Reordering facts or contacts that have Hindi may count as a Hindi change**, because `languageChanges` compares Hindi by position. An English-only editor reordering them could get 403. This comes from reading the code; it hasn't been tried. (notes 20)
-14. **Rate limit:** is it per user or per IP? Every CMS user reaches the backend from the CMS's server. (notes 11)
-15. **Tag groups aren't linked to types**, so the picker offers person tags on a news item. (notes 7)
-16. **`event_theme` vs site themes:** is `event_theme` still used, and should its motifs also allow an image? (notes 9)
-17. **notification `notificationType` is free text.** An enum or a tag would stop "Circular", "circular" and "Circulars". (notes 10)
-18. **Slugs can't be changed** after a page is created. That's fine for launch, but a typo means delete and recreate. (notes 12)
+14. **Reordering facts or contacts that have Hindi may count as a Hindi change**, because `languageChanges` compares Hindi by position. An English-only editor reordering them could get 403. This comes from reading the code; it hasn't been tried. (notes 20)
+15. **Rate limit:** is it per user or per IP? Every CMS user reaches the backend from the CMS's server. (notes 11)
+16. **Tag groups aren't linked to types**, so the picker offers person tags on a news item. (notes 7)
+17. **`event_theme` vs site themes:** is `event_theme` still used, and should its motifs also allow an image? (notes 9)
+18. **notification `notificationType` is free text.** An enum or a tag would stop "Circular", "circular" and "Circulars". (notes 10)
+19. **Slugs can't be changed** after a page is created. That's fine for launch, but a typo means delete and recreate. (notes 12)
+20. **Does a change to a photo reach the website at once?** When `PATCH /cms/media/:id` changes them, does the backend call the website's `/api/revalidate`? If not, please send one `update` for each published page that uses the photo. Then position changes show at once, not after the website's timer (the CMS tells editors "within about 10 minutes").

@@ -35,6 +35,7 @@ import { RichTextEditor } from '@/components/editor/RichTextEditor'
 import { useDragSort } from '@/components/editor/useDragSort'
 import { Notice, Panel } from '@/components/ui'
 import { linkWarning } from '@/lib/content-links'
+import { slotFor } from '@/lib/image-frames'
 import type { ItemRef } from '@/lib/content-form'
 import {
   BLOCK_LABEL,
@@ -63,6 +64,9 @@ type WarningFor = (path: string) => string | undefined
 
 // More than this many sections load folded, so a long page opens calm.
 const FOLD_FROM = 4
+
+// An image block's shapes are the same on every page (TextSection.tsx).
+const IMAGE_BLOCK_POSITION = slotFor('imageBlock', '', '')
 
 const ADD_BLOCKS: BlockType[] = ['TEXT', 'IMAGE', 'VIDEO', 'LINK', 'CONTENT_REFERENCE']
 
@@ -532,6 +536,7 @@ function BlockFields({
           onChange={(media) => onChange({ ...block, media })}
           readOnly={readOnly}
           error={errorFor(`${at}.mediaId`) ?? blockError}
+          position={block.blockType === 'IMAGE' ? IMAGE_BLOCK_POSITION : undefined}
         />
       )
     case 'CONTENT_REFERENCE':

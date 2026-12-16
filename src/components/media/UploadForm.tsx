@@ -25,7 +25,14 @@ import {
   type MediaFields,
 } from '@/lib/media'
 import { canCrop, type CropShape } from '@/lib/crop'
-import { INITIAL_UPLOAD, uploadBlocked, uploadBody, uploadReducer } from '@/lib/upload-flow'
+import {
+  INITIAL_UPLOAD,
+  startAtCrop,
+  uploadBlocked,
+  uploadBody,
+  uploadReducer,
+  type StartFile,
+} from '@/lib/upload-flow'
 import { useInvalidateMedia } from '@/app/(app)/media/queries'
 import { CropStep } from './CropStep'
 
@@ -38,6 +45,7 @@ import { CropStep } from './CropStep'
 export function UploadForm({
   accept,
   cropShape = 'free',
+  start,
   onUploaded,
   onCancel,
   onBusyChange,
@@ -45,12 +53,16 @@ export function UploadForm({
   accept: MediaAccept | null
   /** The shape the crop starts in: Square for a person's thumbnail. */
   cropShape?: CropShape
+  /** A library photo to crop (CropPhotoButton): starts at the crop, and takes no other file. */
+  start?: StartFile
   onUploaded: (media: Media) => void
   onCancel: () => void
   /** True while a file is on its way up, so a dialog around it can refuse to close. */
   onBusyChange?: (busy: boolean) => void
 }) {
-  const [state, dispatch] = useReducer(uploadReducer, INITIAL_UPLOAD)
+  const [state, dispatch] = useReducer(uploadReducer, start, (from) =>
+    from ? startAtCrop(from) : INITIAL_UPLOAD,
+  )
   const invalidate = useInvalidateMedia()
   const abortRef = useRef<AbortController | null>(null)
   const uploading = state.step === 'uploading'
@@ -117,7 +129,9 @@ export function UploadForm({
         initialShape={cropShape}
         previous={state.crop}
         onCrop={(file, crop) => dispatch({ kind: 'cropped', file, crop })}
-        onWholePhoto={() => dispatch({ kind: 'wholePhoto' })}
+        // The whole photo is in the library already: nothing to upload.
+        onWholePhoto={start ? onCancel : () => dispatch({ kind: 'wholePhoto' })}
+        wholePhotoLabel={start ? 'Cancel' : undefined}
       />
     )
   }
@@ -169,9 +183,11 @@ export function UploadForm({
                   {state.crop ? 'Change the crop' : 'Crop'}
                 </Button>
               )}
-              <ChooseButton accept={accept} onFile={choose} variant="text">
-                Choose another file
-              </ChooseButton>
+              {!start && (
+                <ChooseButton accept={accept} onFile={choose} variant="text">
+                  Choose another file
+                </ChooseButton>
+              )}
             </Stack>
           )}
         </Stack>

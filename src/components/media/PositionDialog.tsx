@@ -192,7 +192,7 @@ function PositionEditor({
   return (
     <>
       <DialogContent dividers>
-        <Stack spacing={2}>
+        <Stack spacing={2} useFlexGap>
           {update.error && <ErrorNotice error={update.error} />}
           <FrameEditor
             url={media.url}

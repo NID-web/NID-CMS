@@ -38,7 +38,7 @@ import type { CropChoice } from '@/lib/upload-flow'
 
 // A person's portrait on the website: cards/PersonCard.tsx, size-36 (144px).
 const PORTRAIT_SIZE = 144
-const PHOTO_MAX_HEIGHT = '50vh'
+const PHOTO_MAX_HEIGHT = '42vh'
 
 export function CropStep({
   file,
@@ -144,7 +144,7 @@ function CropEditor({
   }
 
   return (
-    <Stack spacing={2}>
+    <Stack spacing={2} useFlexGap>
       <ToggleButtonGroup
         exclusive
         size="small"

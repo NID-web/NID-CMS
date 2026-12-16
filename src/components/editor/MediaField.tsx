@@ -9,7 +9,9 @@ import Typography from '@mui/material/Typography'
 import { useState } from 'react'
 import { MediaPicker } from '@/components/media/MediaPicker'
 import { MediaThumb } from '@/components/media/MediaThumb'
+import { AdjustPositionButton } from '@/components/media/PositionDialog'
 import type { MediaRef } from '@/lib/content-form'
+import type { SlotChoice } from '@/lib/image-frames'
 import { ACCEPT_LABEL, type Media, type MediaAccept, type MediaType } from '@/lib/media'
 
 /** The library file as a page holds it (MediaRefDto), from what the picker returns. */
@@ -46,7 +48,8 @@ export function mediaRefName(ref: MediaRef): string {
 /**
  * One file from the media library for a page (the thumbnail, the SEO image):
  * a preview, and the MediaPicker to choose or change it. The page keeps the
- * file's id (media-storage-implementation.md §3).
+ * file's id (media-storage-implementation.md §3). With `position`, an image
+ * also gets "Adjust position" for the slot it fills on the website.
  */
 export function MediaField({
   label,
@@ -55,6 +58,7 @@ export function MediaField({
   onChange,
   readOnly = false,
   error,
+  position,
 }: {
   label: string
   accept: MediaAccept
@@ -62,6 +66,8 @@ export function MediaField({
   onChange: (next: MediaRef | null) => void
   readOnly?: boolean
   error?: string
+  /** The slot on the website, for the position popup (lib/image-frames.ts slotFor). */
+  position?: SlotChoice
 }) {
   const [picking, setPicking] = useState(false)
   return (
@@ -74,6 +80,7 @@ export function MediaField({
           <MediaThumb
             media={{ url: value.url, mediaType: typeOf(value), altText: value.altText ?? null }}
             size={88}
+            focal={value.focal}
           />
         ) : (
           <Box
@@ -99,20 +106,27 @@ export function MediaField({
               {mediaRefName(value)}
             </Typography>
           )}
-          {!readOnly && (
-            <Stack direction="row" spacing={1}>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+            {!readOnly && (
               <Button size="small" variant="outlined" onClick={() => setPicking(true)}>
                 {value ? 'Change' : `Choose from ${ACCEPT_LABEL[accept]}`}
               </Button>
-              {value && (
-                <Button size="small" color="error" onClick={() => onChange(null)}>
-                  Remove
-                </Button>
-              )}
-            </Stack>
-          )}
+            )}
+            {/* The position is the file's, saved on its own (PositionDialog).
+                Offered only to someone who may change this page's images:
+                anyone else with media.upload can still set it in Media. */}
+            {!readOnly && value && typeOf(value) === 'IMAGE' && position && 'slot' in position && (
+              <AdjustPositionButton mediaId={value.id} slot={position.slot} />
+            )}
+            {!readOnly && value && (
+              <Button size="small" color="error" onClick={() => onChange(null)}>
+                Remove
+              </Button>
+            )}
+          </Stack>
         </Box>
       </Stack>
+      {position && 'note' in position && <FormHelperText>{position.note}</FormHelperText>}
       {error && <FormHelperText error>{error}</FormHelperText>}
       {picking && (
         <MediaPicker

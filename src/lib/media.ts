@@ -244,3 +244,28 @@ export function toMediaQuery(state: MediaListState, limit = MEDIA_PAGE_SIZE): Me
   if (state.type) query.type = state.type
   return query
 }
+
+/**
+ * Who a change to a file reaches (§7 GET /cms/media/:id `usages`): a page
+ * using it twice (thumbnail and hero) counts once. Up to `named` titles, then
+ * "and N more". For the position popup, where the change is the photo's.
+ */
+export function usageSummary(
+  usages: readonly Pick<MediaUsage, 'contentItemId' | 'title'>[],
+  named = 5,
+): { line: string; names: string | null } {
+  const pages = [...new Map(usages.map((u) => [u.contentItemId, u.title])).values()]
+  if (!pages.length) return { line: 'Not used on any page yet.', names: null }
+  const line =
+    pages.length === 1
+      ? 'Used on 1 page. It will change.'
+      : `Used on ${pages.length} pages. They will all change.`
+  const shown = pages.slice(0, named)
+  const more = pages.length - shown.length
+  const names = more
+    ? `${shown.join(', ')} and ${more} more.`
+    : shown.length > 1
+      ? `${shown.slice(0, -1).join(', ')} and ${shown[shown.length - 1]}.`
+      : `${shown[0]}.`
+  return { line, names }
+}

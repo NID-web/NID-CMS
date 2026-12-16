@@ -18,6 +18,7 @@ import { contentTypeHref } from '@/components/shell/nav'
 import { HindiProvider, HindiText } from '@/components/editor/hindi'
 import { DateTimeInput, IntegerInput, OptionalText, RequiredText } from '@/components/editor/inputs'
 import { MediaField } from '@/components/editor/MediaField'
+import { PositionSavedProvider } from '@/components/media/PositionDialog'
 import { useLeaveGuard } from '@/components/editor/useLeaveGuard'
 import { ConfirmDialog, Notice, PageHeader, Panel } from '@/components/ui'
 import { can } from '@/lib/access'
@@ -39,8 +40,10 @@ import {
   type EditorState,
   type FormDefinition,
   type Item,
+  withMediaFocal,
 } from '@/lib/content-form'
 import { formatDateTime } from '@/lib/dates'
+import { slotFor, type Focal } from '@/lib/image-frames'
 import { conflictMessage, publishMessages } from '@/lib/content-actions'
 import { describeError } from '@/lib/errors'
 import { notify } from '@/lib/notify'
@@ -95,7 +98,7 @@ export function ItemEditor({
   const me = useMe()
   const queryClient = useQueryClient()
   const afterChange = useAfterChange()
-  const [initial] = useState(() => toEditorState(proposed ?? item, form))
+  const [initial, setInitial] = useState(() => toEditorState(proposed ?? item, form))
   const [state, setState] = useState(initial)
   const [errors, setErrors] = useState<SaveErrors>(NO_ERRORS)
   const [conflict, setConflict] = useState<string | null>(null)
@@ -139,6 +142,14 @@ export function ItemEditor({
   const types = useContentTypes()
 
   const update = (patch: Partial<EditorState>) => setState((s) => ({ ...s, ...patch }))
+  // A photo's position is saved on the file, at once (PositionDialog). Applied
+  // to the page as loaded too, so it is no unsaved change and the page's own
+  // unsaved changes stay.
+  const positionSaved = (mediaId: string, focal: Focal) => {
+    setInitial((s) => withMediaFocal(s, mediaId, focal))
+    setState((s) => withMediaFocal(s, mediaId, focal))
+  }
+  const typeKey = item.contentType.key
   const errorFor = (path: string) => {
     const messages = errors.byPath[path]
     return messages?.length ? messages.map(fieldMessage).join(' ') : undefined
@@ -401,213 +412,217 @@ export function ItemEditor({
         </Notice>
       )}
 
-      <HindiProvider readOnly={hindiReadOnly} open={readOnly && !hindiReadOnly}>
-        <Panel title="Page">
-          <Grid container spacing={2.5}>
-            <Grid size={12}>
-              <RequiredText
-                label="Title"
-                value={state.title}
-                onChange={(title) => update({ title })}
-                readOnly={readOnly}
-                error={errorFor('title')}
-              />
-              <HindiText
-                label="Title"
-                value={state.titleHi}
-                onChange={(titleHi) => update({ titleHi })}
-                error={errorFor('titleHi')}
-              />
-            </Grid>
-            <Grid size={12}>
-              <TextField
-                label="Slug"
-                value={item.slug}
-                fullWidth
-                helperText="The page’s address on the website. It can’t be changed yet."
-                slotProps={{ input: { readOnly: true } }}
-              />
-            </Grid>
-            <Grid size={12}>
-              <OptionalText
-                label="Summary"
-                value={state.summary}
-                onChange={(summary) => update({ summary })}
-                multiline
-                minRows={2}
-                readOnly={readOnly}
-                error={errorFor('summary')}
-              />
-              <HindiText
-                label="Summary"
-                value={state.summaryHi}
-                onChange={(summaryHi) => update({ summaryHi })}
-                error={errorFor('summaryHi')}
-                multiline
-                minRows={2}
-              />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <DateTimeInput
-                label="Published"
-                value={state.publishedAt}
-                onChange={(publishedAt) => update({ publishedAt })}
-                readOnly={readOnly}
-                error={errorFor('publishedAt')}
-              />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <DateTimeInput
-                label="Expires"
-                value={state.expiryAt}
-                onChange={(expiryAt) => update({ expiryAt })}
-                readOnly={readOnly}
-                error={errorFor('expiryAt')}
-                helperText="Optional. After the published date."
-              />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              {canMove ? (
+      <PositionSavedProvider value={positionSaved}>
+        <HindiProvider readOnly={hindiReadOnly} open={readOnly && !hindiReadOnly}>
+          <Panel title="Page">
+            <Grid container spacing={2.5}>
+              <Grid size={12}>
+                <RequiredText
+                  label="Title"
+                  value={state.title}
+                  onChange={(title) => update({ title })}
+                  readOnly={readOnly}
+                  error={errorFor('title')}
+                />
+                <HindiText
+                  label="Title"
+                  value={state.titleHi}
+                  onChange={(titleHi) => update({ titleHi })}
+                  error={errorFor('titleHi')}
+                />
+              </Grid>
+              <Grid size={12}>
                 <TextField
-                  select
+                  label="Slug"
+                  value={item.slug}
                   fullWidth
-                  required
-                  label="Department"
-                  value={state.departmentId ?? ''}
-                  onChange={(e) => update({ departmentId: Number(e.target.value) })}
-                  error={!!errorFor('departmentId')}
-                  helperText={errorFor('departmentId')}
-                >
-                  {departmentOptions.map((d) => (
-                    <MenuItem key={d.id} value={d.id}>
-                      {d.name}
-                    </MenuItem>
-                  ))}
-                  {departmentOptions.length === 0 && item.department && (
-                    <MenuItem value={item.department.id}>{item.department.name}</MenuItem>
-                  )}
-                </TextField>
-              ) : (
-                <TextField
-                  label="Department"
-                  value={item.department?.name ?? 'None'}
-                  fullWidth
-                  helperText={
-                    readOnly
-                      ? undefined
-                      : 'Moving a page to another department needs edit for all departments.'
-                  }
-                  error={!!errorFor('departmentId')}
+                  helperText="The page’s address on the website. It can’t be changed yet."
                   slotProps={{ input: { readOnly: true } }}
                 />
-              )}
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <IntegerInput
-                label="Order"
-                value={state.orderIndex}
-                onChange={(orderIndex) => update({ orderIndex })}
-                readOnly={readOnly}
-                error={errorFor('orderIndex')}
-                helperText="Lists sorted by order show lower numbers first."
-              />
-            </Grid>
-            <Grid size={12}>
-              <FormControlLabel
-                control={
-                  <Switch
-                    checked={state.isFeatured}
-                    onChange={(e) => update({ isFeatured: e.target.checked })}
-                    disabled={readOnly}
+              </Grid>
+              <Grid size={12}>
+                <OptionalText
+                  label="Summary"
+                  value={state.summary}
+                  onChange={(summary) => update({ summary })}
+                  multiline
+                  minRows={2}
+                  readOnly={readOnly}
+                  error={errorFor('summary')}
+                />
+                <HindiText
+                  label="Summary"
+                  value={state.summaryHi}
+                  onChange={(summaryHi) => update({ summaryHi })}
+                  error={errorFor('summaryHi')}
+                  multiline
+                  minRows={2}
+                />
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <DateTimeInput
+                  label="Published"
+                  value={state.publishedAt}
+                  onChange={(publishedAt) => update({ publishedAt })}
+                  readOnly={readOnly}
+                  error={errorFor('publishedAt')}
+                />
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <DateTimeInput
+                  label="Expires"
+                  value={state.expiryAt}
+                  onChange={(expiryAt) => update({ expiryAt })}
+                  readOnly={readOnly}
+                  error={errorFor('expiryAt')}
+                  helperText="Optional. After the published date."
+                />
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                {canMove ? (
+                  <TextField
+                    select
+                    fullWidth
+                    required
+                    label="Department"
+                    value={state.departmentId ?? ''}
+                    onChange={(e) => update({ departmentId: Number(e.target.value) })}
+                    error={!!errorFor('departmentId')}
+                    helperText={errorFor('departmentId')}
+                  >
+                    {departmentOptions.map((d) => (
+                      <MenuItem key={d.id} value={d.id}>
+                        {d.name}
+                      </MenuItem>
+                    ))}
+                    {departmentOptions.length === 0 && item.department && (
+                      <MenuItem value={item.department.id}>{item.department.name}</MenuItem>
+                    )}
+                  </TextField>
+                ) : (
+                  <TextField
+                    label="Department"
+                    value={item.department?.name ?? 'None'}
+                    fullWidth
+                    helperText={
+                      readOnly
+                        ? undefined
+                        : 'Moving a page to another department needs edit for all departments.'
+                    }
+                    error={!!errorFor('departmentId')}
+                    slotProps={{ input: { readOnly: true } }}
                   />
-                }
-                label="Featured"
-              />
-              {errorFor('isFeatured') && (
-                <FormHelperText error>{errorFor('isFeatured')}</FormHelperText>
-              )}
+                )}
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <IntegerInput
+                  label="Order"
+                  value={state.orderIndex}
+                  onChange={(orderIndex) => update({ orderIndex })}
+                  readOnly={readOnly}
+                  error={errorFor('orderIndex')}
+                  helperText="Lists sorted by order show lower numbers first."
+                />
+              </Grid>
+              <Grid size={12}>
+                <FormControlLabel
+                  control={
+                    <Switch
+                      checked={state.isFeatured}
+                      onChange={(e) => update({ isFeatured: e.target.checked })}
+                      disabled={readOnly}
+                    />
+                  }
+                  label="Featured"
+                />
+                {errorFor('isFeatured') && (
+                  <FormHelperText error>{errorFor('isFeatured')}</FormHelperText>
+                )}
+              </Grid>
+              <Grid size={12}>
+                <MediaField
+                  label="Thumbnail"
+                  accept="images"
+                  value={state.thumbnail}
+                  onChange={(thumbnail) => update({ thumbnail })}
+                  readOnly={readOnly}
+                  error={errorFor('thumbnailMediaId')}
+                  position={slotFor('thumbnail', typeKey, item.slug)}
+                />
+              </Grid>
             </Grid>
-            <Grid size={12}>
-              <MediaField
-                label="Thumbnail"
-                accept="images"
-                value={state.thumbnail}
-                onChange={(thumbnail) => update({ thumbnail })}
-                readOnly={readOnly}
-                error={errorFor('thumbnailMediaId')}
-              />
-            </Grid>
-          </Grid>
-        </Panel>
+          </Panel>
 
-        <TypeFieldsPanel
-          title={`${typeName} details`}
-          definitions={form.fields}
-          fields={state.fields}
-          onChange={(name, value) =>
-            setState((s) => ({
-              ...s,
-              fields: { ...(s.fields ?? emptyFields(form)), [name]: value },
-            }))
-          }
-          readOnly={readOnly}
-          errorFor={errorFor}
-        />
+          <TypeFieldsPanel
+            title={`${typeName} details`}
+            definitions={form.fields}
+            fields={state.fields}
+            onChange={(name, value) =>
+              setState((s) => ({
+                ...s,
+                fields: { ...(s.fields ?? emptyFields(form)), [name]: value },
+              }))
+            }
+            readOnly={readOnly}
+            errorFor={errorFor}
+          />
 
-        <LinksPanel
-          definitions={form.links}
-          links={state.links}
-          loaded={item.links}
-          onChange={(name, next) =>
-            setState((s) => ({ ...s, links: { ...s.links, [name]: next } }))
-          }
-          readOnly={readOnly}
-          errorFor={errorFor}
-        />
+          <LinksPanel
+            definitions={form.links}
+            links={state.links}
+            loaded={item.links}
+            onChange={(name, next) =>
+              setState((s) => ({ ...s, links: { ...s.links, [name]: next } }))
+            }
+            readOnly={readOnly}
+            errorFor={errorFor}
+          />
 
-        <HeroPanel
-          hero={state.hero}
-          loadedMode={item.hero?.mode ?? null}
-          onChange={(hero) => update({ hero })}
-          readOnly={readOnly}
-          error={errorFor('hero')}
-        />
-        <SectionsPanel
-          sections={state.sections}
-          slug={item.slug}
-          onChange={(sections) => update({ sections })}
-          readOnly={readOnly}
-          errorFor={errorFor}
-          errorPaths={errors.byPath}
-          warnings={warnings}
-        />
+          <HeroPanel
+            hero={state.hero}
+            loadedMode={item.hero?.mode ?? null}
+            onChange={(hero) => update({ hero })}
+            readOnly={readOnly}
+            error={errorFor('hero')}
+            position={slotFor('hero', typeKey, item.slug)}
+          />
+          <SectionsPanel
+            sections={state.sections}
+            slug={item.slug}
+            onChange={(sections) => update({ sections })}
+            readOnly={readOnly}
+            errorFor={errorFor}
+            errorPaths={errors.byPath}
+            warnings={warnings}
+          />
 
-        <FactsPanel
-          facts={state.facts}
-          onChange={(facts) => update({ facts })}
-          readOnly={readOnly}
-          errorFor={errorFor}
-        />
-        <ContactsPanel
-          contacts={state.contacts}
-          onChange={(contacts) => update({ contacts })}
-          readOnly={readOnly}
-          errorFor={errorFor}
-        />
-        <TagsPanel
-          tags={state.tags}
-          onChange={(tags) => update({ tags })}
-          readOnly={readOnly}
-          error={errorFor('tagIds')}
-        />
-        <SeoPanel
-          seo={state.seo}
-          page={state}
-          onChange={(seo) => update({ seo })}
-          readOnly={readOnly}
-          errorFor={errorFor}
-        />
-      </HindiProvider>
+          <FactsPanel
+            facts={state.facts}
+            onChange={(facts) => update({ facts })}
+            readOnly={readOnly}
+            errorFor={errorFor}
+          />
+          <ContactsPanel
+            contacts={state.contacts}
+            onChange={(contacts) => update({ contacts })}
+            readOnly={readOnly}
+            errorFor={errorFor}
+          />
+          <TagsPanel
+            tags={state.tags}
+            onChange={(tags) => update({ tags })}
+            readOnly={readOnly}
+            error={errorFor('tagIds')}
+          />
+          <SeoPanel
+            seo={state.seo}
+            page={state}
+            onChange={(seo) => update({ seo })}
+            readOnly={readOnly}
+            errorFor={errorFor}
+          />
+        </HindiProvider>
+      </PositionSavedProvider>
 
       {leaveDialog}
       <ConfirmDialog

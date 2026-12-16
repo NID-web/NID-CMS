@@ -12,6 +12,7 @@ import {
   type ItemRef,
   type LinkValue,
   type SaveBody,
+  withMediaFocal,
 } from './content-form'
 
 // cms-guide.md §7.3 "From GET to PUT", on real pages.
@@ -379,5 +380,44 @@ describe('seoFromPage', () => {
     })
     const typed = { ...seo, metaTitle: 'PhD | NID' }
     expect(seoFromPage(typed, { title: 'Doctorate', summary: null })).toEqual(typed)
+  })
+})
+
+describe('withMediaFocal: a position saved on the file', () => {
+  const image = {
+    id: 'img-9',
+    url: 'http://media.invalid/kiln.jpg',
+    mimeType: 'image/jpeg',
+    altText: 'A kiln',
+    title: null,
+    caption: null,
+    width: 1600,
+    height: 900,
+    focal: null,
+  }
+
+  it('changes every use of the file, the form and the loaded page alike', () => {
+    const { state, save } = load('programme-bachelor-of-design')
+    const initial: EditorState = { ...state, thumbnail: image, hero: [image] }
+    const edited: EditorState = { ...initial, title: `${initial.title} (edited)` }
+    const focal = { x: 0.2, y: 0.7 }
+
+    const nextInitial = withMediaFocal(initial, 'img-9', focal)
+    const nextState = withMediaFocal(edited, 'img-9', focal)
+    expect(nextState.thumbnail?.focal).toEqual(focal)
+    expect(nextState.hero[0].focal).toEqual(focal)
+    // The unsaved title stays, and the position alone is no page change.
+    expect(nextState.title).toBe(edited.title)
+    expect(isChanged(nextState, nextInitial)).toBe(true)
+    expect(isChanged(nextInitial, nextInitial)).toBe(false)
+    expect(isChanged(withMediaFocal(initial, 'img-9', focal), nextInitial)).toBe(false)
+    // The save sends ids, never positions.
+    expect(save(nextState)).toEqual(save(edited))
+  })
+
+  it('leaves other files, and the parts without the file, as they were', () => {
+    const { state } = load('programme-bachelor-of-design')
+    const withOther: EditorState = { ...state, thumbnail: { ...image, id: 'img-1' } }
+    expect(withMediaFocal(withOther, 'img-9', { x: 0, y: 0 })).toBe(withOther)
   })
 })

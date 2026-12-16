@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test'
 import type { components } from '../src/lib/api/schema'
 import { mockApi, startSession, SUPER_ADMIN } from './mock-api'
+import { figure } from './png'
 
 // A scripted media library (media-storage-implementation.md §2 and §7), for
 // the library's specs and the picker's in the item editor.
@@ -53,7 +54,23 @@ export async function mediaBackend(page: Page, me = SUPER_ADMIN) {
   const library = [...LIBRARY]
   const listQueries: URLSearchParams[] = []
   const uploads: string[] = []
+  const uploadBuffers: Buffer[] = []
+  const patches: { id: string; body: Record<string, unknown> }[] = []
   const usages = new Map<string, MediaDetail['usages']>()
+
+  // The files themselves, so previews and the position popup draw real
+  // pixels: a small picture with the file's own shape.
+  const pictures = new Map<string, Buffer>()
+  await page.route('http://media.invalid/**', (route) => {
+    const item = library.find((m) => m.url === route.request().url())
+    if (!item?.width || !item.height) return route.fulfill({ status: 404 })
+    const scale = Math.min(1, 480 / item.width)
+    const key = `${item.width}x${item.height}`
+    if (!pictures.has(key)) {
+      pictures.set(key, figure(Math.round(item.width * scale), Math.round(item.height * scale)))
+    }
+    return route.fulfill({ status: 200, contentType: 'image/png', body: pictures.get(key) })
+  })
 
   api.on('GET', '/api/backend/cms/media', ({ query }) => {
     listQueries.push(query)
@@ -81,16 +98,31 @@ export async function mediaBackend(page: Page, me = SUPER_ADMIN) {
       },
     }
   })
-  for (const item of LIBRARY) {
+  function serve(item: Media) {
     api.on('GET', `/api/backend/cms/media/${item.id}`, () => {
       const current = library.find((m) => m.id === item.id)
       return current
         ? { status: 200, body: { ...current, usages: usages.get(item.id) ?? [], themes: [] } }
         : { status: 404, body: { message: 'Media file not found.' } }
     })
+    // §7 PATCH: fields left out stay; the focal point comes back as `focal`.
+    api.on('PATCH', `/api/backend/cms/media/${item.id}`, ({ body }) => {
+      const changes = body as Record<string, unknown>
+      patches.push({ id: item.id, body: changes })
+      const at = library.findIndex((m) => m.id === item.id)
+      const { focalX, focalY, ...fields } = changes
+      const next: Media = { ...library[at], ...fields }
+      if (typeof focalX === 'number' && typeof focalY === 'number') {
+        next.focal = { x: focalX, y: focalY }
+      }
+      library[at] = next
+      return { status: 200, body: next }
+    })
   }
-  api.on('POST', '/api/backend/cms/media', ({ raw }) => {
+  LIBRARY.forEach(serve)
+  api.on('POST', '/api/backend/cms/media', ({ raw, buffer }) => {
     uploads.push(raw ?? '')
+    uploadBuffers.push(buffer ?? Buffer.alloc(0))
     const created = { ...media('new-1', 'IMAGE', 'upload.png'), altText: 'A new kiln' }
     library.unshift(created)
     api.on('GET', '/api/backend/cms/media/new-1', () => ({
@@ -103,7 +135,14 @@ export async function mediaBackend(page: Page, me = SUPER_ADMIN) {
   return {
     api,
     uploads,
+    uploadBuffers,
+    patches,
     usages,
+    /** Another file in the library, e.g. a portrait. */
+    addMedia(item: Media) {
+      library.push(item)
+      serve(item)
+    },
     lastListQuery: () => listQueries[listQueries.length - 1],
   }
 }

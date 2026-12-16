@@ -15,9 +15,12 @@ import type { Media } from '@/lib/media'
 export function MediaThumb({
   media,
   size = '100%',
+  focal,
 }: {
   media: Pick<Media, 'url' | 'mediaType' | 'altText'>
   size?: number | string
+  /** The file's position, so the square crops as a square card does on the website. */
+  focal?: { x: number; y: number } | null
 }) {
   // A file the browser can't load (moved, or a host that doesn't serve it)
   // shows an icon instead of a broken-image box.
@@ -45,7 +48,12 @@ export function MediaThumb({
           alt=""
           loading="lazy"
           onError={() => setFailed(true)}
-          sx={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          sx={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: focal ? `${focal.x * 100}% ${focal.y * 100}%` : undefined,
+          }}
         />
       ) : media.mediaType === 'VIDEO' ? (
         <MovieOutlined sx={{ fontSize: 40 }} />

@@ -6,7 +6,7 @@ import {
   frameFor,
   freeAxes,
   HERO_NOT_SHOWN_DIRECTOR,
-  HERO_NOT_SHOWN_PERSON,
+  HERO_PERSON,
   LIBRARY_SLOT,
   nudge,
   showsWholePhoto,
@@ -147,8 +147,13 @@ describe('slotFor: the shapes of each slot on the website', () => {
     }
   })
 
-  it('a person’s hero and the Director’s page hero aren’t shown on the website', () => {
-    expect(slotFor('hero', 'person', 'yaatra-khan')).toEqual({ note: HERO_NOT_SHOWN_PERSON })
+  it('a person’s hero has the hero’s shapes, and says whose page shows it', () => {
+    const choice = slotFor('hero', 'person', 'yaatra-khan')
+    expect(choice).toMatchObject({ note: HERO_PERSON })
+    expect(shapesOf(choice)).toEqual(shapesOf(slotFor('hero', 'static', 'history')))
+  })
+
+  it('the Director’s page hero isn’t shown on the website', () => {
     expect(slotFor('hero', 'static', 'directors-message')).toEqual({
       note: HERO_NOT_SHOWN_DIRECTOR,
     })

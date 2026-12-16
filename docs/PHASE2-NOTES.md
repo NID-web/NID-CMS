@@ -114,7 +114,7 @@ Written for prompts 7–8 with only the seed samples (70 items). Since prompt 9 
 
 ## 6. Media (prompt 8)
 
-- `/media` is the library: grid, search, type filter, a details panel (preview, facts, alt text/title/caption/credit, focal point by clicking the image, "used on"), upload and delete. Search, type, page and the open file are in the URL.
+- `/media` is the library: grid, search, type filter, a details panel (preview, facts, alt text/title/caption/credit, the photo's position in its own popup (`PositionDialog`, also on the editor's thumbnail, image blocks and hero), "used on"), upload with an optional crop, and delete. Search, type, page and the open file are in the URL.
 - `<MediaPicker accept="images" | "videos" | "documents" | "visual">` (`src/components/media/MediaPicker.tsx`) is what the editor's media fields open: thumbnail and SEO image `images`, hero `visual`, IMAGE block `images`, VIDEO block `videos`, LINK block file `documents`. It returns a `MediaDto`; the form keeps `media.id` and shows the preview from `media.url`. It can upload in place (with `media.upload`), and an upload there is chosen straight away.
 - `/dev/media-picker` was removed in prompt 9: the editor's thumbnail, SEO image and media links use the picker, and its specs moved to `e2e/editor.spec.ts`. The `visual` (hero) and `documents` (LINK block) filters are under test again since prompt 10, in `e2e/sections.spec.ts`.
 - Uploads use XMLHttpRequest for the progress bar, through the same proxy and the same refresh rules (`api.send` in `src/lib/api/client.ts`). The proxy needed no change: it forwards the multipart body and its boundary untouched. Production has Vercel's 4.5 MB body limit in front of it: see `docs/DEPLOYMENT.md` §5.

@@ -65,6 +65,17 @@ export type UploadEvent =
 
 export const INITIAL_UPLOAD: UploadState = { step: 'empty', rejection: null }
 
+/** A photo from the library to crop, with its own details. */
+export interface StartFile {
+  file: File
+  fields: MediaFields
+}
+
+/** An upload that starts at the crop, for a photo already in the library. */
+export function startAtCrop({ file, fields }: StartFile): UploadState {
+  return { step: 'cropping', file, original: file, crop: null, type: 'IMAGE', fields, errors: {} }
+}
+
 /** A suggested title for a document: its file name without the extension. */
 function titleFromName(name: string): string {
   return name

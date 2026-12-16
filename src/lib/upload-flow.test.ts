@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Media } from './media'
 import {
   INITIAL_UPLOAD,
+  startAtCrop,
   uploadBlocked,
   uploadBody,
   uploadReducer,
@@ -252,6 +253,24 @@ describe('the optional crop', () => {
     expect(run(choose(file('huge.jpg', 'image/jpeg', 60 * MB)))).toMatchObject({
       step: 'empty',
       rejection: 'Images can be up to 5 MB; this file is 60 MB.',
+    })
+  })
+})
+
+describe('a photo already in the library', () => {
+  const file = new File(['x'], 'dean.jpg', { type: 'image/jpeg' })
+  const fields = { altText: 'The dean', title: '', caption: '', credit: 'NID' }
+
+  it('starts at the crop, and uploads the crop with the photo’s own details', () => {
+    const cropped = new File(['y'], 'dean-crop.jpg', { type: 'image/jpeg' })
+    const crop = { shape: 'square' as const, rect: { left: 0, top: 0, width: 400, height: 400 } }
+    const start = startAtCrop({ file, fields })
+    expect(start).toMatchObject({ step: 'cropping', original: file, crop: null })
+    const ready = uploadReducer(start, { kind: 'cropped', file: cropped, crop })
+    expect(uploadReducer(ready, { kind: 'submit' })).toMatchObject({
+      step: 'uploading',
+      file: cropped,
+      fields,
     })
   })
 })

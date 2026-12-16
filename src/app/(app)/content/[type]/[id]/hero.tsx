@@ -10,6 +10,7 @@ import { useState } from 'react'
 import { mediaRefName, toMediaRef } from '@/components/editor/MediaField'
 import { DragHandle, moved, RowActions } from '@/components/editor/inputs'
 import { useDragSort } from '@/components/editor/useDragSort'
+import { CropPhotoButton } from '@/components/media/CropPhotoButton'
 import { MediaPicker } from '@/components/media/MediaPicker'
 import { MediaThumb } from '@/components/media/MediaThumb'
 import { AdjustPositionButton } from '@/components/media/PositionDialog'
@@ -113,6 +114,15 @@ export function HeroPanel({
                 {i === 0 && hero.length > 1 ? ' · shown first' : ''}
               </Typography>
             </Box>
+            {!readOnly && !isVideo(media) && (
+              <CropPhotoButton
+                media={media}
+                cropShape="banner"
+                onCropped={(cropped) =>
+                  onChange(hero.map((m) => (m.id === media.id ? toMediaRef(cropped) : m)))
+                }
+              />
+            )}
             {!readOnly && !isVideo(media) && 'slot' in position && (
               <AdjustPositionButton mediaId={media.id} slot={position.slot} />
             )}

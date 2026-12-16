@@ -46,6 +46,7 @@ export function CropStep({
   previous,
   onCrop,
   onWholePhoto,
+  wholePhotoLabel = 'Use the whole photo',
 }: {
   file: File
   initialShape: CropShape
@@ -53,6 +54,7 @@ export function CropStep({
   previous: CropChoice | null
   onCrop: (file: File, crop: CropChoice) => void
   onWholePhoto: () => void
+  wholePhotoLabel?: string
 }) {
   const url = useObjectUrl(file)
   const [size, setSize] = useState<{ width: number; height: number } | null>(null)
@@ -96,11 +98,12 @@ export function CropStep({
           }
           onCrop={onCrop}
           onWholePhoto={onWholePhoto}
+          wholePhotoLabel={wholePhotoLabel}
         />
       )}
       {(failed || !size) && (
         <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
-          <Button onClick={onWholePhoto}>Use the whole photo</Button>
+          <Button onClick={onWholePhoto}>{wholePhotoLabel}</Button>
         </Stack>
       )}
     </Stack>
@@ -114,6 +117,7 @@ function CropEditor({
   initial,
   onCrop,
   onWholePhoto,
+  wholePhotoLabel,
 }: {
   file: File
   url: string
@@ -121,6 +125,7 @@ function CropEditor({
   initial: CropChoice
   onCrop: (file: File, crop: CropChoice) => void
   onWholePhoto: () => void
+  wholePhotoLabel: string
 }) {
   const [shape, setShape] = useState<CropShape>(initial.shape)
   const [rect, setRect] = useState<Rect>(initial.rect)
@@ -201,7 +206,7 @@ function CropEditor({
 
       <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
         <Button onClick={onWholePhoto} disabled={working}>
-          Use the whole photo
+          {wholePhotoLabel}
         </Button>
         <Button variant="contained" onClick={applyCrop} loading={working}>
           Use crop

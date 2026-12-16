@@ -7,6 +7,7 @@ import FormLabel from '@mui/material/FormLabel'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useState } from 'react'
+import { CropPhotoButton } from '@/components/media/CropPhotoButton'
 import { MediaPicker } from '@/components/media/MediaPicker'
 import { MediaThumb } from '@/components/media/MediaThumb'
 import { AdjustPositionButton } from '@/components/media/PositionDialog'
@@ -122,6 +123,13 @@ export function MediaField({
               <Button size="small" variant="outlined" onClick={() => setPicking(true)}>
                 {value ? 'Change' : `Choose from ${ACCEPT_LABEL[accept]}`}
               </Button>
+            )}
+            {!readOnly && value && typeOf(value) === 'IMAGE' && (
+              <CropPhotoButton
+                media={value}
+                cropShape={cropShapeFor(position)}
+                onCropped={(media) => onChange(toMediaRef(media))}
+              />
             )}
             {/* The position is the file's, saved on its own (PositionDialog).
                 Offered only to someone who may change this page's images:

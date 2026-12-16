@@ -72,6 +72,21 @@ export async function mediaBackend(page: Page, me = SUPER_ADMIN) {
     return route.fulfill({ status: 200, contentType: 'image/png', body: pictures.get(key) })
   })
 
+  // A photo's bytes from this app's origin, for cropping one in the library.
+  const pictureOf = (item: Media) => figure(item.width ?? 600, item.height ?? 400)
+  await page.route('**/api/media-file/*', (route) => {
+    const id = new URL(route.request().url()).pathname.split('/').pop()
+    const item = library.find((m) => m.id === id)
+    if (!item) {
+      return route.fulfill({
+        status: 404,
+        contentType: 'application/json',
+        body: JSON.stringify({ message: 'Media file not found.' }),
+      })
+    }
+    return route.fulfill({ status: 200, contentType: 'image/png', body: pictureOf(item) })
+  })
+
   api.on('GET', '/api/backend/cms/media', ({ query }) => {
     listQueries.push(query)
     let rows = library

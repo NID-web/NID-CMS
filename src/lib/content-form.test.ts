@@ -287,6 +287,32 @@ describe('GET → PUT, part by part', () => {
     ])
   })
 
+  it('linked pages and people deleted since are not sent', () => {
+    const { state, save } = load('programme-bachelor-of-design')
+    const ref = (id: number, deleted: boolean): ItemRef => ({
+      id,
+      slug: `p${id}`,
+      title: `P${id}`,
+      contentTypeKey: 'person',
+      status: 'PUBLISHED',
+      deleted,
+    })
+    const links: Record<string, LinkValue> = {
+      ...state.links,
+      disciplines: { kind: 'items', items: [ref(1, false), ref(2, true)] },
+      people: {
+        kind: 'people',
+        rows: [
+          { key: 'a', person: ref(3, true), roleLabel: null, roleLabelHi: null },
+          { key: 'b', person: ref(4, false), roleLabel: null, roleLabelHi: null },
+        ],
+      },
+    }
+    const body = save({ ...state, links })
+    expect(body.links.disciplines).toEqual([1])
+    expect(body.links.people).toEqual([{ personId: 4, roleLabel: null, roleLabelHi: null }])
+  })
+
   it('a person: positions lose their id and keep title, Hindi and dates', () => {
     const { save } = load('person-yaatra-khan')
     const body = save()

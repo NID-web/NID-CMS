@@ -146,6 +146,23 @@ describe('list sections: GET → form → PUT', () => {
     expect(sectionBody(events)).not.toHaveProperty('blocks')
   })
 
+  it('a picked page deleted since is not sent: the backend would refuse the whole save', () => {
+    const picked = (id: number, deleted: boolean): ItemRef => ({ ...PAGE, id, deleted })
+    const section: SectionState = {
+      ...newSection('STRUCTURED'),
+      title: 'Senate Members',
+      structured: {
+        contentType: { key: 'person', displayName: 'Person' },
+        mode: 'CURATED',
+        items: [picked(7, false), picked(8, true), picked(9, false)],
+        filter: null,
+        sort: null,
+        resultLimit: null,
+      },
+    }
+    expect(sectionBody(section).structured).toMatchObject({ itemIds: [7, 9] })
+  })
+
   it('switching mode keeps the other mode’s choices in the form, but sends only its own', () => {
     const [, , events] = sectionsOf('static-news-events')
     const st = events.structured!

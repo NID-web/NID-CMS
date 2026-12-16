@@ -335,18 +335,28 @@ export function toSaveBody(state: EditorState, form: FormDefinition, loaded: Ite
   }
 }
 
+/**
+ * Deleted pages are left out of what is sent. The backend refuses a link to
+ * one (cms-guide.md §7.4), so a page whose list held a person or page deleted
+ * since could not be saved at all, whatever the editor had changed. The
+ * website never shows them (§8.4), so leaving them out changes nothing there.
+ */
+export const notDeleted = (item: Pick<ItemRef, 'deleted'>) => !item.deleted
+
 function linkBody(link: LinkValue): unknown {
   switch (link.kind) {
     case 'item':
       return link.item?.id ?? null
     case 'items':
-      return link.items.map((i) => i.id)
+      return link.items.filter(notDeleted).map((i) => i.id)
     case 'people':
-      return link.rows.map((r) => ({
-        personId: r.person.id,
-        roleLabel: r.roleLabel,
-        roleLabelHi: r.roleLabelHi,
-      }))
+      return link.rows
+        .filter((r) => notDeleted(r.person))
+        .map((r) => ({
+          personId: r.person.id,
+          roleLabel: r.roleLabel,
+          roleLabelHi: r.roleLabelHi,
+        }))
     case 'positions':
       return link.rows.map((r) => ({
         title: r.title,

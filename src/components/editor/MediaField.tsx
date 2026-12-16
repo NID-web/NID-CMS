@@ -12,6 +12,7 @@ import { MediaThumb } from '@/components/media/MediaThumb'
 import { AdjustPositionButton } from '@/components/media/PositionDialog'
 import type { MediaRef } from '@/lib/content-form'
 import type { SlotChoice } from '@/lib/image-frames'
+import type { CropShape } from '@/lib/crop'
 import { ACCEPT_LABEL, type Media, type MediaAccept, type MediaType } from '@/lib/media'
 
 /** The library file as a page holds it (MediaRefDto), from what the picker returns. */
@@ -43,6 +44,16 @@ export function mediaRefName(ref: MediaRef): string {
     ref.altText?.trim() ||
     decodeURIComponent(ref.url.split('/').pop() ?? ref.id)
   )
+}
+
+/**
+ * A portrait slot (a person's thumbnail) starts an upload's crop as a
+ * square, the shape the website cuts the circle from.
+ */
+export function cropShapeFor(position: SlotChoice | undefined): CropShape | undefined {
+  return position && 'slot' in position && position.slot.shapes.every((s) => s.round)
+    ? 'square'
+    : undefined
 }
 
 /**
@@ -132,6 +143,7 @@ export function MediaField({
         <MediaPicker
           open
           accept={accept}
+          cropShape={cropShapeFor(position)}
           onClose={() => setPicking(false)}
           onSelect={(media) => {
             onChange(toMediaRef(media))

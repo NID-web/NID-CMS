@@ -27,6 +27,7 @@ import {
   type MediaAccept,
   type MediaType,
 } from '@/lib/media'
+import type { CropShape } from '@/lib/crop'
 import { useMediaList } from '@/app/(app)/media/queries'
 import { MediaGrid } from './MediaGrid'
 import { UploadForm } from './UploadForm'
@@ -60,11 +61,14 @@ const UPLOAD_TITLE: Record<MediaAccept, string> = {
 export function MediaPicker({
   open,
   accept,
+  cropShape,
   onSelect,
   onClose,
 }: {
   open: boolean
   accept: MediaAccept
+  /** The shape an upload's crop starts in (UploadForm). */
+  cropShape?: CropShape
   onSelect: (media: Media) => void
   onClose: () => void
 }) {
@@ -110,6 +114,7 @@ export function MediaPicker({
         <DialogContent dividers>
           <UploadForm
             accept={accept}
+            cropShape={cropShape}
             onBusyChange={setBusy}
             onCancel={() => setUploading(false)}
             onUploaded={(media) => {

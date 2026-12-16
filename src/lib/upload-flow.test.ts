@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Media } from './media'
 import {
   INITIAL_UPLOAD,
+  uploadBlocked,
   uploadBody,
   uploadReducer,
   type UploadEvent,
@@ -38,15 +39,20 @@ describe('upload flow', () => {
   })
 
   it('refuses a file type, an SVG, a file over its limit and a type the field doesn’t take', () => {
+    // A GIF can't be cropped smaller, so over the limit it is refused.
+    expect(run(choose(file('big.gif', 'image/gif', 6 * MB)))).toMatchObject({
+      step: 'empty',
+      rejection: 'Images can be up to 5 MB; this file is 6 MB.',
+    })
+    expect(run(choose(file('film.mp4', 'video/mp4', 21 * MB)))).toMatchObject({
+      rejection: 'Videos can be up to 20 MB; this file is 21 MB.',
+    })
     expect(run(choose(file('notes.docx', 'application/msword')))).toMatchObject({
       step: 'empty',
       rejection: expect.stringContaining('isn’t accepted'),
     })
     expect(run(choose(file('logo.svg', 'image/svg+xml')))).toMatchObject({
       rejection: expect.stringContaining('SVG'),
-    })
-    expect(run(choose(file('big.png', 'image/png', 6 * MB)))).toMatchObject({
-      rejection: 'Images can be up to 5 MB; this file is 6 MB.',
     })
     expect(run(choose(PDF, 'images'))).toMatchObject({
       rejection: 'This field takes images only.',
@@ -166,5 +172,86 @@ describe('uploadBody', () => {
     })
     expect(body.has('altText')).toBe(false)
     expect(body.get('title')).toBe('Tender')
+  })
+})
+
+describe('the optional crop', () => {
+  const CROP = { shape: 'square' as const, rect: { left: 400, top: 0, width: 1614, height: 1614 } }
+  const cropped = file('campus-crop.jpg', 'image/jpeg', 900_000)
+
+  it('without one, the original is sent, as before', () => {
+    const ready = run(choose(PHOTO), { kind: 'edit', field: 'altText', value: 'Students' })
+    expect(ready).toMatchObject({ step: 'ready', file: PHOTO, original: PHOTO, crop: null })
+    expect(uploadReducer(ready, { kind: 'submit' })).toMatchObject({
+      step: 'uploading',
+      file: PHOTO,
+    })
+  })
+
+  it('with one, the crop is sent; the whole photo brings the original back', () => {
+    const withCrop = run(
+      choose(PHOTO),
+      { kind: 'edit', field: 'altText', value: 'Students' },
+      { kind: 'startCrop' },
+      { kind: 'cropped', file: cropped, crop: CROP },
+    )
+    expect(withCrop).toMatchObject({ step: 'ready', file: cropped, original: PHOTO, crop: CROP })
+    // What was typed stays through the crop step.
+    expect(withCrop).toMatchObject({ fields: { altText: 'Students' } })
+    expect(uploadReducer(withCrop, { kind: 'submit' })).toMatchObject({
+      step: 'uploading',
+      file: cropped,
+    })
+
+    const whole = [{ kind: 'startCrop' }, { kind: 'wholePhoto' }].reduce(
+      (s, e) => uploadReducer(s, e as UploadEvent),
+      withCrop,
+    )
+    expect(whole).toMatchObject({ step: 'ready', file: PHOTO, crop: null })
+  })
+
+  it('a new file forgets the old crop', () => {
+    const other = file('kiln.png', 'image/png')
+    const next = run(
+      choose(PHOTO),
+      { kind: 'startCrop' },
+      { kind: 'cropped', file: cropped, crop: CROP },
+      choose(other),
+    )
+    expect(next).toMatchObject({ file: other, original: other, crop: null })
+  })
+
+  it('offers no crop for a GIF, a video or a document', () => {
+    for (const f of [file('a.gif', 'image/gif'), file('a.mp4', 'video/mp4'), PDF]) {
+      expect(run(choose(f), { kind: 'startCrop' })).toMatchObject({ step: 'ready' })
+    }
+  })
+
+  it('takes a photo over the limit, to be cropped smaller; the limit is checked on the result', () => {
+    const big = file('big.jpg', 'image/jpeg', 12 * MB)
+    const chosen = run(choose(big), { kind: 'edit', field: 'altText', value: 'A kiln' })
+    expect(chosen).toMatchObject({ step: 'ready', file: big })
+    expect(uploadBlocked(chosen as { file: File })).toBe(
+      'Images can be up to 5 MB; this file is 12 MB. Crop it to make it smaller.',
+    )
+    expect(uploadReducer(chosen, { kind: 'submit' })).toMatchObject({ step: 'ready' })
+
+    const small = uploadReducer(uploadReducer(chosen, { kind: 'startCrop' }), {
+      kind: 'cropped',
+      file: cropped,
+      crop: CROP,
+    })
+    expect(uploadBlocked(small as { file: File })).toBeNull()
+    expect(uploadReducer(small, { kind: 'submit' })).toMatchObject({ step: 'uploading' })
+    // Back to the whole photo: blocked again.
+    const back = uploadReducer(uploadReducer(small, { kind: 'startCrop' }), { kind: 'wholePhoto' })
+    expect(uploadReducer(back, { kind: 'submit' })).toMatchObject({ step: 'ready' })
+  })
+
+  it('refuses a photo too large even to open for cropping', () => {
+    expect(run(choose(file('huge.jpg', 'image/jpeg', 60 * MB)))).toMatchObject({
+      step: 'empty',
+      rejection: 'Images can be up to 5 MB; this file is 60 MB.',
+    })
   })
 })

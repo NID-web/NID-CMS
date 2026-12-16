@@ -5,12 +5,19 @@
 // media-storage-implementation.md §2–3: the details are asked for at upload,
 // alt text for images and videos and a title for PDFs, because if they aren't
 // asked for then they never get written (docs/archive/payload-knowledge.md).
+//
+// An image can be cropped first (lib/crop.ts): optional, the whole photo is
+// the default. The crop replaces the file that is sent; the original is kept,
+// so "Use the whole photo" brings it back.
 
+import { canCrop, CROP_SOURCE_LIMIT, type CropShape } from './crop'
+import type { Rect } from './image-frames'
 import {
   checkMediaFields,
   EMPTY_FIELDS,
   mediaTypeOf,
-  rejectFile,
+  rejectSize,
+  rejectType,
   type Media,
   type MediaAccept,
   type MediaFieldErrors,
@@ -18,8 +25,18 @@ import {
   type MediaType,
 } from './media'
 
+/** The crop the file was made with, to start from if the editor crops again. */
+export interface CropChoice {
+  shape: CropShape
+  rect: Rect
+}
+
 export interface ChosenFile {
+  /** What is sent: the original, or its crop. */
   file: File
+  /** The file the editor chose. */
+  original: File
+  crop: CropChoice | null
   type: MediaType
   fields: MediaFields
   /** Shown once the editor has tried to upload, so an empty form isn't all red. */
@@ -29,6 +46,7 @@ export interface ChosenFile {
 export type UploadState =
   | { step: 'empty'; rejection: string | null }
   | ({ step: 'ready'; failure: string | null } & ChosenFile)
+  | ({ step: 'cropping' } & ChosenFile)
   | ({ step: 'uploading'; progress: number } & ChosenFile)
   | { step: 'done'; media: Media }
 
@@ -41,6 +59,9 @@ export type UploadEvent =
   | { kind: 'failed'; message: string }
   | { kind: 'cancelled' }
   | { kind: 'clear' }
+  | { kind: 'startCrop' }
+  | { kind: 'cropped'; file: File; crop: CropChoice }
+  | { kind: 'wholePhoto' }
 
 export const INITIAL_UPLOAD: UploadState = { step: 'empty', rejection: null }
 
@@ -57,15 +78,23 @@ export function uploadReducer(state: UploadState, event: UploadEvent): UploadSta
     case 'choose': {
       // A new file can't replace one on its way up.
       if (state.step === 'uploading') return state
-      const rejection = rejectFile(event.file, event.accept)
       const type = mediaTypeOf(event.file)
-      if (rejection || !type) return { step: 'empty', rejection }
+      const wrongType = rejectType(event.file, event.accept)
+      if (wrongType || !type) return { step: 'empty', rejection: wrongType }
+      // Too large is no refusal for a photo that can be cropped smaller
+      // first: the limit is checked on what is sent (uploadBlocked).
+      const tooLarge = rejectSize(event.file)
+      if (tooLarge && !(canCrop(event.file) && event.file.size <= CROP_SOURCE_LIMIT)) {
+        return { step: 'empty', rejection: tooLarge }
+      }
       // What was typed for the previous file stays: picking the right file
       // after the wrong one shouldn't wipe the alt text.
       const fields = state.step === 'ready' ? state.fields : EMPTY_FIELDS
       return {
         step: 'ready',
         file: event.file,
+        original: event.file,
+        crop: null,
         type,
         fields:
           type === 'DOCUMENT' && !fields.title
@@ -85,16 +114,20 @@ export function uploadReducer(state: UploadState, event: UploadEvent): UploadSta
     case 'submit': {
       if (state.step !== 'ready') return state
       const errors = checkMediaFields(state.type, state.fields)
-      if (Object.keys(errors).length) return { ...state, errors, failure: null }
-      return {
-        step: 'uploading',
-        file: state.file,
-        type: state.type,
-        fields: state.fields,
-        errors: {},
-        progress: 0,
+      if (Object.keys(errors).length || uploadBlocked(state)) {
+        return { ...state, errors, failure: null }
       }
+      return { ...chosen(state), errors: {}, step: 'uploading', progress: 0 }
     }
+    case 'startCrop':
+      if (state.step !== 'ready' || !canCrop(state.original)) return state
+      return { ...chosen(state), step: 'cropping' }
+    case 'cropped':
+      if (state.step !== 'cropping') return state
+      return { ...chosen(state), file: event.file, crop: event.crop, step: 'ready', failure: null }
+    case 'wholePhoto':
+      if (state.step !== 'cropping') return state
+      return { ...chosen(state), file: state.original, crop: null, step: 'ready', failure: null }
     case 'progress':
       if (state.step !== 'uploading') return state
       return { ...state, progress: Math.min(1, Math.max(state.progress, event.fraction)) }
@@ -114,7 +147,24 @@ export function uploadReducer(state: UploadState, event: UploadEvent): UploadSta
 }
 
 function chosen(state: ChosenFile): ChosenFile {
-  return { file: state.file, type: state.type, fields: state.fields, errors: state.errors }
+  return {
+    file: state.file,
+    original: state.original,
+    crop: state.crop,
+    type: state.type,
+    fields: state.fields,
+    errors: state.errors,
+  }
+}
+
+/**
+ * Why the file can't be sent as it is: over the upload limit (§1). A photo
+ * over it can be chosen, to be cropped smaller first.
+ */
+export function uploadBlocked(state: Pick<ChosenFile, 'file'>): string | null {
+  const tooLarge = rejectSize(state.file)
+  if (!tooLarge) return null
+  return canCrop(state.file) ? `${tooLarge} Crop it to make it smaller.` : tooLarge
 }
 
 /** The multipart body of POST /cms/media (§7): the file and the details filled in. */

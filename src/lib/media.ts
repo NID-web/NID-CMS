@@ -95,9 +95,9 @@ export function mediaTypeOf(file: { name: string; type: string }): MediaType | n
 
 const ACCEPTED_FORMATS = 'JPEG, PNG, WebP or GIF images, MP4 videos or PDF documents'
 
-/** Why this file can't be uploaded here, or null if it can (as far as the CMS can tell). */
-export function rejectFile(
-  file: { name: string; type: string; size: number },
+/** Why this kind of file can't go in this field, or null if it can. */
+export function rejectType(
+  file: { name: string; type: string },
   accept: MediaAccept | null = null,
 ): string | null {
   const type = mediaTypeOf(file)
@@ -111,10 +111,22 @@ export function rejectFile(
   if (accept && !ACCEPTED_TYPES[accept].includes(type)) {
     return `This field takes ${ACCEPT_LABEL[accept]} only.`
   }
-  if (file.size > SIZE_LIMIT[type]) {
-    return `${TYPE_PLURAL[type]} can be up to ${formatBytes(SIZE_LIMIT[type])}; this file is ${formatBytes(file.size)}.`
-  }
   return null
+}
+
+/** Why this file is too large to upload (§1), or null if it isn't. */
+export function rejectSize(file: { name: string; type: string; size: number }): string | null {
+  const type = mediaTypeOf(file)
+  if (!type || file.size <= SIZE_LIMIT[type]) return null
+  return `${TYPE_PLURAL[type]} can be up to ${formatBytes(SIZE_LIMIT[type])}; this file is ${formatBytes(file.size)}.`
+}
+
+/** Why this file can't be uploaded here, or null if it can (as far as the CMS can tell). */
+export function rejectFile(
+  file: { name: string; type: string; size: number },
+  accept: MediaAccept | null = null,
+): string | null {
+  return rejectType(file, accept) ?? rejectSize(file)
 }
 
 export interface MediaFields {

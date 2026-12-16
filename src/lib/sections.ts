@@ -209,7 +209,8 @@ export function sectionBody(section: SectionState): SaveSection {
         mode: s.mode,
         // Only the mode's own part: the other is kept in the form, not sent.
         ...(s.mode === 'CURATED'
-          ? { itemIds: s.items.map((i) => i.id) }
+          ? // Deleted pages are refused (lib/content-form.ts notDeleted).
+            { itemIds: s.items.filter((i) => !i.deleted).map((i) => i.id) }
           : { filter: s.filter, sort: s.sort as ListSort | null }),
         resultLimit: s.resultLimit,
       },

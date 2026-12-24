@@ -12,6 +12,7 @@ import { Loading, Notice } from '@/components/ui'
 import {
   CROP_SHAPES,
   cropFileName,
+  ratioLabel,
   cropType,
   cropWarning,
   encodeAttempts,
@@ -26,6 +27,7 @@ import {
   roundCrop,
   zoomCrop,
   zoomOf,
+  type CropLock,
   type CropShape,
   type EncodeAttempt,
 } from '@/lib/crop'
@@ -43,6 +45,7 @@ const PHOTO_MAX_HEIGHT = '42vh'
 export function CropStep({
   file,
   initialShape,
+  lock,
   previous,
   onCrop,
   onWholePhoto,
@@ -50,6 +53,8 @@ export function CropStep({
 }: {
   file: File
   initialShape: CropShape
+  /** The website slot's shape, held: no shape choice (lib/crop.ts CropLock). */
+  lock?: CropLock
   /** The crop made before, to carry on from. */
   previous: CropChoice | null
   onCrop: (file: File, crop: CropChoice) => void
@@ -93,9 +98,10 @@ export function CropStep({
           initial={
             previous ?? {
               shape: initialShape,
-              rect: initialCrop(size.width, size.height, ratioOf(initialShape)),
+              rect: initialCrop(size.width, size.height, lock?.ratio ?? ratioOf(initialShape)),
             }
           }
+          lock={lock}
           onCrop={onCrop}
           onWholePhoto={onWholePhoto}
           wholePhotoLabel={wholePhotoLabel}
@@ -115,6 +121,7 @@ function CropEditor({
   url,
   photo,
   initial,
+  lock,
   onCrop,
   onWholePhoto,
   wholePhotoLabel,
@@ -123,6 +130,7 @@ function CropEditor({
   url: string
   photo: { width: number; height: number }
   initial: CropChoice
+  lock?: CropLock
   onCrop: (file: File, crop: CropChoice) => void
   onWholePhoto: () => void
   wholePhotoLabel: string
@@ -131,9 +139,10 @@ function CropEditor({
   const [rect, setRect] = useState<Rect>(initial.rect)
   const [working, setWorking] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const ratio = ratioOf(shape)
+  const ratio = lock?.ratio ?? ratioOf(shape)
   const result = outputSize(roundCrop(rect))
-  const warning = cropWarning(shape, rect)
+  // A held shape is a banner's: the desktop hero's width rule (cropWarning).
+  const warning = cropWarning(lock ? 'banner' : shape, rect)
   const zoomId = useId()
 
   async function applyCrop() {
@@ -150,26 +159,41 @@ function CropEditor({
 
   return (
     <Stack spacing={2} useFlexGap>
-      <ToggleButtonGroup
-        exclusive
-        size="small"
-        value={shape}
-        onChange={(_, next: CropShape | null) => {
-          if (!next) return
-          setShape(next)
-          setRect((r) => reshapeCrop(r, ratioOf(next), photo))
-        }}
-        aria-label="Shape"
-        sx={{ flexWrap: 'wrap' }}
-      >
-        {CROP_SHAPES.map((s) => (
-          <ToggleButton key={s.shape} value={s.shape}>
-            {s.label}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+      {lock ? (
+        <Typography variant="body2" color="text.secondary" data-testid="crop-lock">
+          {`Shape: as the website shows this photo (${lock.label}, ${ratioLabel(lock.ratio)}). All of the crop shows there, so it needs no position afterwards.`}
+          {lock.inner &&
+            ` ${lock.inner.label}s show only the middle, inside the dashed lines: keep what matters there.`}
+        </Typography>
+      ) : (
+        <ToggleButtonGroup
+          exclusive
+          size="small"
+          value={shape}
+          onChange={(_, next: CropShape | null) => {
+            if (!next) return
+            setShape(next)
+            setRect((r) => reshapeCrop(r, ratioOf(next), photo))
+          }}
+          aria-label="Shape"
+          sx={{ flexWrap: 'wrap' }}
+        >
+          {CROP_SHAPES.map((s) => (
+            <ToggleButton key={s.shape} value={s.shape}>
+              {s.label}
+            </ToggleButton>
+          ))}
+        </ToggleButtonGroup>
+      )}
 
-      <CropFrame url={url} photo={photo} rect={rect} ratio={ratio} onChange={setRect} />
+      <CropFrame
+        url={url}
+        photo={photo}
+        rect={rect}
+        ratio={ratio}
+        inner={lock?.inner ? lock.inner.ratio / lock.ratio : undefined}
+        onChange={setRect}
+      />
 
       <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
         <Typography id={zoomId} variant="body2">
@@ -227,12 +251,15 @@ function CropFrame({
   photo,
   rect,
   ratio,
+  inner,
   onChange,
 }: {
   url: string
   photo: { width: number; height: number }
   rect: Rect
   ratio: number | null
+  /** The width of the narrowest screen's view, as a fraction of the crop's, drawn centred. */
+  inner?: number
   onChange: (rect: Rect) => void
 }) {
   const frameRef = useRef<HTMLDivElement>(null)
@@ -368,6 +395,22 @@ function CropFrame({
           },
         }}
       >
+        {inner !== undefined && (
+          <Box
+            aria-hidden
+            data-testid="crop-inner"
+            sx={{
+              position: 'absolute',
+              top: 0,
+              bottom: 0,
+              left: `${((1 - inner) / 2) * 100}%`,
+              width: `${inner * 100}%`,
+              borderLeft: '2px dashed rgba(255,255,255,0.9)',
+              borderRight: '2px dashed rgba(255,255,255,0.9)',
+              pointerEvents: 'none',
+            }}
+          />
+        )}
         <Box
           aria-hidden
           data-testid="crop-resize"

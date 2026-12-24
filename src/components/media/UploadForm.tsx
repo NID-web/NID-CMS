@@ -24,7 +24,7 @@ import {
   type MediaAccept,
   type MediaFields,
 } from '@/lib/media'
-import { canCrop, type CropShape } from '@/lib/crop'
+import { canCrop, type CropLock, type CropShape } from '@/lib/crop'
 import {
   INITIAL_UPLOAD,
   startAtCrop,
@@ -45,6 +45,7 @@ import { CropStep } from './CropStep'
 export function UploadForm({
   accept,
   cropShape = 'free',
+  cropLock,
   start,
   onUploaded,
   onCancel,
@@ -53,6 +54,8 @@ export function UploadForm({
   accept: MediaAccept | null
   /** The shape the crop starts in: Square for a person's thumbnail. */
   cropShape?: CropShape
+  /** The website slot's shape, held in the crop (a hero's): no shape choice. */
+  cropLock?: CropLock
   /** A library photo to crop (CropPhotoButton): starts at the crop, and takes no other file. */
   start?: StartFile
   onUploaded: (media: Media) => void
@@ -127,6 +130,7 @@ export function UploadForm({
       <CropStep
         file={state.original}
         initialShape={cropShape}
+        lock={cropLock}
         previous={state.crop}
         onCrop={(file, crop) => dispatch({ kind: 'cropped', file, crop })}
         // The whole photo is in the library already: nothing to upload.

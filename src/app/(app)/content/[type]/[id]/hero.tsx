@@ -16,6 +16,7 @@ import { MediaThumb } from '@/components/media/MediaThumb'
 import { AdjustPositionButton } from '@/components/media/PositionDialog'
 import { Notice, Panel } from '@/components/ui'
 import type { Item, MediaRef } from '@/lib/content-form'
+import { cropLockFor } from '@/lib/crop'
 import type { SlotChoice } from '@/lib/image-frames'
 import { MAX_HERO } from '@/lib/sections'
 
@@ -58,6 +59,9 @@ export function HeroPanel({
 }) {
   const [picking, setPicking] = useState(false)
   const drag = useDragSort('hero', (from, to) => onChange(moved(hero, from, to)))
+  // A hero's crop keeps the slot's widest shape, so what the editor crops is
+  // what a computer shows, with no position step after it (lib/crop.ts CropLock).
+  const cropLock = 'slot' in position ? cropLockFor(position.slot) : undefined
   return (
     <Panel
       title="Hero"
@@ -118,6 +122,7 @@ export function HeroPanel({
               <CropPhotoButton
                 media={media}
                 cropShape="banner"
+                cropLock={cropLock}
                 onCropped={(cropped) =>
                   onChange(hero.map((m) => (m.id === media.id ? toMediaRef(cropped) : m)))
                 }
@@ -151,6 +156,8 @@ export function HeroPanel({
         <MediaPicker
           open
           accept="visual"
+          cropShape="banner"
+          cropLock={cropLock}
           onClose={() => setPicking(false)}
           onSelect={(media) => {
             // The same file twice in one slider is never what's meant.

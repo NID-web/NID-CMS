@@ -27,14 +27,6 @@ const dialog = (page: Page) => page.getByRole('dialog', { name: 'Crop photo' })
 const thumbnail = (page: Page) => page.getByRole('group', { name: 'Thumbnail' })
 const saveButton = (page: Page) => page.getByRole('button', { name: 'Save', exact: true })
 
-async function cropAndUpload(page: Page) {
-  await dialog(page).getByRole('button', { name: 'Square (people and cards)' }).click()
-  await dialog(page).getByRole('button', { name: 'Use crop' }).click()
-  await dialog(page).getByRole('button', { name: 'Upload' }).click()
-  await expect(page.getByText('Cropped photo added. Save the page to use it.')).toBeVisible()
-  await expect(dialog(page)).toHaveCount(0)
-}
-
 test('cropping the thumbnail uploads a new file with the photo’s details, then saves it', async ({
   page,
 }) => {
@@ -69,7 +61,19 @@ test('cropping a hero photo keeps its place in the slider', async ({ page }) => 
   await page.goto(editorUrl(PAGE))
   const rows = page.getByRole('list', { name: 'Hero files' }).getByRole('listitem')
   await rows.first().getByRole('button', { name: 'Crop', exact: true }).click()
-  await cropAndUpload(page)
+  // A hero's crop keeps the website's banner shape: no shape to choose, and
+  // the phone's view drawn inside it (lib/crop.ts CropLock).
+  await expect(dialog(page).getByTestId('crop-lock')).toContainText('Desktop, 2.2 : 1')
+  await expect(dialog(page).getByTestId('crop-lock')).toContainText('Phones show only the middle')
+  await expect(dialog(page).getByRole('group', { name: 'Shape' })).toHaveCount(0)
+  await expect(dialog(page).getByTestId('crop-inner')).toBeVisible()
+  const frame = await dialog(page)
+    .getByRole('application', { name: /^Crop frame/ })
+    .boundingBox()
+  expect(frame!.width / frame!.height).toBeCloseTo(2.2, 1)
+  await dialog(page).getByRole('button', { name: 'Use crop' }).click()
+  await dialog(page).getByRole('button', { name: 'Upload' }).click()
+  await expect(page.getByText('Cropped photo added. Save the page to use it.')).toBeVisible()
   await saveButton(page).click()
   await expect.poll(() => backend.saves.length).toBe(1)
   const saved = JSON.stringify(backend.saves[0].hero)

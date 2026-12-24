@@ -266,11 +266,19 @@ const sameTitle = (a: string | null, b: string) =>
 const isUntitled = (s: SectionState) => !s.title?.trim()
 
 /**
+ * Content types whose page shows no standfirst from the sections. A person's
+ * page shows the role line (Summary) and the Bio; its first section is
+ * Responsibilities, shown whole (NID-web STAGE-0-NOTES §211).
+ */
+const NO_STANDFIRST = new Set(['person'])
+
+/**
  * payload-knowledge.md §3: on most pages the first TEXT block of the first
  * section is the standfirst, the text under the title. The website never
  * gets switched-off sections, so "first" counts the switched-on ones.
  */
-export function standfirstKey(sections: readonly SectionState[]): string | null {
+export function standfirstKey(sections: readonly SectionState[], typeKey?: string): string | null {
+  if (typeKey && NO_STANDFIRST.has(typeKey)) return null
   const first = sections.find((s) => s.isEnabled)
   if (!first || first.sectionType !== 'SPECIFIC') return null
   return first.blocks.find((b) => b.blockType === 'TEXT')?.key ?? null

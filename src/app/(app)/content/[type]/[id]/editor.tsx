@@ -589,6 +589,7 @@ export function ItemEditor({
           <SectionsPanel
             sections={state.sections}
             slug={item.slug}
+            typeKey={typeKey}
             onChange={(sections) => update({ sections })}
             readOnly={readOnly}
             errorFor={errorFor}

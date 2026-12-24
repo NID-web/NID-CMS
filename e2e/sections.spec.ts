@@ -352,3 +352,14 @@ test('without edit, sections and hero are read-only', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Add to the slider' })).toHaveCount(0)
   await expect(page.getByRole('switch', { name: 'Show section 1 on the website' })).toBeDisabled()
 })
+
+test('a person’s page marks no standfirst', async ({ page }) => {
+  const person = fixture<Item>('item-person-yaatra-khan.json')
+  await editorBackend(page, { item: person })
+  await page.goto(editorUrl(person))
+  await page
+    .getByRole('button', { name: 'Open all' })
+    .click()
+    .catch(() => {})
+  await expect(page.getByText('Standfirst', { exact: true })).toHaveCount(0)
+})

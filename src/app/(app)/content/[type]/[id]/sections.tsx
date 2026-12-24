@@ -82,6 +82,7 @@ const warningProps = (warning: string | undefined) =>
 export function SectionsPanel({
   sections,
   slug,
+  typeKey,
   onChange,
   readOnly,
   errorFor,
@@ -90,6 +91,8 @@ export function SectionsPanel({
 }: {
   sections: SectionState[]
   slug: string
+  /** The page's content type: a person's page marks no standfirst. */
+  typeKey?: string
   onChange: (sections: SectionState[]) => void
   readOnly: boolean
   errorFor: ErrorFor
@@ -118,7 +121,7 @@ export function SectionsPanel({
     onChange(sections.map((s) => (s.key === key ? next : s)))
   const move = (from: number, to: number) => onChange(moved(sections, from, to))
   const drag = useDragSort('section', move)
-  const standfirst = standfirstKey(sections)
+  const standfirst = standfirstKey(sections, typeKey)
   const toggle = (key: string) =>
     setFolded((f) => {
       const next = new Set(f)

@@ -11,7 +11,7 @@ import { useMe } from '@/components/session'
 import { ErrorNotice, Loading } from '@/components/ui'
 import { can } from '@/lib/access'
 import { api, ApiError, bodyMessage, cms, unwrap } from '@/lib/api/client'
-import { canCrop, type CropShape } from '@/lib/crop'
+import { canCrop, type CropLock, type CropShape } from '@/lib/crop'
 import { fieldsOf, type Media } from '@/lib/media'
 import { notify } from '@/lib/notify'
 import type { StartFile } from '@/lib/upload-flow'
@@ -26,10 +26,13 @@ import { UploadForm } from './UploadForm'
 export function CropPhotoButton({
   media,
   cropShape,
+  cropLock,
   onCropped,
 }: {
   media: { id: string; mimeType: string }
   cropShape?: CropShape
+  /** The website slot's shape, held (UploadForm). */
+  cropLock?: CropLock
   onCropped: (media: Media) => void
 }) {
   const me = useMe()
@@ -44,6 +47,7 @@ export function CropPhotoButton({
         <CropPhotoDialog
           id={media.id}
           cropShape={cropShape}
+          cropLock={cropLock}
           onClose={() => setOpen(false)}
           onCropped={(cropped) => {
             setOpen(false)
@@ -73,11 +77,13 @@ async function loadPhoto(id: string): Promise<StartFile> {
 function CropPhotoDialog({
   id,
   cropShape,
+  cropLock,
   onClose,
   onCropped,
 }: {
   id: string
   cropShape?: CropShape
+  cropLock?: CropLock
   onClose: () => void
   onCropped: (media: Media) => void
 }) {
@@ -107,6 +113,7 @@ function CropPhotoDialog({
           <UploadForm
             accept="images"
             cropShape={cropShape}
+            cropLock={cropLock}
             start={photo.data}
             onBusyChange={setBusy}
             onCancel={onClose}

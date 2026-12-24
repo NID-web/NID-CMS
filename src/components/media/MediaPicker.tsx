@@ -27,7 +27,7 @@ import {
   type MediaAccept,
   type MediaType,
 } from '@/lib/media'
-import type { CropShape } from '@/lib/crop'
+import type { CropLock, CropShape } from '@/lib/crop'
 import { useMediaList } from '@/app/(app)/media/queries'
 import { MediaGrid } from './MediaGrid'
 import { UploadForm } from './UploadForm'
@@ -62,6 +62,7 @@ export function MediaPicker({
   open,
   accept,
   cropShape,
+  cropLock,
   onSelect,
   onClose,
 }: {
@@ -69,6 +70,8 @@ export function MediaPicker({
   accept: MediaAccept
   /** The shape an upload's crop starts in (UploadForm). */
   cropShape?: CropShape
+  /** The website slot's shape, held in an upload's crop (UploadForm). */
+  cropLock?: CropLock
   onSelect: (media: Media) => void
   onClose: () => void
 }) {
@@ -115,6 +118,7 @@ export function MediaPicker({
           <UploadForm
             accept={accept}
             cropShape={cropShape}
+            cropLock={cropLock}
             onBusyChange={setBusy}
             onCancel={() => setUploading(false)}
             onUploaded={(media) => {

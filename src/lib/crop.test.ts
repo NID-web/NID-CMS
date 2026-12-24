@@ -4,6 +4,7 @@ import {
   canCrop,
   CROP_MAX_BYTES,
   cropFileName,
+  cropLockFor,
   cropType,
   cropWarning,
   encodeAttempts,
@@ -12,11 +13,13 @@ import {
   MAX_ZOOM,
   moveCrop,
   outputSize,
+  ratioLabel,
   reshapeCrop,
   resizeCrop,
   zoomCrop,
   zoomOf,
 } from './crop'
+import { slotFor } from './image-frames'
 
 const PHOTO = { width: 2421, height: 1614 }
 
@@ -161,5 +164,43 @@ describe('keeping a crop under 4 MB', () => {
 
     const tooBig = async () => ({ size: CROP_MAX_BYTES + 1 })
     expect(await encodeUnderLimit(encodeAttempts('image/png', 300, 300), tooBig)).toBeNull()
+  })
+})
+
+describe('cropLockFor', () => {
+  const slotOf = (choice: ReturnType<typeof slotFor>) => {
+    if (!('slot' in choice)) throw new Error('no slot')
+    return choice.slot
+  }
+
+  it('holds a page hero to the desktop banner, with the phone’s 4:3 inside it', () => {
+    expect(cropLockFor(slotOf(slotFor('hero', 'person', 'kaushik-chakraborty')))).toEqual({
+      ratio: 2.2,
+      label: 'Desktop',
+      inner: { ratio: 4 / 3, label: 'Phone' },
+    })
+  })
+
+  it('holds the home hero to its strip, with the phone’s square inside it', () => {
+    expect(cropLockFor(slotOf(slotFor('hero', 'static', 'home')))).toEqual({
+      ratio: 2.07,
+      label: 'Tablet and up',
+      inner: { ratio: 1, label: 'Phone' },
+    })
+  })
+
+  it('draws nothing inside a slot of one shape', () => {
+    const lock = cropLockFor(slotOf(slotFor('hero', 'student_work', 'a-work')))
+    expect(lock.ratio).toBeCloseTo(1038 / 597)
+    expect(lock.inner).toBeUndefined()
+  })
+})
+
+describe('ratioLabel', () => {
+  it('names the shapes editors know', () => {
+    expect(ratioLabel(2.2)).toBe('2.2 : 1')
+    expect(ratioLabel(16 / 9)).toBe('16 : 9')
+    expect(ratioLabel(4 / 3)).toBe('4 : 3')
+    expect(ratioLabel(1038 / 597)).toBe('1.74 : 1')
   })
 })

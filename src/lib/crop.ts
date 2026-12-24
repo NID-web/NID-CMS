@@ -5,7 +5,7 @@
 // quality rules are tested without a canvas; components/media/CropStep.tsx
 // draws and encodes.
 
-import { frameSize, type Rect } from './image-frames'
+import { frameSize, widestShape, type ImageSlot, type Rect } from './image-frames'
 import { mediaTypeOf } from './media'
 
 export type CropShape = 'square' | 'wide' | 'banner' | 'free'
@@ -21,6 +21,39 @@ export const CROP_SHAPES: readonly { shape: CropShape; label: string; ratio: num
 ]
 
 export const ratioOf = (shape: CropShape) => CROP_SHAPES.find((s) => s.shape === shape)!.ratio
+
+/**
+ * A crop held to the shape a website slot shows a photo in: its widest, as a
+ * computer draws it, so the whole crop shows there and nothing is left to
+ * position. Narrower screens show the middle of it (the file's position starts
+ * at the centre, image-frames.ts CENTRE), and `inner` is the narrowest of
+ * them, drawn as an outline in the crop frame. Asked for by NID (Ankit, 24 Dec
+ * 2026): a free crop taller than the banner was cut again by the website, so
+ * every hero crop needed "Adjust position" after it.
+ */
+export interface CropLock {
+  ratio: number
+  /** The slot's widest shape, e.g. "Desktop". */
+  label: string
+  inner?: { ratio: number; label: string }
+}
+
+export function cropLockFor(slot: ImageSlot): CropLock {
+  const wide = widestShape(slot)
+  const narrow = slot.shapes.reduce((n, shape) => (shape.ratio < n.ratio ? shape : n))
+  return {
+    ratio: wide.ratio,
+    label: wide.label,
+    ...(narrow.ratio < wide.ratio ? { inner: { ratio: narrow.ratio, label: narrow.label } } : {}),
+  }
+}
+
+/** "2.2 : 1", "16 : 9" for 1.78, "1.74 : 1". */
+export function ratioLabel(ratio: number): string {
+  if (Math.abs(ratio - 16 / 9) < 0.005) return '16 : 9'
+  if (Math.abs(ratio - 4 / 3) < 0.005) return '4 : 3'
+  return `${Math.round(ratio * 100) / 100} : 1`
+}
 
 const MB = 1024 * 1024
 

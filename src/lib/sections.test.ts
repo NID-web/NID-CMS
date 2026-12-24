@@ -314,6 +314,9 @@ describe('the CMS’s own checks', () => {
     expect(standfirstKey([{ ...imageFirst, isEnabled: false }, about])).toBe(about.blocks[0].key)
     expect(standfirstKey([newSection('STRUCTURED'), about])).toBeNull()
     expect(standfirstKey([])).toBeNull()
+    // A person's page shows its sections whole: no standfirst.
+    expect(standfirstKey([about], 'person')).toBeNull()
+    expect(standfirstKey([about], 'static')).toBe(about.blocks[0].key)
   })
 
   it('structure the backend refuses is caught before sending', () => {

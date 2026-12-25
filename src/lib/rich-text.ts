@@ -93,9 +93,29 @@ function inline(paragraph: RichParagraph): string {
  * `fromRichDoc` wouldn't give back exactly. Null text is an empty document.
  */
 export function toRichDoc(html: string | null): RichDoc | null {
-  const doc = parse(html ?? '')
-  if (!doc) return null
-  return fromRichDoc(doc) === (html ?? '') ? doc : null
+  const text = html ?? ''
+  const doc = parse(text)
+  if (doc && fromRichDoc(doc) === text) return doc
+  // Spacing the website doesn't show (tidySpacing) is no reason to open a text
+  // as HTML: four bios had two blank lines between paragraphs or tabs at the
+  // end (24 Dec 2026), and opened as code with an empty "()" for a reason.
+  // The editor still sends nothing back until the text is edited; an edit
+  // writes the spacing tidied, which the site draws the same.
+  const tidy = tidySpacing(text)
+  if (tidy === text) return null
+  const tidied = parse(tidy)
+  return tidied && fromRichDoc(tidied) === tidy ? tidied : null
+}
+
+/**
+ * The text without spacing x-website ignores: more than one blank line
+ * between paragraphs (spaces or tabs on them too), and blank space at the
+ * start and the end.
+ * x-website's richParagraphs drops empty paragraphs and collapses and trims
+ * whitespace (NID-web src/lib/content/format.ts).
+ */
+export function tidySpacing(html: string): string {
+  return html.replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, PARAGRAPH_BREAK).trim()
 }
 
 const TOKEN = /<(\/?)(strong|em|ul|li)>|<[^>]*>|[^<]+/g

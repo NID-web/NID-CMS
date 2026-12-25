@@ -239,7 +239,9 @@ function HtmlFallback({
       }}
       helperText={
         error ??
-        `This text uses formatting the editor doesn’t offer (${tags}), so it is shown as HTML to keep it as it is.`
+        (tags
+          ? `This text uses formatting the editor doesn’t offer (${tags}), so it is shown as HTML to keep it as it is.`
+          : 'This text is written in a way the editor can’t keep exactly, so it is shown as HTML to keep it as it is.')
       }
     />
   )

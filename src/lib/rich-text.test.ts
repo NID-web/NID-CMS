@@ -172,11 +172,23 @@ describe('toRichDoc', () => {
     ['a numbered list that starts at 3', '<ol start="3"><li>Three</li></ol>'],
     ['a list nested in another', '<ul><li>One<ul><li>Two</li></ul></li></ul>'],
     ['a list inside a paragraph', 'Intro<ul><li>One</li></ul>'],
-    ['an empty paragraph', 'One\n\n\n\nTwo'],
     ['marks it would write another way', '<em>One</em><em> </em>two'],
     ['<b>, which it would write as <strong>', '<b>One</b>'],
   ])('refuses text with %s, which it couldn’t write back exactly', (_, html) => {
     expect(toRichDoc(html)).toBeNull()
+  })
+
+  it.each([
+    ['two blank lines between paragraphs', 'One\n\n\n\nTwo', 'One\n\nTwo'],
+    ['tabs and blank lines at the end', 'One\n\nTwo\t\t\t\n\n', 'One\n\nTwo'],
+  ])('opens text with %s, the spacing tidied', (_, html, tidy) => {
+    const doc = toRichDoc(html)
+    expect(doc).not.toBeNull()
+    expect(fromRichDoc(doc as RichDoc)).toBe(tidy)
+  })
+
+  it('still refuses a tag it doesn’t offer when the spacing is off too', () => {
+    expect(toRichDoc('One\n\n\n\n<a href="x">Two</a>')).toBeNull()
   })
 
   it('an edit to one word leaves the rest of the text as it was', () => {

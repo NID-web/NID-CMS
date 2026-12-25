@@ -108,14 +108,21 @@ export function toRichDoc(html: string | null): RichDoc | null {
 }
 
 /**
- * The text without spacing x-website ignores: more than one blank line
- * between paragraphs (spaces or tabs on them too), and blank space at the
- * start and the end.
- * x-website's richParagraphs drops empty paragraphs and collapses and trims
- * whitespace (NID-web src/lib/content/format.ts).
+ * The text with the spacing x-website gives it: a blank line around every list
+ * (Outreach Programmes has headings that run straight into one), one blank
+ * line between paragraphs (spaces or tabs on them too), and no blank space at
+ * the start and the end.
+ * x-website's richParagraphs makes each list a block of its own, drops empty
+ * paragraphs and collapses and trims whitespace (NID-web
+ * src/lib/content/format.ts). A nested list comes apart here and doesn't parse,
+ * so it still opens as HTML.
  */
 export function tidySpacing(html: string): string {
-  return html.replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, PARAGRAPH_BREAK).trim()
+  return html
+    .replace(/\s*(<(?:ul|ol)>)/g, `${PARAGRAPH_BREAK}$1`)
+    .replace(/(<\/(?:ul|ol)>)\s*/g, `$1${PARAGRAPH_BREAK}`)
+    .replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, PARAGRAPH_BREAK)
+    .trim()
 }
 
 const TOKEN = /<(\/?)(strong|em|ul|li)>|<[^>]*>|[^<]+/g

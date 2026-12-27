@@ -96,6 +96,24 @@ test('a text with extra blank lines opens in the rich editor, and is sent back a
   expect(backend.saves[1].fields?.eligibility).toBe('Pass 10+2\n\nQualify in the DAT (2027)')
 })
 
+test('a heading that runs into a list opens in the rich editor, and is sent back as loaded until edited', async ({
+  page,
+}) => {
+  // Outreach Programmes opened as HTML for this (25 Dec 2026).
+  const loaded = '<strong>1) RESEARCH</strong><ul><li>Record</li><li>Map</li></ul>'
+  const item: Item = { ...ITEM, fields: { ...ITEM.fields, eligibility: loaded } }
+  const backend = await editorBackend(page, { item })
+  backend.onSave(() => ({ status: 200, body: { ...item, updatedAt: '2026-12-11T09:00:00.000Z' } }))
+  await page.goto(editorUrl(item))
+  await expect(page.getByRole('group', { name: 'Eligibility: formatting' })).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Eligibility (HTML)' })).toHaveCount(0)
+
+  await titleField(page).fill('Bachelor of Design')
+  await saveButton(page).click()
+  await expect(page.getByText('Saved.')).toBeVisible()
+  expect(backend.saves[0].fields?.eligibility).toBe(loaded)
+})
+
 test('409 CONTENT_CHANGED says who saved and when, and Reload loads their version', async ({
   page,
 }) => {

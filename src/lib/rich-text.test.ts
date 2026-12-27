@@ -171,7 +171,7 @@ describe('toRichDoc', () => {
     ['a <br>', 'One<br>Two'],
     ['a numbered list that starts at 3', '<ol start="3"><li>Three</li></ol>'],
     ['a list nested in another', '<ul><li>One<ul><li>Two</li></ul></li></ul>'],
-    ['a list inside a paragraph', 'Intro<ul><li>One</li></ul>'],
+    ['a list inside bold text', '<strong>Intro<ul><li>One</li></ul></strong>'],
     ['marks it would write another way', '<em>One</em><em> </em>two'],
     ['<b>, which it would write as <strong>', '<b>One</b>'],
   ])('refuses text with %s, which it couldn’t write back exactly', (_, html) => {
@@ -181,6 +181,16 @@ describe('toRichDoc', () => {
   it.each([
     ['two blank lines between paragraphs', 'One\n\n\n\nTwo', 'One\n\nTwo'],
     ['tabs and blank lines at the end', 'One\n\nTwo\t\t\t\n\n', 'One\n\nTwo'],
+    [
+      'a heading that runs into a list',
+      '<strong>1) R & D</strong><ul><li>One</li><li>Two</li></ul>',
+      '<strong>1) R & D</strong>\n\n<ul><li>One</li><li>Two</li></ul>',
+    ],
+    [
+      'text on both sides of a list',
+      'Intro\n<ol><li>One</li></ol>After',
+      'Intro\n\n<ol><li>One</li></ol>\n\nAfter',
+    ],
   ])('opens text with %s, the spacing tidied', (_, html, tidy) => {
     const doc = toRichDoc(html)
     expect(doc).not.toBeNull()

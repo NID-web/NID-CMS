@@ -353,6 +353,17 @@ test('without edit, sections and hero are read-only', async ({ page }) => {
   await expect(page.getByRole('switch', { name: 'Show section 1 on the website' })).toBeDisabled()
 })
 
+test('a person’s summary is named as the role the website shows', async ({ page }) => {
+  const person = fixture<Item>('item-person-yaatra-khan.json')
+  await editorBackend(page, { item: person })
+  await page.goto(editorUrl(person))
+  await expect(page.getByLabel('Role shown on website', { exact: true })).toHaveValue(
+    person.summary ?? '',
+  )
+  await expect(page.getByText(/^Faculty and staff: the role under their name/)).toBeVisible()
+  await expect(page.getByLabel('Summary', { exact: true })).toHaveCount(0)
+})
+
 test('a person’s page marks no standfirst', async ({ page }) => {
   const person = fixture<Item>('item-person-yaatra-khan.json')
   await editorBackend(page, { item: person })

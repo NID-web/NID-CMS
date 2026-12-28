@@ -178,6 +178,20 @@ export function toEditorState(item: Item, form: FormDefinition): EditorState {
   }
 }
 
+/**
+ * The Summary field's label. On a person it is the line the website shows under
+ * their name ("Designation" on a faculty page), and the type's own Designation
+ * field is not: an editor took the line for the meta description (25 Dec 2026).
+ */
+export const summaryLabel = (typeKey: string): string =>
+  typeKey === 'person' ? 'Role shown on website' : 'Summary'
+
+/** Its help text; "person" covers alumni too, whose line is not a role. */
+export const summaryHelp = (typeKey: string): string | undefined =>
+  typeKey === 'person'
+    ? 'Faculty and staff: the role under their name. Alumni and Pride of NID: the short text about them.'
+    : undefined
+
 /** The names `fields` holds for this type: each field, then its Hindi partner. */
 export function fieldNames(form: FormDefinition): string[] {
   return form.fields.flatMap((f) => (f.hindi ? [f.name, `${f.name}Hi`] : [f.name]))

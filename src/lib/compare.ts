@@ -4,7 +4,7 @@
 // `changedParts` on a change, e.g. ["title", "fields.body", "sections"]); the
 // CMS only puts each one on its row, and lists any it doesn't know as is.
 
-import type { FormDefinition } from '@/lib/content-form'
+import { summaryLabel, type FormDefinition } from '@/lib/content-form'
 
 export type PartKind =
   | 'text'
@@ -35,7 +35,12 @@ export interface Part {
 export function pageParts(form: FormDefinition): Part[] {
   return [
     { key: 'title', label: 'Title', kind: 'text', paths: ['title', 'titleHi'] },
-    { key: 'summary', label: 'Summary', kind: 'text', paths: ['summary', 'summaryHi'] },
+    {
+      key: 'summary',
+      label: summaryLabel(form.contentType.key),
+      kind: 'text',
+      paths: ['summary', 'summaryHi'],
+    },
     { key: 'publishedAt', label: 'Published', kind: 'date', paths: ['publishedAt'] },
     { key: 'expiryAt', label: 'Expires', kind: 'date', paths: ['expiryAt'] },
     {

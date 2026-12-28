@@ -88,6 +88,7 @@ type HindiKey = 'metaTitleHi' | 'metaDescriptionHi' | 'keywordsHi' | 'ogTitleHi'
 export function SeoPanel({
   seo,
   page,
+  summaryName,
   onChange,
   readOnly,
   errorFor,
@@ -95,6 +96,8 @@ export function SeoPanel({
   seo: SeoState | null
   /** The page's own title and summary, offered as the meta title and description. */
   page: { title: string; summary: string | null }
+  /** What this type's editor calls the summary (summaryLabel). */
+  summaryName: string
   onChange: (seo: SeoState | null) => void
   readOnly: boolean
   errorFor: (path: string) => string | undefined
@@ -103,7 +106,7 @@ export function SeoPanel({
     return (
       <Panel title="SEO">
         <Typography color="text.secondary" sx={{ mb: readOnly ? 0 : 2 }}>
-          None. Search engines and link previews use the page’s title and summary.
+          None. Search engines and link previews use the page’s title and {summaryName}.
         </Typography>
         {!readOnly && (
           <Button variant="outlined" size="small" onClick={() => onChange(emptySeo())}>
@@ -162,7 +165,7 @@ export function SeoPanel({
         {canSuggest && (
           <Box>
             <Button size="small" variant="outlined" onClick={() => onChange(suggested)}>
-              Fill in from the title and summary
+              Fill in from the title and {summaryName}
             </Button>
           </Box>
         )}

@@ -35,6 +35,8 @@ import {
 import {
   emptyFields,
   isChanged,
+  summaryHelp,
+  summaryLabel,
   toEditorState,
   toSaveBody,
   type EditorState,
@@ -442,7 +444,8 @@ export function ItemEditor({
               </Grid>
               <Grid size={12}>
                 <OptionalText
-                  label="Summary"
+                  label={summaryLabel(typeKey)}
+                  helperText={summaryHelp(typeKey)}
                   value={state.summary}
                   onChange={(summary) => update({ summary })}
                   multiline
@@ -451,7 +454,7 @@ export function ItemEditor({
                   error={errorFor('summary')}
                 />
                 <HindiText
-                  label="Summary"
+                  label={summaryLabel(typeKey)}
                   value={state.summaryHi}
                   onChange={(summaryHi) => update({ summaryHi })}
                   error={errorFor('summaryHi')}
@@ -618,6 +621,7 @@ export function ItemEditor({
           <SeoPanel
             seo={state.seo}
             page={state}
+            summaryName={typeKey === 'person' ? 'role' : 'summary'}
             onChange={(seo) => update({ seo })}
             readOnly={readOnly}
             errorFor={errorFor}

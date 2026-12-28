@@ -15,6 +15,12 @@ describe('pageParts', () => {
     const programme = pageParts(fixture('programme-bachelor-of-design').form).map((p) => p.key)
     expect(programme).toContain('links.disciplines')
   })
+
+  it('calls the summary what the edit screen calls it', () => {
+    const label = (p: typeof parts) => p.find((x) => x.key === 'summary')?.label
+    expect(label(parts)).toBe('Summary')
+    expect(label(pageParts(fixture('person-yaatra-khan').form))).toBe('Role shown on website')
+  })
 })
 
 describe('isPartChanged (§9.3 changedParts / changedFromNow)', () => {
